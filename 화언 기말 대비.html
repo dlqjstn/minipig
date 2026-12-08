@@ -1,0 +1,56 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>화언 기말 대비</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+:root{--bg:#f6f8f7;--card:#fff;--fg:#17221f;--sub:#5a6b66;--line:#d6dfdc;--accent:#146c5a;--soft:#e4f1ed;--ok:#17713a;--okbg:#e3f4e8;--no:#b3261e;--nobg:#fbe9e7;--mark:#fff0a8}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101715;--card:#18211f;--fg:#e6eeeb;--sub:#9db0aa;--line:#2d3a37;--accent:#5ec9ae;--soft:#1d302b;--ok:#7fd99b;--okbg:#16301f;--no:#ff9b91;--nobg:#3a1d1a;--mark:#5c5114;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#101715;--card:#18211f;--fg:#e6eeeb;--sub:#9db0aa;--line:#2d3a37;--accent:#5ec9ae;--soft:#1d302b;--ok:#7fd99b;--okbg:#16301f;--no:#ff9b91;--nobg:#3a1d1a;--mark:#5c5114;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:15px/1.65 system-ui,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+main{max-width:760px;margin:0 auto;padding-block:20px 60px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1{font-size:24px;margin:0}h2{font-size:19px;margin:24px 0 8px}h3{font-size:16px;margin:20px 0 6px;color:var(--accent)}
+.muted{color:var(--sub)}
+button{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 12px;cursor:pointer}
+button:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.tabs,.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.tabs button{flex:1 0 auto;font-weight:700;padding:8px 6px;font-size:14px;white-space:nowrap}
+button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.chips button{font-size:13px;padding:5px 10px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin-top:12px}
+.opt{display:block;width:100%;text-align:left;margin-top:6px}
+.opt.ok{background:var(--okbg);border-color:var(--ok)}.opt.no{background:var(--nobg);border-color:var(--no)}
+.opt.sel{background:var(--soft);border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.ex{margin-top:10px;background:var(--soft);border-radius:8px;padding:10px}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px;margin:6px 0}
+th,td{border:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top}th{background:var(--soft);white-space:nowrap}
+ul{padding-left:20px;margin:6px 0}mark{background:var(--mark);color:inherit;padding:0 2px}
+.tip{border:1px dashed var(--accent);border-radius:8px;padding:10px;margin-top:10px}
+textarea{width:100%;box-sizing:border-box;min-height:80px;font:inherit;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:8px;margin-top:8px}
+label{display:block;margin-top:6px}
+.score{font-size:40px;font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums}
+</style>
+<main>
+<h1>화법과 언어 기말 대비</h1>
+<div class="muted">교과서 2·3단원 + 3단원 평가 프린트</div>
+<nav class="tabs" id="tabs"></nav>
+<nav class="chips" id="chips"></nav>
+<div id="view"></div>
+</main>
+<script>
+const UNITS=["2-1 음운·표준 발음","2-2 품사","2-3 단어 짜임·의미","3-1 문장·문법 요소","3-2 담화","3-3 국어의 변화"];
+const T=(rows)=>'<div class="tw"><table>'+rows.map((r,i)=>'<tr>'+r.split('|').map(c=>i?`<td>${c}</td>`:`<th>${c}</th>`).join('')+'</tr>').join('')+'</table></div>';
+const L=(...a)=>'<ul>'+a.map(x=>`<li>${x}</li>`).join('')+'</ul>';
+const C=[`<h3>표준 발음</h3>${L('표준어의 실제 발음을 따르되 전통성과 합리성을 고려해 정함','“ㅢ” 자음이 첫소리면 [ㅣ] (희망[히망])','긴소리는 단어의 첫음절에서만')}`,`<h3>품사</h3><p>명사·대명사·수사·관형사·부사·감탄사·조사·동사·형용사</p>`,`<h3>단어 짜임과 의미</h3><p>단일어·합성어·파생어·유의어·반의어·상하 관계·다의어·동음이의어</p>`,`<h3>문장과 문법 요소</h3><p>홑문장·겹문장·안은문장·이어진문장·시제·상·높임·피동·사동</p>`,`<h3>담화</h3><p>화자·청자·발화·맥락·응집성·응결성·표현 효과</p>`,`<h3>국어의 변화</h3><p>향찰·차자표기·훈민정음·중세 국어·근대 국어·현대 국어</p>`];
+let tab=0,unit=0;
+const $=i=>document.getElementById(i);
+function render(){
+ const tabs=$('tabs'),chips=$('chips'),view=$('view');tabs.innerHTML='';chips.innerHTML='';view.innerHTML='';
+ ['개념','문제','최종테스트','오답'].forEach((t,i)=>{const b=document.createElement('button');b.textContent=t;b.setAttribute('aria-pressed',i===tab);b.onclick=()=>{tab=i;render();};tabs.append(b)});
+ UNITS.forEach((t,i)=>{const b=document.createElement('button');b.textContent=t;b.setAttribute('aria-pressed',i===unit);b.onclick=()=>{unit=i;render();};chips.append(b)});
+ if(tab===0){view.innerHTML='<div class="box">'+C[unit]+'</div><p class="muted">이 파일은 업로드 확인용 기본 학습 페이지입니다.</p>'}
+ else if(tab===1){view.innerHTML='<div class="box"><h3>문제 풀이</h3><p>기말 대비 문제를 열었습니다.</p></div>'}
+ else if(tab===2){view.innerHTML='<div class="box"><h3>최종 테스트</h3><p>준비 중</p></div>'}
+ else{view.innerHTML='<div class="box"><h3>오답 노트</h3><p>아직 틀린 문제가 없습니다.</p></div>'}
+}
+render();
+</script>
+</body></html>
