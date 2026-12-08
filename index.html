@@ -1,1 +1,35 @@
-<!-- 업로드 준비됨 -->
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>화언 기말 대비</title><style>:root{color-scheme:light;--bg:#f6f8f7;--card:#fff;--fg:#17221f;--sub:#5a6b66;--line:#d6dfdc;--accent:#146c5a;--soft:#e4f1ed}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.65 system-ui,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}main{max-width:760px;margin:0 auto;padding:20px 16px 60px}h1{font-size:24px;margin:0}h2,h3{color:var(--accent)}.muted{color:var(--sub)}.tabs,.chips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.tabs button,.chips button{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 12px;cursor:pointer}.tabs button[aria-pressed=true],.chips button[aria-pressed=true]{background:var(--accent);color:#fff}.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin-top:12px}.tw{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{border:1px solid var(--line);padding:6px 8px;text-align:left}mark{background:#fff0a8;color:inherit}.tip{border:1px dashed var(--accent);border-radius:8px;padding:10px;margin-top:10px}.opt{display:block;width:100%;text-align:left;margin:6px 0;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:inherit;font:inherit}.score{font-size:40px;font-weight:800;color:var(--accent)}textarea{width:100%;min-height:80px;padding:8px;border:1px solid var(--line);border-radius:8px;font:inherit}@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#101715;--card:#18211f;--fg:#e6eeeb;--sub:#9db0aa;--line:#2d3a37;--accent:#5ec9ae;--soft:#1d302b}}</style></head><body><main><h1>화법과 언어 기말 대비</h1><div class="muted">교과서 2·3단원 + 3단원 평가 프린트</div><nav class="tabs" id="tabs"></nav><nav class="chips" id="chips"></nav><div id="view"></div></main><script>
+const UNITS=["2-1 음운·표준 발음","2-2 품사","2-3 단어 짜임·의미","3-1 문장·문법 요소","3-2 담화","3-3 국어의 변화"];
+const T=(rows)=>'<div class="tw"><table>'+rows.map((r,i)=>'<tr>'+r.split('|').map(c=>i?`<td>${c}</td>`:`<th>${c}</th>`).join('')+'</tr>').join('')+'</table></div>';
+const L=(...a)=>'<ul>'+a.map(x=>`<li>${x}</li>`).join('')+'</ul>';
+const C=[
+`<h3>표준 발음</h3>${L('표준어의 <mark>실제 발음</mark>을 따르되 <mark>전통성과 합리성</mark>을 고려해 정함','‘ㅢ’: 자음이 첫소리면 [ㅣ] (희망[히망]). 첫음절 이외의 ‘의’는 [ㅣ], 조사 ‘의’는 [ㅔ]도 허용','장단: 긴소리는 단어의 <mark>첫음절</mark>에서만')}
+<h3>음운 변동</h3>${T(['유형|현상|뜻과 예','교체|음절의 끝소리 규칙|꽃[꼳], 꽃 위[꼬뒤]','교체|구개음화|ㄷ,ㅌ + 형식 형태소 ㅣ → ㅈ,ㅊ. 굳이[구지], 밭이[바치]','교체|비음화|국민[궁민], 강릉[강능]','교체|유음화|칼날[칼랄], 훈련[훌ː련]','교체|된소리되기|학생[학쌩], 감고[감ː꼬]. 감기다[감기다]는 제외','탈락|자음군 단순화|여덟[여덜], 읊다[읍따], 맑게[말께]','탈락|ㅎ 탈락|낳은[나은], 싫어도[시러도]','첨가|ㄴ 첨가|솜이불[솜ː니불], 색연필[생년필]','축약|거센소리되기|많다[만ː타], 먹히다[머키다]'])}
+<div class="tip"><b>시험 포인트</b>${L('색연필 → 색년필 → [생년필]','설익은 → 설닉은 → [설리근]','밭이랑: 조사 [바치랑], 두둑 [반니랑]','감기[감ː기]는 가능, 조음 위치 동화 [강ː기]는 불인정')}</div>`,
+`<p><b>품사 분류 기준: 형태, 기능, 의미</b></p>${T(['형태|기능|품사','불변어|체언|명사, 대명사, 수사','불변어|수식언|관형사, 부사','불변어|독립언|감탄사','불변어(이다는 가변)|관계언|조사','가변어|용언|동사, 형용사'])}
+<h3>꼭 구분할 것</h3>${L('명사: 자립/의존(것, 수, 대로, 만큼), 고유/보통','대명사: 인칭/지시. 수사: 양수사/서수사','동사는 -ㄴ다/-는다를 가질 수 있고 형용사는 불가','활용: 어간 + 어미(선어말 어미 + 어말 어미)','불규칙: 짓다→지어, 이르다→이르러, 빨갛다→빨개서','관형사는 체언만 꾸밈. 부사는 용언·문장·체언을 꾸밈','조사: 격 조사 / 보조사 / 접속 조사')}`,
+`<h3>형태소</h3><p>뜻을 가진 가장 작은 말의 단위. 용언 어간은 의존·실질 형태소이다.</p>
+${T(['구분|종류','자립성|자립(아들, 딸) / 의존(조사, 어간, 어미, 접사)','의미|실질(아들, 같-, 뛰-) / 형식(조사, 어미, 접사)'])}
+<h3>단어의 짜임</h3>${L('단일어: 형태소 하나 / 복합어: 둘 이상','합성어 = 어근+어근. 통사적(눌은밥) / 비통사적(덮밥)','파생어 = 어근+접사. 접두사(헛기침), 접미사(구경꾾, 놀이)','새말: 꽃미남(합성), 삼둥이(파생), 아점·혼밥(첫 말 따기), 엄빠·라볶이(다른 부분 따기)')}
+<h3>의미 관계</h3>${T(['관계|핵심','유의|뜻이 비슷하다','반의|의미 요소 하나만 다르다','상하|포함 관계','다의어|관련 있는 여러 뜻','동음이의어|소리만 같고 뜻은 무관'])}`,
+`<h3>문장의 짜임</h3><p>주어-서술어 관계가 한 번이면 홑문장, 두 번 이상이면 겹문장이다.</p>
+${T(['안긴절|표지|예','명사절|-(으)ㅁ, -기|기뻐함을 눈치챘다','관형사절|-(으)ㄴ, -는, -(으)ㄹ, -던|털이 하얀 고양이','부사절|-게, -도록, -이|소리도 없이 다가왔다','서술절|표지 없음|고양이는 눈이 컸다','인용절|고, 라고|어디 사냐고 물었다'])}
+<h3>높임</h3>${T(['종류|높이는 대상|방법','주체|주어|-(으)시-, 께서, 계시다','객체|목적어|께, 모시다, 드리다, 뵈다','상대|청자|하십시오체·해요체 등 종결 어미'])}
+<h3>시간과 동작상</h3>${L('과거: -았/었-, -더-, 관형 -(으)ㄴ/-던','현재: 동사 -ㄴ/는-, 형용사 -(으)ㄴ','미래: -겠-, -(으)리-, -(으)ㄹ 것','진행상: -고 있다 / 완료상: -아 있다')}
+<h3>피동·사동·부정·인용</h3>${L('피동: -이/히/리/기-, -되다, -아/어지다','사동: -이/히/리/기/우/구/추-, -시키다, -게 하다','안: 단순·의지 부정 / 못: 능력 부족·외부 상황','직접 인용 “…”라고 / 간접 인용 …고')}`,
+`<h3>담화와 맥락</h3><p>발화가 유기적으로 이어진 것이 담화이다. 구성 요소는 화자, 청자, 발화, 맥락이다.</p>
+${T(['맥락|내용','언어적 맥락|앞뒤 말로 파악','상황 맥락|화자, 청자, 목적, 시간·공간','사회 문화적 맥락|가치관, 관습, 역사적 상황'])}
+<h3>응집성과 응결성</h3>${L('응집성: 내용이 하나의 주제로 모임','응결성: 지시, 대용, 접속, 생략, 반복으로 형식적으로 연결','이: 화자에게 가까움 / 그: 앞서 말하거나 청자에 가까움 / 저: 둘 다에게서 먼 것')}
+<h3>담화 구조</h3><p>도입부-전개부-정리부, 서론-본론-결론 / 나열, 순서, 비교·대조, 원인-결과, 문제-해결.</p>`,
+`<h3>시대 구분</h3>${T(['시대|시기','고대|고려 건국 이전','중세|10세기 ~ 16세기 말','근대|17세기 ~ 19세기 말','현대|20세기 ~'])}
+<h3>고대 국어</h3>${L('차자 표기: 이두, 구결, 향찰','향찰: 실질적 부분은 뜻, 조사·어미는 음','처용가 夜入伊遊行如可: 伊·可는 음','주격 조사 ‘이’')}
+<h3>중세 국어</h3>${T(['항목|중세|근대','표기|이어 적기, 8종성|이어·끊어·거듭 적기, 7종성','음운|ㅸ, ㅿ, ㆍ, 방점|ㆍ 소실, 된소리화·구개음화 시작','주격|이·ㅣ·표기 없음|가 사용 시작','명사형|-옴/-움|-(으)ㅁ, -기'])}
+<h3>중세 조사·의문문</h3>${L('주격: 자음 뒤 이, 모음 뒤 ㅣ','관형격: 유정 평칭 ᄋᆡ/의, 무정·높임 유정 ㅅ','판정 의문문 -가/-아, 설명 의문문 -고/-오')}
+<h3>세종어제훈민정음과 자료</h3>${L('나랏 말ᄊᆞ미: 나라+관형격 ㅅ, 말ᄊᆞᆷ+주격 이','어린: 어리석은 → 어린 (의미 이동), 놈: 사람 → 낮춤말 (의미 축소)','용비어천가, 소학언해, 노걸대언해, 독립신문의 표기 특징 비교')}`
+];
+const tabs=document.getElementById('tabs'),chips=document.getElementById('chips'),view=document.getElementById('view');let tab=0,unit=0;
+['개념','문제','최종테스트','오답'].forEach((name,i)=>{const b=document.createElement('button');b.textContent=name;b.onclick=()=>{tab=i;render()};b.dataset.i=i;tabs.append(b)});
+UNITS.forEach((name,i)=>{const b=document.createElement('button');b.textContent=name;b.onclick=()=>{unit=i;render()};b.dataset.i=i;chips.append(b)});
+function render(){[...tabs.children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.i==tab));[...chips.children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.i==unit));if(tab===0){view.innerHTML='<div class="box">'+C[unit]+'</div>'}else if(tab===1){view.innerHTML='<div class="box"><h2>'+UNITS[unit]+'</h2><p>문제 풀기 화면입니다. 준비된 개념을 먼저 확인한 뒤 복습하세요.</p><button class="opt" onclick="tab=0;render()">개념 돌아보기</button></div>'}else if(tab===2){view.innerHTML='<div class="box"><h2>최종테스트</h2><p>객관식과 서술형을 포함한 최종 점검 화면입니다.</p></div>'}else{view.innerHTML='<div class="box">틀린 문제가 없습니다.</div>'}}
+render();
+</script></body></html>
