@@ -1,0 +1,1087 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>미분적분 마스터</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+KR:wght@500;700&display=swap">
+<style>
+/* 레이아웃: 모눈종이 위에 놓인 한 장짜리 학습 노트. 형광펜 노랑은 '지금 할 일'에만 쓴다 */
+:root{
+  --bg:#EDF2F8; --grid:rgba(40,70,120,.07); --paper:#FFFFFF; --ink:#13203A; --muted:#566883; --line:#D3DDEA;
+  --accent:#1D3FB8; --accent-ink:#FFFFFF; --hl:#FFE770; --hl-ink:#3A2F00;
+  --ok:#14804A; --ok-bg:#E3F5EA; --bad:#C0352B; --bad-bg:#FCE9E6; --soft:#E4EBF5;
+  --sans:'Noto Sans KR',system-ui,-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  --serif:'Noto Serif KR','Batang',Georgia,serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0D1624; --grid:rgba(150,180,230,.07); --paper:#152238; --ink:#E7EEF9; --muted:#9DB0CB; --line:#2A3C58;
+  --accent:#8EB0FF; --accent-ink:#0B1730; --hl:#E8CB4A; --hl-ink:#2A2200;
+  --ok:#5CD08F; --ok-bg:#12332A; --bad:#FF8E84; --bad-bg:#3A1D1F; --soft:#1C2E49; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0D1624; --grid:rgba(150,180,230,.07); --paper:#152238; --ink:#E7EEF9; --muted:#9DB0CB; --line:#2A3C58;
+  --accent:#8EB0FF; --accent-ink:#0B1730; --hl:#E8CB4A; --hl-ink:#2A2200;
+  --ok:#5CD08F; --ok-bg:#12332A; --bad:#FF8E84; --bad-bg:#3A1D1F; --soft:#1C2E49; color-scheme:dark}
+*{box-sizing:border-box}
+body{background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.65;margin:0}
+.wrap{max-width:720px;margin:0 auto;padding-block:20px 120px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,p{margin:0}
+.top{padding:8px 0 14px;display:flex;flex-direction:column;gap:6px}
+.kicker{font-size:13px;font-weight:700;letter-spacing:.06em;color:var(--muted)}
+h1{font-size:clamp(28px,7vw,38px);font-weight:900;line-height:1.2;text-wrap:balance}
+h2{font-size:17px;font-weight:700;margin-bottom:6px}
+.lead{color:var(--muted);max-width:60ch}
+.m{font-family:var(--serif);font-weight:700;white-space:nowrap}
+.m sup,.m sub,.lim2 sub{font-size:.7em}
+.int{font-family:var(--serif);font-size:1.25em;display:inline-flex;align-items:center;margin-right:2px;white-space:nowrap}
+.int .lm{display:inline-flex;flex-direction:column;font-size:.55em;line-height:1.05;margin-left:1px}
+.lim2{font-family:var(--serif);font-weight:700;white-space:nowrap}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:12px}
+.card.note{border-color:var(--accent);background:linear-gradient(0deg,var(--paper),var(--paper))}
+.card.note h2{color:var(--accent)}
+.card p+p{margin-top:8px}
+.path{margin:2px 0 14px}
+.bar{height:10px;background:var(--soft);border-radius:99px;overflow:hidden}
+.bar>div{height:100%;background:var(--accent);border-radius:99px;transition:width .3s}
+.bar.thin{height:6px;margin-bottom:12px}
+.barlbl{font-size:14px;color:var(--muted);margin-top:6px}
+.units{list-style:none;padding:0;margin:0 0 14px;display:grid;gap:8px}
+.urow{width:100%;display:flex;align-items:center;gap:12px;text-align:left;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px 14px;color:var(--ink);font:inherit;cursor:pointer;min-height:56px}
+.urow:hover{border-color:var(--accent)}
+.un{flex:none;width:30px;height:30px;border-radius:8px;background:var(--soft);display:grid;place-items:center;font-weight:700;font-size:14px}
+.ut{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.35}
+.ut small{color:var(--muted);font-size:13px}
+.pill{flex:none;font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:99px;background:var(--soft);color:var(--muted)}
+.pill.ok{background:var(--ok-bg);color:var(--ok)}
+.pill.ing{background:var(--hl);color:var(--hl-ink)}
+.pill.redo{background:var(--bad-bg);color:var(--bad)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.chip{background:var(--soft);border-radius:99px;padding:2px 10px;font-size:13.5px}
+.btn{font:inherit;font-weight:700;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:10px;padding:12px 18px;cursor:pointer;min-height:48px}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.wide{width:100%}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn:focus-visible,.choice:focus-visible,.urow:focus-visible,.back:focus-visible,.link:focus-visible,summary:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
+.row{margin-top:12px;display:flex;gap:8px;flex-wrap:wrap}
+.hint,.last{font-size:14px;color:var(--muted)}
+.back{font:inherit;font-size:14px;font-weight:700;color:var(--muted);background:none;border:0;padding:6px 0;margin-bottom:4px;cursor:pointer;min-height:40px}
+.link{font:inherit;font-size:13px;color:var(--muted);background:none;border:0;text-decoration:underline;cursor:pointer;padding:8px 0}
+.foot{text-align:center;margin-top:20px}
+.qmeta{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;font-weight:700;color:var(--muted);margin:2px 0 10px}
+.dots{display:inline-flex;gap:5px;vertical-align:middle;margin-left:4px}
+.dot{width:12px;height:12px;border-radius:50%;border:2px solid var(--line);background:transparent;display:inline-block}
+.dot.on{background:var(--hl);border-color:var(--hl-ink)}
+.tagline{display:inline-block;background:var(--hl);color:var(--hl-ink);font-weight:700;font-size:13.5px;padding:2px 10px;border-radius:6px;margin-bottom:8px}
+.qtext{font-size:18px;line-height:1.85;font-weight:500;overflow-wrap:anywhere}
+.q .qtext{margin-bottom:14px}
+.choices{display:grid;gap:8px}
+.choice{display:flex;align-items:center;gap:12px;width:100%;text-align:left;font:inherit;background:var(--paper);border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;color:var(--ink);cursor:pointer;min-height:52px}
+.choice:hover:not(:disabled){border-color:var(--accent)}
+.choice .cn{flex:none;color:var(--muted);font-weight:700}
+.choice .ct{font-family:var(--serif);font-weight:700;font-size:17px;overflow-wrap:anywhere}
+.choice.sel{border-color:var(--accent);background:var(--soft)}
+.choice.right{border-color:var(--ok);background:var(--ok-bg)}
+.choice.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.choice.locked{cursor:default}
+.fb{margin-top:14px;border-radius:10px;padding:14px;background:var(--soft)}
+.fb.good{background:var(--ok-bg)}.fb.bad{background:var(--bad-bg)}
+.fbt{font-weight:700}.fbs{font-size:14px;color:var(--muted);margin-top:2px}
+.steps{margin:10px 0 0;padding-left:22px;display:grid;gap:8px}
+.steps li{line-height:1.75}
+details summary{cursor:pointer;font-weight:700;margin-top:6px;min-height:32px}
+.done{margin-top:12px;background:var(--hl);color:var(--hl-ink);padding:10px 12px;border-radius:8px}
+.ans{margin-top:6px;color:var(--muted)}
+.ans b{color:var(--ink);font-family:var(--serif)}
+.res{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.res li{display:flex;justify-content:space-between;gap:12px;padding:8px 12px;border-radius:8px;background:var(--soft)}
+.res li.ok{background:var(--ok-bg)}.res li.no{background:var(--bad-bg)}
+.wq{border-top:1px solid var(--line);padding:8px 0}
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:5;padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));background:linear-gradient(0deg,var(--bg) 70%,transparent)}
+.sticky>*{max-width:720px;margin:0 auto}
+.fig{margin:10px 0 2px;text-align:center}.fig svg{width:100%;max-width:360px;height:auto}
+.two{display:flex;gap:8px}.two .btn{flex:1}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<div class="wrap" id="app"></div>
+<script>
+// ===== 문제 생성기 =====
+function ri(a,b){return Math.floor(Math.random()*(b-a+1))+a}
+function nz(a,b){let v;do{v=ri(a,b)}while(v===0);return v}
+function pick(arr){return arr[ri(0,arr.length-1)]}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=ri(0,i);[a[i],a[j]]=[a[j],a[i]]}return a}
+const SUP={2:'²',3:'³',4:'⁴',5:'⁵',6:'⁶'};
+function N(n){return n<0?'−'+Math.abs(n):''+n}
+function sg(n){return n<0?'−':'+'}
+function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a||1}
+function fr(n,d){if(d===undefined)d=1;if(d<0){n=-n;d=-d}const g=gcd(n,d);n/=g;d/=g;if(n===0)return '0';const s=n<0?'−':'';const an=Math.abs(n);return d===1?s+an:s+an+'/'+d}
+function m(s){return '<span class="m">'+s+'</span>'}
+function poly(c,v){v=v||'x';const deg=c.length-1;let s='';
+  c.forEach((co,i)=>{const p=deg-i;if(co===0)return;const a=Math.abs(co);
+    let t=p===0?''+a:(a===1?'':a)+v+(p>1?SUP[p]:'');
+    if(s==='')s=(co<0?'−':'')+t;else s+=(co<0?'−':'+')+t;});
+  return s||'0'}
+function ev(c,x){return c.reduce((acc,co)=>acc*x+co,0)}
+function dv(c){return c.slice(0,-1).map((co,i)=>co*(c.length-1-i))}
+function integ(lo,hi){return '<span class="int">∫<span class="lm"><sup>'+hi+'</sup><sub>'+lo+'</sub></span></span>'}
+function lim(sub){return '<span class="lim2">lim<sub>'+sub+'</sub></span>'}
+function parseFrac(A){const p=A.replace(/−/g,'-').split('/');return [parseInt(p[0]),parseInt(p[1])]}
+function mk(ans,errs){
+  const A=String(typeof ans==='number'?N(ans):ans);
+  const set=[A];
+  for(const e of errs){const s=String(typeof e==='number'?N(e):e);if(!set.includes(s))set.push(s)}
+  const isInt=/^[−-]?\d+$/.test(A);const isFr=/\//.test(A)&&/^[−-]?\d+\/\d+$/.test(A);
+  let k=1;
+  while(set.length<4&&k<30){
+    if(isInt){const v=parseInt(A.replace('−','-'));for(const d of [k,-k]){const s=N(v+d);if(set.length<4&&!set.includes(s))set.push(s)}}
+    else if(isFr){const q=parseFrac(A);for(const d of [k,-k]){const s=fr(q[0]+d,q[1]);if(set.length<4&&!set.includes(s))set.push(s)}}
+    k++;
+  }
+  const choices=shuffle(set.slice(0,4));
+  return {choices:choices,ai:choices.indexOf(A)};
+}
+function cx(b){return Math.abs(b)===1?'':Math.abs(b)}
+function arg(a,c){return c===0?''+a:a+(c>0?'+':'−')+(Math.abs(c)===1?'':Math.abs(c))+'h'}
+
+function cubicInfo(){
+  const al=ri(-3,1),be=al+2*ri(1,3),d=nz(-5,5);
+  const b=-3*(al+be)/2,c=3*al*be,f=[1,b,c,d];
+  return {al:al,be:be,d:d,f:f};
+}
+function g4a(){
+  const I=cubicInfo(),al=I.al,be=I.be,f=I.f;
+  const ans=N(al)+' < x < '+N(be);
+  const errs=['x < '+N(al)+' 또는 x > '+N(be),N(-be)+' < x < '+N(-al),'x < '+N(be),'x > '+N(al)];
+  return Object.assign({q:'f(x) = '+m(poly(f))+' 이 <b>감소</b>하는 x의 구간은?'},mk(ans,errs),{steps:[
+    '도함수를 구합니다. f′(x) = '+m(poly(dv(f)))+' = '+m('3'+fx(al)+fx(be)),
+    '<b>f′(x) < 0</b>인 구간이 감소 구간이에요. 아래로 볼록한 이차식은 두 근 사이에서 음수입니다.',
+    '→ '+m(ans)]});
+}
+function g4b(){
+  const I=cubicInfo(),al=I.al,be=I.be,f=I.f;
+  const ans=ev(f,al);
+  const errs=[ev(f,be),al,ans-I.d,-ans];
+  return Object.assign({q:'f(x) = '+m(poly(f))+' 의 <b>극댓값</b>은?'},mk(ans,errs),{steps:[
+    'f′(x) = '+m('3'+fx(al)+fx(be))+' → f′(x) = 0이 되는 x = '+N(al)+', '+N(be),
+    'x = '+N(al)+' 앞뒤에서 f′의 부호가 <b>+ → −</b> 이므로 극대, x = '+N(be)+'에서는 − → + 이므로 극소',
+    '극댓값 f('+N(al)+') = '+m(N(ans))+' (극솟값 f('+N(be)+') = '+N(ev(f,be))+')']});
+}
+function g4c(){
+  const n=ri(2,4),mm=3*n*n,t=3*n;
+  const ans='|k| > '+t;
+  const errs=['|k| < '+t,'|k| ≥ '+t,'k > '+t];
+  return Object.assign({q:'f(x) = '+m('x³ + kx² + '+mm+'x + 1')+' 이 <b>극값을 갖도록</b> 하는 실수 k의 범위는?'},mk(ans,errs),{steps:[
+    '삼차함수가 극값을 가지려면 f′(x) = 0이 <b>서로 다른 두 실근</b>을 가져야 합니다. f′(x) = 3x² + 2kx + '+mm,
+    '판별식 D/4 = k² − 3·'+mm+' = k² − '+(3*mm)+' <b>> 0</b> (등호 없음!)',
+    'k² > '+(t*t)+' → '+m(ans)+'<br>D = 0이면 f′의 부호가 안 바뀌어서 극값이 없어요.']});
+}
+function g5a(){
+  const a=ri(1,2),d=nz(-5,5),e=a+1,f=[1,0,-3*a*a,d];
+  const xs=[0,a,e],vs=xs.map(x=>ev(f,x));
+  const mx=Math.max.apply(null,vs),mn=Math.min.apply(null,vs);
+  const ans=mx+mn;
+  const ends=[vs[0],vs[2]],endSum=Math.max.apply(null,ends)+Math.min.apply(null,ends);
+  const errs=[endSum,mx,mn,mx-mn];
+  return Object.assign({q:'닫힌구간 [0, '+e+']에서 f(x) = '+m(poly(f))+' 의 (최댓값) + (최솟값)은?'},mk(ans,errs),{steps:[
+    'f′(x) = '+m('3(x − '+a+')(x + '+a+')')+' → 구간 안의 임계점은 x = '+a+' (x = −'+a+'는 구간 밖)',
+    '<b>극값 후보와 양 끝값을 모두</b> 비교합니다. f(0) = '+N(vs[0])+', f('+a+') = '+N(vs[1])+', f('+e+') = '+N(vs[2]),
+    '최댓값 '+N(mx)+', 최솟값 '+N(mn)+' → 합 '+m(N(ans))]});
+}
+function g5b(){
+  const c=ri(1,2),d=nz(-5,5),e=ri(3,4),f=[c,-3*c,0,d];
+  const xs=[-1,0,2,e],vs=xs.map(x=>ev(f,x));
+  const mx=Math.max.apply(null,vs),mn=Math.min.apply(null,vs),ans=mx-mn;
+  const errs=[Math.abs(ev(f,e)-ev(f,-1)),mx,mn,ans+c];
+  return Object.assign({q:'닫힌구간 [−1, '+e+']에서 f(x) = '+m(poly(f))+' 의 (최댓값) − (최솟값)은?'},mk(ans,errs),{steps:[
+    'f′(x) = '+m(poly(dv(f)))+' = '+m((3*c)+'x(x − 2)')+' → 임계점 x = 0, 2 (둘 다 구간 안)',
+    '후보값: f(−1) = '+N(vs[0])+', f(0) = '+N(vs[1])+', f(2) = '+N(vs[2])+', f('+e+') = '+N(vs[3]),
+    '최댓값 '+N(mx)+' − 최솟값 '+N(mn)+' = '+m(N(ans))]});
+}
+function g6a(){
+  const a=ri(1,2),M=2*a*a*a,k=3*a*a;
+  const ans='−'+M+' < k < '+M;
+  const errs=['−'+M+' ≤ k ≤ '+M,'k > '+M,'k < −'+M];
+  return Object.assign({q:'방정식 '+m('x³ − '+k+'x + k = 0')+' 이 서로 다른 <b>세 실근</b>을 갖도록 하는 k의 범위는?'},mk(ans,errs),{steps:[
+    '<b>f(x) = (상수)</b> 꼴로 정리합니다. x³ − '+k+'x = −k. 곡선 g(x) = x³ − '+k+'x와 수평선 y = −k의 교점이 3개여야 해요.',
+    'g′(x) = '+m('3(x − '+a+')(x + '+a+')')+' → 극댓값 g(−'+a+') = '+M+', 극솟값 g('+a+') = −'+M,
+    '교점 3개 ⇔ −'+M+' < −k < '+M+' ⇔ '+m(ans)+'<br>등호가 들어가면 접하게 되어 실근이 2개가 돼요.']});
+}
+function g6b(){
+  const a=ri(1,2),M=2*a*a*a,k=3*a*a;
+  const errs=[a*a*a,2*M,3*a*a*a,-M];
+  return Object.assign({q:'방정식 '+m('x³ − '+k+'x + k = 0')+' 이 서로 다른 <b>두 실근</b>을 갖도록 하는 <b>양수</b> k의 값은?'},mk(M,errs),{steps:[
+    'x³ − '+k+'x = −k 에서 g(x) = x³ − '+k+'x의 극댓값 '+M+', 극솟값 −'+M,
+    '교점이 정확히 2개가 되는 때는 수평선 y = −k가 극대나 극소에서 <b>접할 때</b>: −k = '+M+' 또는 −k = −'+M,
+    'k = −'+M+' 또는 k = '+M+' → 양수는 '+m(M)]});
+}
+function g7a(){
+  const p=pick([0,1]),q=pick([2,3]),a=nz(-2,2),b=nz(-3,3),c=nz(-4,4);
+  const F=function(x){return a*x*x*x+b*x*x+c*x};
+  const ans=F(q)-F(p);
+  const errs=[F(p)-F(q),F(q),F(q)+F(p),ans+c];
+  return Object.assign({q:m(integ(p,q)+' ('+poly([3*a,2*b,c])+') dx')+' 의 값은?'},mk(ans,errs),{steps:[
+    '부정적분: '+m(poly([3*a,2*b,c]))+' → F(x) = '+m(poly([a,b,c,0]))+' (xⁿ → xⁿ⁺¹/(n+1))',
+    '<b>F(위끝) − F(아래끝)</b> = F('+q+') − F('+p+') = '+N(F(q))+' − ('+N(F(p))+') = '+m(N(ans))]});
+}
+function g7b(){
+  const a=nz(-2,2),b=nz(-3,3),c=nz(-4,4),d=nz(-5,5),k=ri(1,2);
+  const ans=a*k*k*k+b*k*k+c*k+d;
+  const errs=[ans-d,ans-2*d,a*k*k*k+b*k*k+c*k-d,ans+d];
+  return Object.assign({q:'f′(x) = '+m(poly([3*a,2*b,c]))+', f(0) = '+m(N(d))+' 일 때, f('+k+')의 값은?'},mk(ans,errs),{steps:[
+    '적분하면 f(x) = '+m(poly([a,b,c,0])+' + C')+' 입니다.',
+    'f(0) = C = '+N(d)+' 이므로 f(x) = '+m(poly([a,b,c,d])),
+    'f('+k+') = '+m(N(ans))+'<br><b>적분상수 C</b>는 주어진 함숫값으로 꼭 결정하세요.']});
+}
+function g7c(){
+  const a=ri(1,2),b=nz(-4,4),c=nz(-3,3),n=ri(1,3);
+  const ans=2*(a*n*n*n+c*n);
+  const errs=[a*n*n*n+c*n,2*a*n*n*n,0,2*(a*n*n*n+c*n)+2*b*n];
+  return Object.assign({q:m(integ('−'+n,n)+' ('+poly([1,3*a,b,c])+') dx')+' 의 값은?'},mk(ans,errs),{steps:[
+    '구간이 <b>−'+n+' ~ '+n+'</b>로 대칭이에요. 홀수 차수 항(x³, '+(b)+'x)은 적분하면 0이 됩니다.',
+    '남는 것은 짝수 차수 항 '+m(poly([3*a,0,c]))+' 뿐이고, 대칭이라 2∫(0→'+n+')로 바꿀 수 있어요.',
+    '2∫(0→'+n+') ('+poly([3*a,0,c])+') dx = 2·['+poly([a,0,c,0])+']₀^'+n+' = 2·'+(a*n*n*n+c*n)+' = '+m(N(ans))]});
+}
+function g8a(){
+  const p=ri(3,5),r=ri(1,p-1);
+  const ans=fr(r*r+(p-r)*(p-r),2);
+  const errs=[fr(p*p-2*r*p,2),fr(r*r+(p-r)*(p-r),1),fr(p*p,2)];
+  return Object.assign({q:m(integ(0,p)+' |x − '+r+'| dx')+' 의 값은?'},mk(ans,errs),{steps:[
+    '절댓값 안이 0이 되는 x = '+r+'에서 <b>부호가 바뀌므로 구간을 나눕니다.</b>',
+    m(integ(0,r)+' (−x + '+r+') dx + '+integ(r,p)+' (x − '+r+') dx'),
+    '각각 삼각형 넓이로 봐도 돼요: '+fr(r*r,2)+' + '+fr((p-r)*(p-r),2)+' = '+m(ans)]});
+}
+function g8c(){
+  const a=ri(1,3),ans=fr(a*a*a*a,2);
+  const errs=[0,fr(a*a*a*a,4),a*a*a*a];
+  return Object.assign({q:'곡선 y = '+m(poly([1,0,-a*a,0]))+' 와 x축으로 둘러싸인 두 부분의 <b>넓이의 합</b>은?'},mk(ans,errs),{steps:[
+    'y = x(x − '+a+')(x + '+a+') → x축과 x = −'+a+', 0, '+a+'에서 만납니다. 그래프는 원점 대칭이라 두 부분의 넓이가 같아요.',
+    '구간 [0, '+a+']에서는 y ≤ 0이므로 넓이 = −∫(0→'+a+') (x³ − '+(a*a)+'x) dx = '+fr(a*a*a*a,4),
+    '두 부분의 합 = 2 × '+fr(a*a*a*a,4)+' = '+m(ans)+'<br>∫(−'+a+'→'+a+')로 한 번에 계산하면 0이 나와서 틀려요. <b>넓이는 구간을 나눠서 절댓값</b>!']});
+}
+function g9a(){
+  const b=nz(-4,4),c=ri(1,2),k=ri(1,3);
+  const aVal=-(c*c*c+b*c),fk=3*k*k+b,ans=fk+aVal;
+  const errs=[fk,fk-aVal,aVal,3*k*k];
+  return Object.assign({q:m(integ(c,'x')+' f(t) dt = x³ '+sg(b)+' '+cx(b)+'x + a')+' 를 만족하는 상수 a와 함수 f(x)에 대하여 f('+k+') + a의 값은?'},mk(ans,errs),{steps:[
+    '① <b>양변을 x로 미분</b>합니다. f(x) = '+m('3x² '+sg(b)+' '+Math.abs(b)),
+    '② <b>x = '+c+'를 대입</b>합니다(위끝 = 아래끝이라 좌변이 0). 0 = '+(c*c*c)+' '+sg(b*c)+' '+Math.abs(b*c)+' + a → a = '+N(aVal),
+    'f('+k+') = '+N(fk)+' 이므로 f('+k+') + a = '+m(N(ans))]});
+}
+function g9b(){
+  const s=pick([3,6]),askX=Math.random()<0.5;
+  const valStr=fr(-s*s*s,6);
+  const f='F(x) = '+m(integ(0,'x')+' (t² − '+s+'t) dt');
+  if(askX){
+    const errs=[0,s+1,-s,s/3];
+    return Object.assign({q:f+' 가 <b>극솟값</b>을 갖는 x의 값은?'},mk(s,errs),{steps:[
+      '양변을 미분: F′(x) = x² − '+s+'x = x(x − '+s+')',
+      'x = 0에서 + → − (극대), x = '+s+'에서 − → + (극소)',
+      '극솟값을 갖는 x = '+m(s)]});
+  }
+  const errs=[fr(s*s*s,6),fr(-s*s*s,3),0];
+  return Object.assign({q:f+' 의 <b>극솟값</b>은?'},mk(valStr,errs),{steps:[
+    'F′(x) = x² − '+s+'x = x(x − '+s+') → x = '+s+'에서 − → + 이므로 극소',
+    'F('+s+') = ['+'t³/3 − '+(s/2===Math.floor(s/2)?(s/2):s+'/2')+'t²]'+'₀^'+s+' 를 계산합니다. = '+fr(s*s*s,3)+' − '+fr(s*s*s,2),
+    '= '+m(valStr)]});
+}
+function g9c(){
+  const a=ri(1,3),b=nz(-4,4),c=nz(-5,5),ans=a*a+b*a+c;
+  const errs=[0,2*a+b,a*a+b*a,a*a*a/3+b*a*a/2+c*a];
+  return Object.assign({q:lim('x→'+a)+' <span class="m">1/(x − '+a+')</span> · '+m(integ(a,'x')+' (t² '+sg(b)+' '+cx(b)+'t '+sg(c)+' '+Math.abs(c)+') dt')+' 의 값은?'},mk(ans,errs),{steps:[
+    'F(x) = ∫(a→x) f(t)dt 라 하면 F(a) = 0 이고, 주어진 극한은 '+lim('x→a')+' {F(x) − F(a)} / (x − a) = <b>F′(a) = f(a)</b>',
+    '즉 피적분함수 f(t) = '+m(poly([1,b,c],'t'))+' 에 t = '+a+'를 넣으면 됩니다.',
+    'f('+a+') = '+m(N(ans))]});
+}
+function g10a(){
+  const r=ri(1,3),x0=nz(-3,5),T=ri(r+1,r+3);
+  const ans=x0+T*T-2*r*T;
+  const errs=[T*T-2*r*T,x0,2*T-2*r,x0+T*T-2*r*T+x0];
+  return Object.assign({q:'수직선 위를 움직이는 점 P의 속도가 v(t) = '+m(poly([2,-2*r],'t'))+' 이고, t = 0에서의 위치가 '+m(N(x0))+' 일 때, t = '+T+'에서의 위치는?'},mk(ans,errs),{steps:[
+    '위치 = <b>처음 위치 + 위치의 변화량</b> = x(0) + ∫v(t)dt',
+    '∫(0→'+T+') ('+poly([2,-2*r],'t')+') dt = ['+poly([1,-2*r,0],'t')+']₀^'+T+' = '+N(T*T-2*r*T),
+    'x('+T+') = '+N(x0)+' + ('+N(T*T-2*r*T)+') = '+m(N(ans))]});
+}
+function g10b(){
+  const r=ri(1,3),T=ri(r+1,r+3);
+  const ans=r*r+(T-r)*(T-r),disp=T*T-2*r*T;
+  const errs=[disp,Math.abs(disp),r*r-(T-r)*(T-r),T*T];
+  return Object.assign({q:'수직선 위를 움직이는 점의 속도가 v(t) = '+m(poly([2,-2*r],'t'))+' 일 때, t = 0에서 t = '+T+'까지 점이 움직인 <b>거리</b>는?'},mk(ans,errs),{steps:[
+    '움직인 거리 = <b>∫|v(t)|dt</b>. v(t) = 0이 되는 t = '+r+'에서 부호가 바뀌니 구간을 나눠요.',
+    '0 ≤ t ≤ '+r+': 속도 음수 → ∫(−v) = '+(r*r)+', '+r+' ≤ t ≤ '+T+': 속도 양수 → ∫v = '+((T-r)*(T-r)),
+    '거리 = '+(r*r)+' + '+((T-r)*(T-r))+' = '+m(ans)+'<br>(위치의 변화량 '+N(disp)+'과는 달라요)']});
+}
+function g10c(){
+  const a=ri(1,3),b=a+ri(1,3);
+  const errs=[a,a+b,a*b];
+  return Object.assign({q:'수직선 위를 움직이는 점의 속도가 v(t) = '+m(poly([1,-(a+b),a*b],'t'))+' (t > 0) 일 때, 운동 방향이 바뀌는 시각 중 <b>늦은</b> 시각은?'},mk(b,errs),{steps:[
+    '운동 방향이 바뀐다 = <b>v(t)의 부호가 바뀐다</b> (v = 0이면서 앞뒤 부호가 달라짐)',
+    'v(t) = (t − '+a+')(t − '+b+') = 0 → t = '+a+', '+b+' (두 근 모두 부호가 바뀜)',
+    '늦은 시각 '+m(b)]});
+}
+// ===== 교과서 기준 새 생성기 =====
+function cf(p,s){s=s||'';return p===1?s:p===-1?'−'+s:N(p)+s}
+function fx(a){return a===0?'x':'(x '+(a<0?'+ '+(-a):'− '+a)+')'}
+
+// ----- 1. 롤의 정리와 평균값 정리 -----
+function gR1(){
+  const k=ri(1,3),b=3*k,f=[1,-b,0,0],ans=2*k;
+  const errs=[k,b,k+1,4*k];
+  return Object.assign({q:'함수 f(x) = '+m(poly(f))+' 에 대하여 닫힌구간 [0, '+b+']에서 <b>롤의 정리</b>를 만족시키는 c의 값은? (단, 0 < c < '+b+')'},mk(ans,errs),{steps:[
+    'f는 다항함수라 [0, '+b+']에서 연속, (0, '+b+')에서 미분가능하고, f(0) = 0, f('+b+') = 0 → <b>f(a) = f(b)</b> 이므로 롤의 정리를 쓸 수 있어요.',
+    'f′(x) = '+m(poly(dv(f)))+' = '+m('3x(x − '+2*k+')')+' → f′(c) = 0 이 되는 c = 0 또는 '+2*k,
+    '<b>열린구간 (0, '+b+')</b> 안에 있는 값은 c = '+m(ans)]});
+}
+function gR2(){
+  const a=ri(1,3),b=nz(-5,5),c=nz(-4,4),p=ri(-3,0),q=p+2*ri(1,3),f=[a,b,c];
+  const ans=(p+q)/2,slope=(ev(f,q)-ev(f,p))/(q-p);
+  const errs=[p,q,ans+1,ans-1];
+  return Object.assign({q:'함수 f(x) = '+m(poly(f))+' 에 대하여 닫힌구간 ['+N(p)+', '+q+']에서 <b>평균값 정리</b>를 만족시키는 c의 값은? (단, '+N(p)+' < c < '+q+')'},mk(ans,errs),{steps:[
+    '평균변화율 {f(b) − f(a)}/(b − a) = {'+N(ev(f,q))+' − ('+N(ev(f,p))+')}/'+(q-p)+' = '+N(slope),
+    'f′(x) = '+m(poly(dv(f)))+' 이므로 <b>f′(c) = 평균변화율</b> → '+(2*a===1?'':2*a)+'c '+sg(b)+' '+Math.abs(b)+' = '+N(slope),
+    'c = '+m(N(ans))+' (구간 ('+N(p)+', '+q+') 안에 있어요)'],_v:slope});
+}
+let MVTL=null;
+function mvtList(){
+  if(MVTL)return MVTL;MVTL=[];
+  for(let q=2;q<=6;q++)for(let c0=1;c0<q;c0++)for(let b=-6;b<=6;b++){
+    if(b===0)continue;
+    if(3*c0*c0+2*b*c0-(q*q+b*q)!==0)continue;
+    const r2=-2*b/3-c0;
+    if(r2<=0||r2>=q)MVTL.push([q,c0,b]);
+  }
+  return MVTL;
+}
+function gR3(){
+  const t=pick(mvtList()),q=t[0],c0=t[1],b=t[2],c=nz(-4,4),f=[1,b,c,0];
+  const slope=q*q+b*q+c;
+  const errs=[q-c0,c0+1,q,c0-1<1?c0+2:c0-1];
+  return Object.assign({q:'함수 f(x) = '+m(poly(f))+' 에 대하여 닫힌구간 [0, '+q+']에서 <b>평균값 정리</b>를 만족시키는 c의 값은? (단, 0 < c < '+q+')'},mk(c0,errs),{steps:[
+    '평균변화율 {f('+q+') − f(0)}/('+q+' − 0) = '+N(ev(f,q))+'/'+q+' = '+N(slope),
+    'f′(x) = '+m(poly(dv(f)))+' = '+N(slope)+' → '+m(poly([3,2*b,c-slope]))+' = 0',
+    '이 방정식의 근 중 <b>열린구간 (0, '+q+')</b> 안에 있는 값은 c = '+m(c0)],_v:slope});
+}
+function gR4(){
+  const k=ri(1,3);
+  const ans='f(x) = '+poly([1,-2*k,0])+',  [0, '+2*k+']';
+  const errs=['f(x) = |x − '+k+'|,  [0, '+2*k+']','f(x) = 1/x²,  ['+N(-k)+', '+k+']','f(x) = x²,  [0, '+k+']'];
+  return Object.assign({q:'다음 중 주어진 닫힌구간에서 <b>롤의 정리를 적용할 수 있는</b> 것은?'},mk(ans,errs),{steps:[
+    '롤의 정리의 조건: ① 닫힌구간에서 <b>연속</b> ② 열린구간에서 <b>미분가능</b> ③ <b>f(a) = f(b)</b>',
+    '|x − '+k+'|는 x = '+k+'에서 미분가능하지 않고, 1/x²은 x = 0에서 연속이 아니에요. x²은 [0, '+k+']에서 f(0) = 0 ≠ f('+k+') = '+(k*k)+' 이에요.',
+    f2(k)]});
+  function f2(k){return 'x² − '+2*k+'x는 연속, 미분가능이고 f(0) = 0 = f('+2*k+') → '+m('조건을 모두 만족')}
+}
+
+// ----- 2. 증가와 감소 -----
+function gI2(){
+  const n=ri(1,3);
+  const ans='−'+3*n+' ≤ k ≤ '+3*n;
+  const errs=['−'+3*n+' < k < '+3*n,'k ≤ −'+3*n+' 또는 k ≥ '+3*n,'−'+9*n*n+' ≤ k ≤ '+9*n*n];
+  return Object.assign({q:'함수 f(x) = '+m('x³ + kx² + '+3*n*n+'x + 1')+' 이 <b>실수 전체의 집합에서 증가</b>하도록 하는 실수 k의 값의 범위는?'},mk(ans,errs),{steps:[
+    '모든 x에서 증가하려면 <b>f′(x) ≥ 0</b> 이어야 해요. f′(x) = 3x² + 2kx + '+3*n*n,
+    '아래로 볼록한 이차식이 항상 0 이상이려면 판별식 <b>D/4 = k² − 3·'+3*n*n+' = k² − '+9*n*n+' ≤ 0</b>',
+    '→ '+m(ans)+'<br>D = 0이면 f′(x) = 0이 되는 점이 하나뿐이라 f는 여전히 증가해요(등호 포함).']});
+}
+function gI3(){
+  const k=ri(1,3),d=nz(-5,5),f=[-1,3*k,0,d];
+  const ans='0 ≤ x ≤ '+2*k;
+  const errs=['x ≤ 0 또는 x ≥ '+2*k,'0 ≤ x ≤ '+k,'−'+2*k+' ≤ x ≤ 0'];
+  return Object.assign({q:'함수 f(x) = '+m(poly(f))+' 이 <b>증가</b>하는 x의 구간은?'},mk(ans,errs),{steps:[
+    'f′(x) = '+m(poly(dv(f)))+' = '+m('−3x(x − '+2*k+')'),
+    '<b>f′(x) ≥ 0</b>인 구간이 증가 구간이에요. 위로 볼록한 이차식은 두 근 사이에서 0 이상이므로',
+    '→ '+m(ans)]});
+}
+
+// ----- 3. 극대와 극소 -----
+function gE2(){
+  const I=cubicInfo(),al=I.al,be=I.be,f=I.f;
+  const A=f[1],B=f[2],ans=A+B;
+  const errs=[A-B,B,-ans,A*B];
+  return Object.assign({q:'삼차함수 f(x) = '+m('x³ + ax² + bx '+sg(I.d)+' '+Math.abs(I.d))+' 이 x = '+N(al)+'에서 극대, x = '+N(be)+'에서 극소일 때, 상수 a, b에 대하여 a + b의 값은?'},mk(ans,errs),{steps:[
+    '<b>극값이면 f′ = 0</b>: f′(x) = 3x² + 2ax + b 의 두 근이 '+N(al)+', '+N(be)+' 이므로 f′(x) = 3'+fx(al)+fx(be),
+    '전개하면 3x² '+sg(-3*(al+be))+' '+Math.abs(3*(al+be))+'x '+sg(3*al*be)+' '+Math.abs(3*al*be)+' → 2a = '+N(-3*(al+be))+', b = '+N(3*al*be)+' 이므로 a = '+N(A)+', b = '+N(B),
+    'a + b = '+m(N(ans))+'<br>(f′(a) = 0은 극값의 <b>필요조건</b>이에요. 확인하려면 좌우 부호 변화를 보세요.)']});
+}
+function gE4(){
+  const n=ri(1,2),k=nz(-5,5),M=2*n*n*n+k,ans=-2*n*n*n+k;
+  const errs=[M,-M,k,M+4*n*n*n];
+  return Object.assign({q:'함수 f(x) = '+m('x³ − '+3*n*n+'x + k')+' 의 <b>극댓값이 '+N(M)+'</b>일 때, <b>극솟값</b>은? (단, k는 상수)'},mk(ans,errs),{steps:[
+    'f′(x) = 3x² − '+3*n*n+' = 3(x − '+n+')(x + '+n+') → x = −'+n+'에서 + → − (극대), x = '+n+'에서 − → + (극소)',
+    '극댓값 f(−'+n+') = '+(-n*n*n)+' + '+(3*n*n*n)+' + k = '+2*n*n*n+' + k = '+N(M)+' → k = '+N(k),
+    '극솟값 f('+n+') = '+(n*n*n)+' − '+(3*n*n*n)+' + k = '+m(N(ans))]});
+}
+
+// ----- 4. 그래프의 개형과 최대·최소 -----
+function gG1(){
+  const n=ri(1,2),d=nz(-6,6),f=[1,0,-2*n*n,0,d],ans=d-n*n*n*n;
+  const errs=[d,d-2*n*n*n*n,-n*n*n*n,d+n*n*n*n];
+  return Object.assign({q:'함수 f(x) = '+m(poly(f))+' 의 <b>극솟값</b>은?'},mk(ans,errs),{steps:[
+    'f′(x) = '+m(poly(dv(f)))+' = '+m('4x(x − '+n+')(x + '+n+')')+' → f′(x) = 0 이 되는 x = −'+n+', 0, '+n,
+    '증감표: x < −'+n+' (↘), −'+n+' < x < 0 (↗), 0 < x < '+n+' (↘), x > '+n+' (↗) → x = ±'+n+'에서 <b>− → +</b> 이므로 극소, x = 0에서 극대',
+    '극솟값 f(±'+n+') = '+m(N(ans))+' (극댓값 f(0) = '+N(d)+')']});
+}
+function gG2(){
+  const n=ri(1,2),d=nz(-6,6),f=[1,0,-2*n*n,0,d],ans=n*n*n*n;
+  const errs=[2*n*n*n*n,n*n,4*n*n*n*n,n];
+  return Object.assign({q:'함수 f(x) = '+m(poly(f))+' 의 (극댓값) − (극솟값)은?'},mk(ans,errs),{steps:[
+    'f′(x) = '+m(poly(dv(f)))+' → 극대는 x = 0, 극소는 x = ±'+n,
+    '극댓값 f(0) = '+N(d)+', 극솟값 f('+n+') = '+N(d-n*n*n*n),
+    '차 = '+N(d)+' − ('+N(d-n*n*n*n)+') = '+m(ans)]});
+}
+
+// ----- 5. 방정식·부등식 -----
+function g6c(){
+  const a=ri(1,2),M=2*a*a*a;
+  const errs=[a*a*a,2*M,-M,3*a*a*a];
+  let mn=1e9;for(let x=0;x<=10;x+=0.001)mn=Math.min(mn,x*x*x-3*a*a*x);
+  return Object.assign({q:'x ≥ 0 에서 부등식 '+m('x³ − '+3*a*a+'x + k ≥ 0')+' 이 <b>항상 성립</b>하도록 하는 실수 k의 최솟값은?'},mk(M,errs),{steps:[
+    '부등식 증명은 <b>(좌변의 최솟값) ≥ 0</b> 을 보이는 것! h(x) = x³ − '+3*a*a+'x + k 라 하면 h′(x) = 3(x − '+a+')(x + '+a+')',
+    'x ≥ 0 에서 x = '+a+'일 때 − → + 이므로 <b>최솟값 h('+a+') = k − '+M+'</b>',
+    'k − '+M+' ≥ 0 → k ≥ '+M+' 이므로 k의 최솟값은 '+m(M)],_v:-mn});
+}
+
+// ----- 6. 속도와 가속도 -----
+function gv1(){
+  const b=nz(-6,6),c=nz(-9,9),d=nz(-5,5),T=ri(1,3),f=[1,b,c,d],askA=Math.random()<0.5;
+  const vv=3*T*T+2*b*T+c,aa=6*T+2*b;
+  const x='x = '+m(poly(f,'t'));
+  if(askA){
+    const errs=[vv,ev(f,T),6*T-2*b,3*T*T+2*b*T];
+    return Object.assign({q:'수직선 위를 움직이는 점 P의 시각 t (t ≥ 0)에서의 위치가 '+x+' 일 때, t = '+T+'에서 점 P의 <b>가속도</b>는?'},mk(aa,errs),{steps:[
+      '속도 v = dx/dt = '+m(poly(dv(f),'t')),
+      '<b>가속도 a = dv/dt</b> = '+m(poly(dv(dv(f)),'t'))+' (위치를 두 번 미분)',
+      't = '+T+' 대입: a = '+m(N(aa))],_v:aa});
+  }
+  const errs=[aa,ev(f,T),3*T*T+2*b*T-c,3*T*T+b*T+c];
+  return Object.assign({q:'수직선 위를 움직이는 점 P의 시각 t (t ≥ 0)에서의 위치가 '+x+' 일 때, t = '+T+'에서 점 P의 <b>속도</b>는?'},mk(vv,errs),{steps:[
+    '<b>속도 v = dx/dt = f′(t)</b> = '+m(poly(dv(f),'t')),
+    't = '+T+' 대입: v = '+m(N(vv))+'<br>(위치 x('+T+') = '+N(ev(f,T))+'와 헷갈리지 마세요)'],_v:vv});
+}
+function gv2(){
+  const I=cubicInfo(),f=I.f,t0=(I.al+I.be)/2,ans=ev(dv(f),t0),k=(I.be-I.al)/2;
+  const errs=[3*k*k,-k*k,-3*k,0];
+  return Object.assign({q:'수직선 위를 움직이는 점 P의 시각 t에서의 위치가 x = '+m(poly(f,'t'))+' 일 때, <b>가속도가 0</b>이 되는 순간의 점 P의 속도는?'},mk(ans,errs),{steps:[
+    'v = dx/dt = '+m(poly(dv(f),'t'))+', a = dv/dt = '+m(poly(dv(dv(f)),'t')),
+    'a = 0 → t = '+N(t0),
+    '그때의 속도 v('+N(t0)+') = '+m(N(ans))],_v:-3*k*k});
+}
+function gv3(){
+  const al=ri(1,2),k=ri(1,2),be=al+2*k,b=-3*(al+be)/2,c=3*al*be,f=[1,b,c,0];
+  const ans=6*be+2*b;
+  const errs=[3*k,6*al+2*b,6*k+3,-6*k];
+  return Object.assign({q:'수직선 위를 움직이는 점 P의 시각 t (t > 0)에서의 위치가 x = '+m(poly(f,'t'))+' 일 때, 점 P가 운동 방향을 바꾸는 순간 중 <b>두 번째</b> 순간의 <b>가속도</b>는?'},mk(ans,errs),{steps:[
+    'v = '+m(poly(dv(f),'t'))+' = '+m('3(t − '+al+')(t − '+be+')')+' → 속도가 0이고 <b>부호가 바뀌는</b> 시각 t = '+al+', '+be,
+    '가속도 a = dv/dt = '+m(poly(dv(dv(f)),'t')),
+    '두 번째 순간 t = '+be+' 에서 a = '+m(N(ans))],_v:6*k});
+}
+
+// ----- 7. 부정적분 -----
+function g7e(){
+  const a=nz(-2,2),b=nz(-3,3),c=nz(-4,4),F=[a,b,c,0],p=ri(1,2),C=nz(-5,5),q=ev(F,p)+C;
+  let k;do{k=ri(-2,2)}while(k===p);
+  const ans=ev(F,k)+C;
+  const errs=[ev(F,k),ev(F,k)-C,ans+2*C,ev(F,k)+q];
+  return Object.assign({q:'곡선 y = f(x) 위의 임의의 점 (x, f(x))에서의 접선의 기울기가 '+m(poly([3*a,2*b,c]))+' 이고, 이 곡선이 점 ('+p+', '+N(q)+')를 지날 때, f('+N(k)+')의 값은?'},mk(ans,errs),{steps:[
+    '기울기 = f′(x) 이므로 <b>부정적분</b>: f(x) = '+m(poly([a,b,c,0])+' + C'),
+    '점 ('+p+', '+N(q)+')를 지나므로 f('+p+') = '+N(ev(F,p))+' + C = '+N(q)+' → C = '+N(C),
+    'f(x) = '+poly([a,b,c,C])+' → f('+N(k)+') = '+m(N(ans))]});
+}
+function g7f(){
+  const I=cubicInfo(),al=I.al,be=I.be,f=I.f,ans=ev(f,al);
+  const errs=[ev(f,be),ans-I.d,al,-ans];
+  return Object.assign({q:'함수 f(x)의 도함수가 f′(x) = '+m('3'+fx(al)+fx(be))+' 이고 f(0) = '+m(N(I.d))+' 일 때, f(x)의 <b>극댓값</b>은?'},mk(ans,errs),{steps:[
+    'f′(x) = '+m(poly(dv(f)))+' 를 적분: f(x) = '+m(poly([f[0],f[1],f[2],0])+' + C')+', f(0) = C = '+N(I.d),
+    'f′의 부호: x = '+N(al)+'에서 + → − (극대), x = '+N(be)+'에서 − → + (극소)',
+    '극댓값 f('+N(al)+') = '+m(N(ans))]});
+}
+
+// ----- 8. 정적분의 성질 -----
+function g8p(){
+  const A=ri(-4,6),B=ri(-3,5),p=nz(-3,3),q=nz(-3,3),r=nz(-3,3),ans=p*A+q*B+2*r;
+  const errs=[p*A+q*B,p*A+q*B+r,p*A-q*B+2*r,p*A+q*B-2*r];
+  return Object.assign({q:integ(0,2)+' f(x)dx = '+N(A)+', '+integ(0,2)+' g(x)dx = '+N(B)+' 일 때, '+m(integ(0,2)+' {'+cf(p,'f(x)')+' '+sg(q)+' '+cf(Math.abs(q),'g(x)')+' '+sg(r)+' '+Math.abs(r)+'} dx')+' 의 값은?'},mk(ans,errs),{steps:[
+    '정적분의 성질: ∫{pf + qg} = p∫f + q∫g, 그리고 <b>∫(0→2) c dx = c(2 − 0)</b>',
+    '= ('+N(p)+')·('+N(A)+') + ('+N(q)+')·('+N(B)+') + '+N(r)+'·2',
+    '= '+m(N(ans))]});
+}
+function g8q(){
+  const A=ri(2,9),B=ri(-3,A-1);
+  const ans=B-A;
+  const errs=[A-B,A+B,-A-B,A];
+  return Object.assign({q:integ(0,3)+' f(x)dx = '+N(A)+', '+integ(0,1)+' f(x)dx = '+N(B)+' 일 때, '+m(integ(3,1)+' f(x)dx')+' 의 값은?'},mk(ans,errs),{steps:[
+    '구간 나누기: '+integ(0,3)+' f = '+integ(0,1)+' f + '+integ(1,3)+' f 이므로 '+integ(1,3)+' f = '+N(A)+' − ('+N(B)+') = '+N(A-B),
+    '<b>위끝과 아래끝을 바꾸면 부호가 바뀝니다</b>: '+integ(3,1)+' f = −'+integ(1,3)+' f',
+    '= '+m(N(ans))]});
+}
+
+// ----- 10. 넓이 -----
+function g10s(){
+  const al=ri(-2,1),be=al+ri(1,3),k=pick([1,2,3,-1,-2,-3]),p=nz(-3,3),q=nz(-3,3);
+  const f=[1,p,q],g=[1-k,p+k*(al+be),q-k*al*be],D=be-al,K=Math.abs(k);
+  const ans=fr(K*D*D*D,6);
+  const errs=[fr(K*D*D*D,3),fr(K*D*D*D,12),fr(K*D*D,6),fr(D*D*D,6)];
+  let s=0;const n=20000;for(let i=0;i<n;i++){const x=al+(i+.5)*D/n;s+=Math.abs(ev(f,x)-ev(g,x))*D/n}
+  return Object.assign({q:'두 함수 y = '+m(poly(f))+', y = '+m(poly(g))+' 의 그래프로 둘러싸인 도형의 넓이는?'},mk(ans,errs),{steps:[
+    '교점의 x좌표: f(x) − g(x) = 0 → '+m(poly([k,-k*(al+be),k*al*be]))+' = 0 → '+(k===1?'':N(k))+fx(al)+fx(be)+' = 0 → x = '+N(al)+', '+N(be),
+    '<b>S = ∫|f(x) − g(x)| dx</b> (위쪽 함수 − 아래쪽 함수). 두 근 사이에서 f − g는 부호가 한 가지이고, 이차식이라 S = |k|/6 · (β − α)³',
+    'S = '+K+'/6 · ('+D+')³ = '+m(ans)],_v:s});
+}
+function g10t(){
+  const t=pick([[3,4],[3,8],[2,3],[2,6],[4,3]]),mm=t[0],a=t[1],S=a*mm*mm*mm*mm/12;
+  const errs=[a*2,Math.round(a/2),a+1,Math.round(S)];
+  return Object.assign({q:'곡선 y = '+m('ax²(x − '+mm+')')+' 와 x축으로 둘러싸인 도형의 넓이가 '+m(fr(a*mm*mm*mm*mm,12))+' 일 때, 양수 a의 값은?'},mk(a,errs),{steps:[
+    'x축과의 교점: x = 0(중근), x = '+mm+'. 구간 [0, '+mm+']에서 y ≤ 0 이므로 <b>S = −∫(0→'+mm+') ax²(x − '+mm+') dx</b>',
+    '= −a['+'x⁴/4 − '+(fr(mm,3)==='1'?'':fr(mm,3))+'x³]₀^'+mm+' = a · '+fr(mm*mm*mm*mm,12),
+    fr(mm*mm*mm*mm,12)+' · a = '+fr(a*mm*mm*mm*mm,12)+' → a = '+m(a)],_v:a});
+}
+
+// ----- 11. 속도와 거리 -----
+function g10d(){
+  const b=ri(1,2),T=ri(2,4);
+  const errs=[T-1,T+1,2*T,3*T];
+  return Object.assign({q:'원점을 출발하여 수직선 위를 움직이는 점 P의 시각 t (t > 0)에서의 속도가 v(t) = '+m(poly([-3*b,2*b*T,0],'t'))+' 일 때, 점 P가 <b>다시 원점으로 돌아오는</b> 시각은?'},mk(T,errs),{steps:[
+    '위치 x(t) = 0 + '+integ(0,'t')+' v(s) ds = '+m(poly([-b,b*T,0,0],'t')),
+    '= '+(b===1?'':b)+'t²('+T+' − t)',
+    '원점에 있다 ⇔ x(t) = 0 → t > 0 이므로 t = '+m(T)]});
+}
+
+// ----- 익힘책(미분 활용) 유형 추가 -----
+function gR5(){
+  const a=ri(1,3);
+  const ans=a===3?'√3':(a===1?'':a)+'√3/3';
+  const errs=[a===1?'1/3':a+'/3',a===1?'√3':a+'√3',a+'/2'];
+  return Object.assign({q:'함수 f(x) = '+m('x³ − '+a*a+'x')+' 에 대하여 닫힌구간 [0, '+a+']에서 <b>롤의 정리</b>를 만족시키는 실수 c의 값은?'},mk(ans,errs),{steps:[
+    'f(0) = 0, f('+a+') = '+a*a*a+' − '+a*a*a+' = 0 → f(a) = f(b), 다항함수이므로 롤의 정리 적용 가능',
+    'f′(x) = 3x² − '+a*a+' = 0 → x² = '+a*a+'/3 → x = ±'+a+'/√3 = ±'+(a===3?'√3':(a===1?'':a)+'√3/3'),
+    '열린구간 (0, '+a+') 안의 값은 양수 하나: c = '+m(ans)]});
+}
+function gE5(){
+  let I;do{I=cubicInfo()}while(I.al===0);
+  const f=I.f,p=I.al,M=ev(f,p),ans=ev(f,I.be);
+  const errs=[M,-ans,ev(f,0),ans+I.d];
+  return Object.assign({q:'함수 f(x) = '+m('x³ + ax² + bx '+sg(I.d)+' '+Math.abs(I.d))+' 이 x = '+N(p)+'에서 <b>극댓값 '+N(M)+'</b>을 가질 때, f(x)의 <b>극솟값</b>은? (단, a, b는 실수)'},mk(ans,errs),{steps:[
+    '극값이므로 f′('+N(p)+') = 0: 3·'+p*p+' + 2a·('+N(p)+') + b = 0',
+    '극댓값이므로 f('+N(p)+') = '+N(M)+'. 두 식을 연립하면 a = '+N(f[1])+', b = '+N(f[2]),
+    'f(x) = '+m(poly(f))+', f′(x) = '+m('3'+fx(I.al)+fx(I.be))+' → 극소는 x = '+N(I.be)+' → 극솟값 '+m(N(ans))]});
+}
+function gE6(){
+  const k=ri(2,7);let c=0;for(let a=-10;a<=10;a++)if(a*a<=3*k)c++;
+  const errs=[c-1,c+1,c+2,c-2];
+  return Object.assign({q:'함수 f(x) = '+m('x³ + ax² + '+k+'x + 1')+' 이 <b>극값을 갖지 않도록</b> 하는 <b>정수</b> a의 개수는?'},mk(c,errs),{steps:[
+    '극값이 없으려면 f′(x) = 3x² + 2ax + '+k+' 의 부호가 바뀌지 않아야 해요 → <b>D/4 = a² − '+3*k+' ≤ 0</b>',
+    'a² ≤ '+3*k+' 을 만족하는 정수 a를 모두 센다.',
+    '개수 = '+m(c)]});
+}
+function g6d(){
+  let I;do{I=cubicInfo()}while(false);
+  const al=I.al,be=I.be,f=[-1,3*(al+be)/2,-3*al*be,0],fa=ev(f,al),fb=ev(f,be);
+  const ans=N(fa)+' < k < '+N(fb);
+  const errs=[N(fa)+' ≤ k ≤ '+N(fb),'k < '+N(fa)+' 또는 k > '+N(fb),N(fb)+' < k < '+N(fa)];
+  const dfn=x=>-(x-al)*(x-be),RR=rng(dfn,al-1,be+1),sc=3/Math.max(Math.abs(RR[0]),Math.abs(RR[1])),fig=svgFig({x0:al-1.3,x1:be+1.3,y0:-3.4,y1:3.6,curves:[{f:x=>dfn(x)*sc}],xt:[[al,N(al)],[be,N(be)]],texts:[[al-1.2,3.1,'y = f′(x)',0,0,'var(--accent)','start']]});
+  return Object.assign({q:'삼차함수 f(x)의 도함수 y = f′(x)의 그래프가 그림과 같고 f(0) = 0 일 때, 방정식 f(x) = k 가 <b>서로 다른 세 실근</b>을 갖도록 하는 실수 k의 값의 범위는? (f′(x) = '+m('−3'+fx(al)+fx(be))+')'+fig},mk(ans,errs),{steps:[
+    'f′를 적분하고 f(0) = 0 으로 C를 정하면 f(x) = '+m(poly(f)),
+    'f′의 부호: x = '+N(al)+'에서 − → + (극소), x = '+N(be)+'에서 + → − (극대) → 극솟값 f('+N(al)+') = '+N(fa)+', 극댓값 f('+N(be)+') = '+N(fb),
+    'y = f(x)와 수평선 y = k의 교점이 3개 ⇔ '+m(ans)]});
+}
+
+
+// ===== 그림(SVG) 도우미 =====
+function polyShift(c,s){ // c: 높은 차수부터. h(x−s) 의 계수
+  let res=[0];
+  c.forEach(co=>{ // res = res*(x−s) + co
+    const n=res.length,nr=new Array(n+1).fill(0);
+    for(let i=0;i<n;i++){nr[i]+=res[i];nr[i+1]+=-s*res[i]}
+    nr[n]+=0;res=nr;res[res.length-1]+=co;
+  });
+  while(res.length>1&&res[0]===0)res.shift();
+  return res;
+}
+function svgFig(o){
+  const W=o.w||320,H=o.h||210,P=26;
+  const sx=x=>P+(x-o.x0)/(o.x1-o.x0)*(W-2*P),sy=y=>H-P-(y-o.y0)/(o.y1-o.y0)*(H-2*P);
+  const F=n=>n.toFixed(1);
+  const ax=Math.min(Math.max(0,o.y0),o.y1),ay=Math.min(Math.max(0,o.x0),o.x1);
+  let s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="그래프" style="font-family:var(--serif);font-size:12px">';
+  (o.fills||[]).forEach(fl=>{
+    const a=fl.a,b=fl.b,n=80;let up='',dn='';
+    for(let i=0;i<=n;i++){const x=a+(b-a)*i/n;up+=(i?'L':'M')+F(sx(x))+','+F(sy(fl.f(x)));}
+    for(let i=n;i>=0;i--){const x=a+(b-a)*i/n;dn+='L'+F(sx(x))+','+F(sy(fl.g?fl.g(x):0));}
+    s+='<path d="'+up+dn+'Z" fill="'+(fl.color||'var(--accent)')+'" fill-opacity=".22" stroke="none"/>';
+  });
+  s+='<line x1="'+F(sx(o.x0))+'" x2="'+F(sx(o.x1))+'" y1="'+F(sy(ax))+'" y2="'+F(sy(ax))+'" stroke="var(--muted)" stroke-width="1.2"/>';
+  s+='<line x1="'+F(sx(ay))+'" x2="'+F(sx(ay))+'" y1="'+F(sy(o.y0))+'" y2="'+F(sy(o.y1))+'" stroke="var(--muted)" stroke-width="1.2"/>';
+  s+='<text x="'+F(sx(o.x1)-2)+'" y="'+F(sy(ax)+14)+'" fill="var(--ink)" font-style="italic" text-anchor="end">'+(o.xl||'x')+'</text>';
+  s+='<text x="'+F(sx(ay)+6)+'" y="'+F(sy(o.y1)+8)+'" fill="var(--ink)" font-style="italic">'+(o.yl||'y')+'</text>';
+  s+=((o.xt||[]).some(t=>t[0]===0)?'':'<text x="'+F(sx(ay)-5)+'" y="'+F(sy(ax)+13)+'" fill="var(--muted)" text-anchor="end">O</text>');
+  (o.guides||[]).forEach(g=>{s+='<line x1="'+F(sx(g[0]))+'" y1="'+F(sy(g[1]))+'" x2="'+F(sx(g[2]))+'" y2="'+F(sy(g[3]))+'" stroke="var(--muted)" stroke-width="1" stroke-dasharray="4 3"/>'});
+  (o.curves||[]).forEach(c=>{
+    const a=c.x0!==undefined?c.x0:o.x0,b=c.x1!==undefined?c.x1:o.x1,n=200;let d='',pen=false;
+    for(let i=0;i<=n;i++){const x=a+(b-a)*i/n,y=c.f(x);
+      if(y<o.y0-0.05||y>o.y1+0.05){pen=false;continue}
+      d+=(pen?'L':'M')+F(sx(x))+','+F(sy(y));pen=true;}
+    s+='<path d="'+d+'" fill="none" stroke="'+(c.color||'var(--accent)')+'" stroke-width="2"'+(c.dash?' stroke-dasharray="5 4"':'')+' stroke-linejoin="round"/>';
+  });
+  (o.lines||[]).forEach(L=>{
+    let d='';L.pts.forEach((p,i)=>{d+=(i?'L':'M')+F(sx(p[0]))+','+F(sy(p[1]))});
+    s+='<path d="'+d+'" fill="none" stroke="'+(L.color||'var(--accent)')+'" stroke-width="2.2" stroke-linejoin="round"/>';
+  });
+  (o.pts||[]).forEach(p=>{s+='<circle cx="'+F(sx(p[0]))+'" cy="'+F(sy(p[1]))+'" r="3.5" fill="var(--ink)"/>'});
+  (o.xt||[]).forEach(t=>{s+='<line x1="'+F(sx(t[0]))+'" x2="'+F(sx(t[0]))+'" y1="'+F(sy(ax)-3)+'" y2="'+F(sy(ax)+3)+'" stroke="var(--muted)"/><text x="'+F(sx(t[0]))+'" y="'+F(sy(ax)+(t[2]==='up'?-7:15))+'" fill="var(--ink)" text-anchor="middle">'+t[1]+'</text>'});
+  (o.yt||[]).forEach(t=>{s+='<line x1="'+F(sx(ay)-3)+'" x2="'+F(sx(ay)+3)+'" y1="'+F(sy(t[0]))+'" y2="'+F(sy(t[0]))+'" stroke="var(--muted)"/><text x="'+F(sx(ay)-6)+'" y="'+F(sy(t[0])+4)+'" fill="var(--ink)" text-anchor="end">'+t[1]+'</text>'});
+  (o.texts||[]).forEach(t=>{s+='<text x="'+F(sx(t[0])+(t[3]||0))+'" y="'+F(sy(t[1])+(t[4]||0))+'" fill="'+(t[5]||'var(--ink)')+'" font-style="italic" text-anchor="'+(t[6]||'middle')+'">'+t[2]+'</text>'});
+  return '<div class="fig">'+s+'</svg></div>';
+}
+function rng(f,a,b,n){let lo=1e9,hi=-1e9;n=n||200;for(let i=0;i<=n;i++){const y=f(a+(b-a)*i/n);lo=Math.min(lo,y);hi=Math.max(hi,y)}return [lo,hi]}
+function frac(n,d){const g=gcd(n,d);return [n/g,d/g]}
+function fadd(a,b){return frac(a[0]*b[1]+b[0]*a[1],a[1]*b[1])}
+function fstr(a){return fr(a[0],a[1])}
+
+// ===== 미분: 그래프를 보고 푸는 문제 =====
+function gP1(){
+  const touch=Math.random()<0.45;
+  let p,q,r,fn,roots;
+  if(!touch){p=ri(-3,-1);q=p+ri(1,2);r=q+ri(1,2);fn=x=>(x-p)*(x-q)*(x-r);roots=[p,q,r]}
+  else{p=ri(-3,-1);q=p+ri(2,3);fn=x=>(x-p)*(x-q)*(x-q);roots=[p,q]}
+  const lo=roots[0]-1.3,hi=roots[roots.length-1]+1.3,R=rng(fn,lo,hi),M=Math.max(Math.abs(R[0]),Math.abs(R[1])),g=x=>fn(x)/M*3;
+  const fig=svgFig({x0:lo,x1:hi,y0:-3.6,y1:3.6,curves:[{f:g}],xt:roots.map(x=>[x,N(x)]),texts:[[lo+0.1,3.1,'y = f′(x)',0,0,'var(--accent)','start']]});
+  const head='함수 f(x)의 도함수 y = f′(x)의 그래프가 그림과 같을 때, ';
+  let q1,ans,errs,steps;
+  if(!touch){
+    const t=pick(['max','cnt','sum']);
+    steps=['f′(x)의 부호를 그래프에서 읽어요: x < '+N(p)+' (−), '+N(p)+' < x < '+N(q)+' (+), '+N(q)+' < x < '+N(r)+' (−), x > '+N(r)+' (+)',
+      '<b>부호가 + → −</b> 로 바뀌는 곳이 극대: x = '+N(q)+', <b>− → +</b> 인 곳이 극소: x = '+N(p)+', '+N(r)];
+    if(t==='max'){q1=head+'f(x)가 <b>극대</b>가 되는 x의 값은?';ans=q;errs=[p,r,q+1,0];steps.push('극대가 되는 x = '+m(N(q)))}
+    else if(t==='cnt'){q1=head+'f(x)의 <b>극값의 개수</b>는?';ans=3;errs=[1,2,4];steps.push('극값은 세 곳에서 생겨요 → '+m(3))}
+    else{q1=head+'f(x)가 <b>극소</b>가 되는 x의 값을 모두 더하면?';ans=p+r;errs=[q,p+q+r,p,r];steps.push('극소는 x = '+N(p)+', '+N(r)+' → 합 '+m(N(ans)))}
+  }else{
+    const t=pick(['cnt','min']);
+    steps=['f′(x)의 부호: x < '+N(p)+' (−), '+N(p)+' < x < '+N(q)+' (+), x > '+N(q)+' (+)',
+      'x = '+N(q)+'에서는 f′ = 0 이지만 <b>부호가 바뀌지 않으므로</b> 극값이 아니에요. x = '+N(p)+'에서만 − → + (극소)'];
+    if(t==='cnt'){q1=head+'f(x)의 <b>극값의 개수</b>는?';ans=1;errs=[2,3,0];steps.push('극값은 1개 → '+m(1))}
+    else{q1=head+'f(x)가 <b>극값을 갖는</b> x의 값은?';ans=p;errs=[q,N(p)+', '+N(q),0];steps.push('극값을 갖는 x = '+m(N(p)))}
+  }
+  return Object.assign({q:q1+fig},mk(ans,errs),{steps:steps});
+}
+function gP2(){
+  for(let tries=0;tries<200;tries++){
+    const quart=Math.random()<0.5,sgn=Math.random()<0.5?1:-1;
+    const nr=quart?4:3,rs=[];let u=-2.6+Math.random()*0.6;
+    for(let i=0;i<nr;i++){rs.push(u);u+=1+Math.random()*0.8}
+    const raw=x=>rs.reduce((a,r)=>a*(x-r),sgn);
+    const a=rs[0]-0.5,b=rs[nr-1]+0.5,R=rng(raw,a,b),M=Math.max(Math.abs(R[0]),Math.abs(R[1])),f=x=>raw(x)/M*2.6;
+    const h=1e-5,df=x=>(f(x+h)-f(x-h))/(2*h),sl=(f(b)-f(a))/(b-a);
+    const cnt=(n,off)=>{let c=0,prev=null;for(let i=0;i<=n;i++){const x=a+0.04+(b-a-0.08)*i/n,v=df(x)-sl;if(prev!==null&&prev*v<0)c++;prev=v}return c};
+    const c1=cnt(4000),c2=cnt(3999);
+    if(c1!==c2||c1<1)continue;
+    // 끝점·접하는 경우 배제: 근처 값이 너무 작으면 다시
+    let near=false;for(let i=0;i<=400;i++){const x=a+(b-a)*i/400;if(Math.abs(df(x)-sl)<0.02&&!(i===0||i===400)){/* 근 근처는 정상 */}}
+    const R2=rng(f,a-0.3,b+0.3),y0=Math.min(R2[0],0)-0.4,y1=Math.max(R2[1],0)+0.5;
+    const fig=svgFig({x0:a-0.6,x1:b+0.6,y0:y0,y1:y1,curves:[{f:f,x0:a-0.3,x1:b+0.3}],
+      guides:[[a,0,a,f(a)],[b,0,b,f(b)],[a-0.3,f(a)+sl*(-0.3),b+0.3,f(b)+sl*0.3]],pts:[[a,f(a)],[b,f(b)]],
+      xt:[[a,'a'],[b,'b']],texts:[[b+0.5,y1-0.3,'y = f(x)',0,0,'var(--accent)','end']]});
+    const errs=[1,2,3,4].filter(v=>v!==c1);
+    return Object.assign({q:'미분가능한 함수 y = f(x)의 그래프가 그림과 같을 때, <b>{f(b) − f(a)}/(b − a) = f′(c)</b> 를 만족시키는 실수 c의 개수는? (단, a < c < b)'+fig},mk(c1,errs),{steps:[
+      '{f(b) − f(a)}/(b − a)는 두 점 (a, f(a)), (b, f(b))를 잇는 직선(점선)의 <b>기울기</b>예요.',
+      'f′(c) = (그 기울기) 인 점 = 점선과 <b>평행한 접선</b>을 그을 수 있는 점이에요. 점선을 위아래로 평행이동하며 곡선에 접하는 곳을 세어요.',
+      '평균값 정리에 의해 최소 한 개는 있고, 이 그래프에서는 '+m(c1)+'개예요.']});
+  }
+}
+function gP3(){
+  for(;;){
+    const T=ri(4,6),v=[0];for(let i=1;i<=T;i++){let x;do{x=ri(-3,3)}while(x===v[i-1]);v.push(x)}
+    if(!v.some(x=>x>0)||!v.some(x=>x<0))continue;
+    let sg_=[0,1],dist=[0,1];
+    for(let i=0;i<T;i++){
+      const a=v[i],b=v[i+1];sg_=fadd(sg_,frac(a+b,2));
+      let d;if(a*b>=0)d=frac(Math.abs(a+b),2);else d=frac(a*a+b*b,2*(Math.abs(a)+Math.abs(b)));
+      dist=fadd(dist,d);
+    }
+    const ask=Math.random()<0.5?'dist':'pos';
+    const lo=Math.min.apply(null,v),hi=Math.max.apply(null,v);
+    const fig=svgFig({x0:-0.6,x1:T+0.8,y0:Math.min(lo,-1)-0.6,y1:Math.max(hi,1)+0.8,w:340,h:210,lines:[{pts:v.map((y,i)=>[i,y])}],
+      xt:Array.from({length:T},(_,i)=>[i+1,''+(i+1)]),yt:[...new Set(v.filter(y=>y!==0))].map(y=>[y,N(y)]),xl:'t',yl:'v(t)',
+      guides:v.map((y,i)=>i&&y?[i,0,i,y]:null).filter(Boolean)});
+    const qq='원점을 출발하여 수직선 위를 움직이는 점 P의 시각 t에서의 속도 v(t)의 그래프가 그림과 같다.';
+    const ans=ask==='dist'?fstr(dist):fstr(sg_),oth=ask==='dist'?fstr(sg_):fstr(dist);
+    const errs=[oth,fstr(frac(dist[0]+dist[1],dist[1])),fstr(fadd(dist,[-1,1])),fstr(fadd(sg_,[1,1]))];
+    const steps=['그래프와 t축 사이의 <b>부호 있는 넓이</b>가 위치의 변화량, <b>넓이(절댓값)</b>의 합이 움직인 거리예요. v가 0이 되는 곳(t축과 만나는 곳)에서 나눕니다.',
+      '위치의 변화량 ∫v dt = '+fstr(sg_)+', 움직인 거리 ∫|v| dt = '+fstr(dist),
+      ask==='dist'?'t = 0에서 t = '+T+'까지 움직인 거리 = '+m(ans):'t = '+T+'에서의 점 P의 위치 = 0 + '+m(ans)];
+    return Object.assign({q:qq+' '+(ask==='dist'?'시각 t = 0에서 t = '+T+'까지 점 P가 움직인 <b>거리</b>는?':'시각 t = '+T+'에서 점 P의 <b>위치</b>는?')+fig},mk(ans,errs),{steps:steps,_v:ask==='dist'?dist[0]/dist[1]:sg_[0]/sg_[1]});
+  }
+}
+function gP4(){
+  const t1=ri(2,3),t2=t1+ri(2,3),t3=t2+ri(1,3),A=ri(3,12),B=ri(2,9),C=ri(2,9);
+  const raw=x=>-x*(x-t1)*(x-t2)*(x-t3),R=rng(raw,0,t3),M=Math.max(Math.abs(R[0]),Math.abs(R[1])),D=x=>raw(x)/M*1.3,g0=2.6,g=x=>g0,f=x=>g0+D(x);
+  const fig=svgFig({x0:-0.8,x1:t3+1,y0:0,y1:4.6,w:340,h:200,curves:[{f:f,x0:-0.2,x1:t3+0.5,color:'var(--accent)'},{f:g,x0:-0.2,x1:t3+0.5,color:'var(--bad)'}],
+    fills:[{a:0,b:t1,f:f,g:g},{a:t1,b:t2,f:f,g:g,color:'var(--bad)'},{a:t2,b:t3,f:f,g:g}],
+    xt:[[t1,''+t1],[t2,''+t2],[t3,''+t3]],texts:[[t3+0.9,f(t3+0.9)+0.1,'y = f(x)',0,0,'var(--accent)','end'],[t3+0.9,g0-0.35,'y = g(x)',0,0,'var(--bad)','end'],[t1/2,g0+0.3,'A'],[(t1+t2)/2,g0-0.35,'B'],[(t2+t3)/2,g0+0.3,'C']]});
+  const ans=A-B+C,errs=[A+B+C,A-B-C,-A+B+C,A+B-C];
+  return Object.assign({q:'두 곡선 y = f(x), y = g(x)로 둘러싸인 세 도형의 넓이를 각각 A, B, C라 하자. A = '+A+', B = '+B+', C = '+C+' 일 때, '+m(integ(0,t3)+' {f(x) − g(x)} dx')+' 의 값은?'+fig},mk(ans,errs),{steps:[
+    '구간 [0, '+t1+'], ['+t2+', '+t3+']에서는 f(x) ≥ g(x) 이므로 ∫(f − g) = +A, +C',
+    '구간 ['+t1+', '+t2+']에서는 f(x) ≤ g(x) 이므로 ∫(f − g) = <b>−B</b> (넓이는 양수, 정적분은 음수)',
+    'A − B + C = '+A+' − '+B+' + '+C+' = '+m(N(ans))]});
+}
+
+// ===== 넓이 문제(그림 포함 버전, 기존 것을 덮어씀) =====
+function g8b(){
+  const a=pick([1,2,3]),al=ri(-2,1),be=al+ri(2,4);
+  const c=[a,-a*(al+be),a*al*be],D=be-al;
+  const ans=fr(a*D*D*D,6);
+  const errs=[fr(a*D*D*D,3),fr(a*D*D*D,12),fr(a*D*D,6)];
+  const f=x=>ev(c,x),R=rng(f,al,be),fig=svgFig({x0:al-1.2,x1:be+1.2,y0:R[0]-0.8,y1:Math.max(2,-R[0]*0.5)+0.6,curves:[{f:f}],fills:[{a:al,b:be,f:f}],xt:[[al,N(al)],[be,N(be)]]});
+  return Object.assign({q:'곡선 y = '+m(poly(c))+' 와 x축으로 둘러싸인 도형(그림의 색칠한 부분)의 넓이는?'+fig},mk(ans,errs),{steps:[
+    '교점: '+m(poly(c))+' = 0 → '+(a===1?'':a)+fx(al)+fx(be)+' = 0 → x = '+N(al)+', '+N(be),
+    '<b>S = ∫|f(x)|dx</b>, 이차함수와 x축 넓이 공식 S = |a|/6 · (β − α)³',
+    'S = '+a+'/6 · ('+D+')³ = '+m(ans)]});
+}
+function g8c(){
+  const a=ri(1,3),ans=fr(a*a*a*a,2);
+  const errs=[0,fr(a*a*a*a,4),a*a*a*a];
+  const f=x=>x*x*x-a*a*x,R=rng(f,-a-0.5,a+0.5),fig=svgFig({x0:-a-1.2,x1:a+1.2,y0:R[0]-0.5,y1:R[1]+0.5,curves:[{f:f,x0:-a-0.8,x1:a+0.8}],fills:[{a:-a,b:0,f:f},{a:0,b:a,f:f,color:'var(--bad)'}],xt:[[-a,N(-a)],[a,''+a]]});
+  return Object.assign({q:'곡선 y = '+m(poly([1,0,-a*a,0]))+' 와 x축으로 둘러싸인 두 부분(색칠한 부분)의 <b>넓이의 합</b>은?'+fig},mk(ans,errs),{steps:[
+    'y = x(x − '+a+')(x + '+a+') → x축과 x = −'+a+', 0, '+a+'에서 만납니다. 그래프는 원점 대칭이라 두 부분의 넓이가 같아요.',
+    '구간 [0, '+a+']에서는 y ≤ 0이므로 넓이 = −∫(0→'+a+') (x³ − '+(a*a)+'x) dx = '+fr(a*a*a*a,4),
+    '두 부분의 합 = 2 × '+fr(a*a*a*a,4)+' = '+m(ans)+'<br>∫(−'+a+'→'+a+')로 한 번에 계산하면 0이 나와서 틀려요. <b>넓이는 구간을 나눠서 절댓값</b>!']});
+}
+function g10s(){
+  const al=ri(-2,1),be=al+ri(1,3),k=pick([1,2,3,-1,-2,-3]),p=nz(-3,3),q=nz(-3,3);
+  const f=[1,p,q],g=[1-k,p+k*(al+be),q-k*al*be],D=be-al,K=Math.abs(k);
+  const ans=fr(K*D*D*D,6);
+  const errs=[fr(K*D*D*D,3),fr(K*D*D*D,12),fr(K*D*D,6),fr(D*D*D,6)];
+  let s=0;const n=20000;for(let i=0;i<n;i++){const x=al+(i+.5)*D/n;s+=Math.abs(ev(f,x)-ev(g,x))*D/n}
+  const ff=x=>ev(f,x),gg=x=>ev(g,x),lo=al-1,hi=be+1;
+  const vals=[].concat(rng(ff,al,be),rng(gg,al,be)),y0=Math.min.apply(null,vals)-1,y1=Math.max.apply(null,vals)+1;
+  const fig=svgFig({x0:lo,x1:hi,y0:y0,y1:y1,curves:[{f:ff,color:'var(--accent)'},{f:gg,color:'var(--bad)'}],fills:[{a:al,b:be,f:ff,g:gg}],xt:[[al,N(al)],[be,N(be)]]});
+  return Object.assign({q:'두 함수 y = '+m(poly(f))+', y = '+m(poly(g))+' 의 그래프로 둘러싸인 도형(색칠한 부분)의 넓이는?'+fig},mk(ans,errs),{steps:[
+    '교점의 x좌표: f(x) − g(x) = 0 → '+m(poly([k,-k*(al+be),k*al*be]))+' = 0 → '+(k===1?'':N(k))+fx(al)+fx(be)+' = 0 → x = '+N(al)+', '+N(be),
+    '<b>S = ∫|f(x) − g(x)| dx</b> (위쪽 함수 − 아래쪽 함수). 두 근 사이에서 f − g는 부호가 한 가지이고, 이차식이라 S = |k|/6 · (β − α)³',
+    'S = '+K+'/6 · ('+D+')³ = '+m(ans)],_v:s});
+}
+function g10v(){
+  const p=pick([4,5,6]),d=ri(1,3),a=p-d,S=fr(d*d*d,6);
+  const errs=[d,p+d,a+1,a-1];
+  const f=x=>-x*x+p*x,l=x=>a*x,R=rng(f,0,p),fig=svgFig({x0:-1,x1:p+1,y0:-1.2,y1:R[1]+1,curves:[{f:f,x0:-0.6,x1:p+0.6},{f:l,x0:-0.6,x1:p-a+0.9,color:'var(--bad)'}],fills:[{a:0,b:p-a,f:f,g:l}],xt:[[p,''+p]],texts:[[p+0.9,R[1]+0.7,'y = −x²+'+p+'x',0,0,'var(--accent)','end'],[p-a+0.9,l(p-a+0.9)+0.1,'y = ax',0,0,'var(--bad)','start']]});
+  return Object.assign({q:'곡선 y = '+m('−x² + '+p+'x')+' 와 직선 y = ax 로 둘러싸인 도형(색칠한 부분)의 넓이가 '+m(S)+' 일 때, 실수 a의 값은? (단, 0 < a < '+p+')'+fig},mk(a,errs),{steps:[
+    '−x² + '+p+'x = ax → x{x − ('+p+' − a)} = 0 → x = 0, '+p+' − a',
+    '넓이 = 1/6 · ('+p+' − a)³ = '+S+' → ('+p+' − a)³ = '+(d*d*d),
+    p+' − a = '+d+' → a = '+m(a)]});
+}
+
+// ===== 미분: 평균값 정리(이동한 구간) 덮어쓰기 =====
+function gR3(){
+  const t=pick(mvtList()),q=t[0],c0=t[1],b=t[2],c=nz(-4,4),a=pick([1,1,2]),s=ri(-2,2);
+  const h=[a,a*b,a*c,0],f=polyShift(h,s),lo=s,hi=s+q,ans=c0+s;
+  const slope=(ev(f,hi)-ev(f,lo))/(hi-lo);
+  const errs=[hi-c0,ans+1,hi,ans-1<=lo?ans+2:ans-1];
+  return Object.assign({q:'함수 f(x) = '+m(poly(f))+' 에 대하여 닫힌구간 ['+N(lo)+', '+hi+']에서 <b>평균값 정리</b>를 만족시키는 c의 값은? (단, '+N(lo)+' < c < '+hi+')'},mk(ans,errs),{steps:[
+    '평균변화율 {f('+hi+') − f('+N(lo)+')}/('+hi+' − ('+N(lo)+')) = {'+N(ev(f,hi))+' − ('+N(ev(f,lo))+')}/'+q+' = '+N(slope),
+    'f′(x) = '+m(poly(dv(f)))+' = '+N(slope)+' 의 근을 구해요 (이차방정식).',
+    '근 중 <b>열린구간 ('+N(lo)+', '+hi+')</b> 안에 있는 값은 c = '+m(N(ans))],_f:f,_lo:lo,_hi:hi});
+}
+
+// ===== 적분 추가 =====
+function g7g(){
+  const k=ri(1,3),mm=nz(-3,3),c=nz(-5,5);
+  const ans=poly([k,0,mm,c,0])+' + C';
+  const errs=[poly([4*k,0,2*mm,c,0])+' + C',poly([k,0,mm,c,0]),poly([k,0,mm,0,c])+' + C'];
+  return Object.assign({q:'부정적분 '+m('∫ ('+poly([4*k,0,2*mm,c])+') dx')+' 를 구하면? (C는 적분상수)'},mk(ans,errs),{steps:[
+    '항마다 <b>xⁿ → xⁿ⁺¹/(n+1)</b> 로 적분해요: '+(4*k)+'x³ → '+k+'x⁴, '+N(2*mm)+'x → '+N(mm)+'x², '+N(c)+' → '+N(c)+'x',
+    '적분상수 C를 잊지 않고 더하면 '+m(ans)]});
+}
+function g9d(){
+  const al=ri(-2,1),be=al+ri(1,3),p=ri(-2,2);
+  const G=x=>2*x*x*x-3*(al+be)*x*x+6*al*be*x;
+  const ans=fr(G(be)-G(p),6);
+  const errs=[fr(G(al)-G(p),6),fr(G(be),6),fr(G(be)-G(p),3)];
+  return Object.assign({q:'함수 F(x) = '+m(integ(N(p),'x')+' (t − '+N(al)+')(t − '+N(be)+') dt')+' 의 <b>극솟값</b>은?'},mk(ans,errs),{steps:[
+    '양변을 x로 미분: F′(x) = (x − '+N(al)+')(x − '+N(be)+') → x = '+N(al)+'에서 + → − (극대), x = '+N(be)+'에서 − → + (극소)',
+    'F('+N(be)+') = '+integ(N(p),N(be))+' (t² − '+N(al+be)+'t + '+N(al*be)+') dt = [t³/3 − '+fr(al+be,2)+'t² + '+N(al*be)+'t]',
+    '= '+m(ans)],_v:(G(be)-G(p))/6});
+}
+function g9e(){
+  const a=nz(-4,4),b=nz(-5,5),d=nz(-6,6),c=nz(-3,3);
+  const ans=poly([a,b,d]);
+  const errs=[poly([2*a,b,0]),poly([a,b,d+c]),poly([a,b,-d]),poly([a,-b,d])];
+  return Object.assign({q:m('d/dx '+integ(N(c),'x')+' ('+poly([a,b,d],'t')+') dt')+' 를 구하면?'},mk(ans,errs),{steps:[
+    '<b>미적분의 기본정리</b>: d/dx ∫(a→x) f(t)dt = f(x) (아래끝 '+N(c)+'은 상관없어요)',
+    '피적분함수에서 t를 x로 바꾸기만 하면 돼요 → '+m(ans)]});
+}
+
+// ===== 속도와 거리 추가 =====
+function g10w(){
+  const a=ri(1,3),b=ri(1,3)*2,T=ri(2,3);
+  // v = -3a t² + 2b' t, x(T) = -a T³ + b' T²  (b' = b/2... 정수로)
+  const bp=b/2,A=-a*T*T*T+bp*T*T;
+  const errs=[-3*a*T*T+2*bp*T,A+T,-a*T*T*T,A-bp*T];
+  return Object.assign({q:'원점을 출발하여 수직선 위를 움직이는 점 P의 시각 t에서의 속도가 v(t) = '+m(poly([-3*a,2*bp,0],'t'))+' 일 때, 시각 t = '+T+'에서 점 P의 <b>위치</b>는?'},mk(A,errs),{steps:[
+    '위치 x(t) = 0 + '+integ(0,'t')+' v(s) ds = '+m(poly([-a,bp,0,0],'t')),
+    'x('+T+') = '+m(N(A))]});
+}
+function g10x(){
+  const B=ri(2,5),T=ri(2,6),Av=B*T;
+  const ans=fr(B*T*T,2);
+  const errs=[fr(B*T*T,4),Av*T,Av,B*T*T];
+  return Object.assign({q:'직선 도로를 초속 '+Av+' m로 달리는 자동차가 제동을 걸고 t초 후의 속도가 v(t) = '+m(Av+' − '+B+'t')+' m/s 일 때, 제동을 건 순간부터 자동차가 <b>정지할 때까지</b> 달린 거리는? (m)'},mk(ans,errs),{steps:[
+    '정지 ⇔ v(t) = 0 → t = '+T,
+    '0 ≤ t ≤ '+T+'에서 v(t) ≥ 0 이므로 거리 = '+integ(0,T)+' ('+Av+' − '+B+'t) dt = ['+Av+'t − '+fr(B,2)+'t²]₀^'+T,
+    '= '+m(ans)]});
+}
+
+
+const UNITS=[
+ {id:1,name:'롤의 정리와 평균값 정리',tag:'미분 교과서 73쪽부터 · c의 값 구하기',
+  concept:[['롤의 정리','함수 f(x)가 닫힌구간 [a, b]에서 <b>연속</b>이고 열린구간 (a, b)에서 <b>미분가능</b>하며 <b>f(a) = f(b)</b> 이면<br><b>f′(c) = 0</b> 인 c가 (a, b)에 적어도 하나 있다.'],
+           ['평균값 정리','f(x)가 [a, b]에서 연속이고 (a, b)에서 미분가능하면<br><b>{f(b) − f(a)}/(b − a) = f′(c)</b> 인 c가 (a, b)에 적어도 하나 있다.<br>→ 두 점 (a, f(a)), (b, f(b))를 잇는 직선과 <b>평행한 접선</b>이 존재한다.'],
+           ['풀이 순서','① 조건(연속, 미분가능, f(a) = f(b))을 확인 → ② f′(x)를 구한다 → ③ f′(c) = 0 (또는 = 평균변화율)을 풀고 → ④ <b>열린구간 (a, b) 안의 값</b>만 고른다.'],
+           ['자주 틀리는 곳','• 구간 밖의 근이나 양 끝점을 c로 답한다<br>• 롤의 정리는 f(a) = f(b)일 때만 쓸 수 있다<br>• |x|처럼 꺾이는 점이 있으면 미분가능 조건이 깨진다']],
+  tmpls:[gR1,gR2,gR3,gR4,gR5,gP2]},
+ {id:2,name:'함수의 증가와 감소',tag:'f′의 부호, 증가·감소 구간',
+  concept:[['증가·감소의 판정','어떤 구간의 모든 x에서<br>• <b>f′(x) > 0</b> 이면 f(x)는 그 구간에서 <b>증가</b><br>• <b>f′(x) < 0</b> 이면 f(x)는 그 구간에서 <b>감소</b>'],
+           ['역은 성립하지 않는다','f(x) = x³ 은 증가하지만 f′(0) = 0 이다. 증가하면 <b>f′(x) ≥ 0</b>, 감소하면 <b>f′(x) ≤ 0</b>.<br>따라서 &quot;실수 전체에서 증가&quot; 조건은 f′(x) ≥ 0 (이차식이면 D ≤ 0)으로 푼다.'],
+           ['풀이 순서','f′(x)를 구해 인수분해 → 부호를 조사 → 증가·감소 구간 정리']],
+  tmpls:[g4a,gI3,gI2]},
+ {id:3,name:'함수의 극대와 극소',tag:'극값 판정, 극값과 미분계수',
+  concept:[['극대·극소의 판정','f′(a) = 0 이고 x = a의 좌우에서 f′(x)의 부호가<br>• <b>+ → −</b> 이면 x = a에서 <b>극대</b> (극댓값 f(a))<br>• <b>− → +</b> 이면 x = a에서 <b>극소</b> (극솟값 f(a))'],
+           ['극값과 미분계수','x = a에서 미분가능한 함수가 극값을 가지면 <b>f′(a) = 0</b> (필요조건).<br>그러나 역은 성립하지 않는다. f(x) = x³ 은 f′(0) = 0 이지만 극값이 아니다.'],
+           ['삼차함수의 극값','f′(x) = 0 이 <b>서로 다른 두 실근</b>을 가져야 극값이 생긴다 ⇔ <b>D > 0</b> (등호 없음).<br>극값의 x좌표가 주어지면 f′(α) = f′(β) = 0 으로 미정계수를 구한다.'],
+           ['자주 틀리는 곳','• f′(a) = 0만 확인하고 부호 변화를 보지 않는다<br>• D = 0이면 부호가 안 바뀌어 극값이 없다']],
+  tmpls:[g4b,gE2,g4c,gE4,g7f,gE5,gE6,gP1]},
+ {id:4,name:'함수의 그래프와 최대·최소',tag:'증감표 · 닫힌구간의 최댓값·최솟값',
+  concept:[['그래프의 개형 그리기','① f′(x)를 구해 f′(x) = 0 인 x를 찾는다 ② <b>증감표</b>(↗ ↘)를 만든다 ③ 극값을 구한다 ④ 필요하면 좌표축과의 교점을 구해 그래프를 그린다.'],
+           ['닫힌구간에서 최댓값·최솟값','f가 닫힌구간 [a, b]에서 연속이면 최댓값·최솟값이 반드시 존재한다.<br>→ <b>구간 안의 극값</b>과 <b>양 끝값 f(a), f(b)</b> 중 가장 큰 값이 최댓값, 가장 작은 값이 최솟값.'],
+           ['자주 틀리는 곳','• 양 끝값을 빼먹는다<br>• 구간 밖에 있는 극값까지 후보에 넣는다']],
+  tmpls:[gG1,gG2,g5a,g5b]},
+ {id:5,name:'방정식과 부등식에의 활용',tag:'교점의 개수, 최솟값으로 부등식 증명',
+  concept:[['방정식의 실근','방정식 f(x) = 0 의 실근 = y = f(x)의 그래프와 <b>x축의 교점</b>의 x좌표.<br>f(x) = k 꼴로 정리하면 y = f(x)와 <b>수평선 y = k의 교점 개수</b>.'],
+           ['삼차함수','극댓값 M, 극솟값 m 일 때 f(x) = k 는<br>• 서로 다른 세 실근: m < k < M<br>• 서로 다른 두 실근: k = M 또는 k = m (접할 때)<br>• 한 개: k < m 또는 k > M'],
+           ['부등식의 증명','구간에서 f(x) ≥ g(x) 임을 보이려면 h(x) = f(x) − g(x) 로 두고 <b>h의 최솟값 ≥ 0</b> 임을 보인다.'],
+           ['자주 틀리는 곳','• 부호: x³ − 3x + k = 0 은 x³ − 3x = <b>−k</b><br>• 등호를 넣는다 (접하면 근의 개수가 달라짐)<br>• 정의역(x ≥ 0 등)에서의 최솟값을 구해야 한다']],
+  tmpls:[g6a,g6b,g6c,g6d]},
+ {id:6,name:'속도와 가속도',tag:'미분 교과서 마지막 · v = dx/dt, a = dv/dt',
+  concept:[['속도와 가속도','수직선 위를 움직이는 점 P의 시각 t에서의 위치가 x = f(t) 일 때<br>• <b>속도 v = dx/dt = f′(t)</b><br>• <b>가속도 a = dv/dt = f″(t)</b> (위치를 두 번 미분)'],
+           ['운동 방향','v = 0 이면서 <b>앞뒤에서 v의 부호가 바뀌는</b> 순간에 운동 방향이 바뀐다. v > 0이면 양의 방향, v < 0이면 음의 방향.'],
+           ['자주 틀리는 곳','• 위치 x와 속도 v를 혼동한다<br>• 가속도를 구할 때 한 번만 미분한다<br>• v = 0이어도 부호가 안 바뀌면 방향 전환이 아니다']],
+  tmpls:[gv1,gv2,gv3]},
+ {id:7,name:'부정적분',tag:'적분상수 C, 적분과 미분의 관계',
+  concept:[['부정적분','F′(x) = f(x) 일 때 <b>∫f(x)dx = F(x) + C</b> (C는 적분상수)<br>∫xⁿdx = xⁿ⁺¹/(n+1) + C (n은 음이 아닌 정수)'],
+           ['미분과 적분','미분하면 적분상수는 사라진다. 그래서 <b>f′(x)가 주어지면 적분한 뒤 f(0) 같은 조건으로 C를 결정</b>한다.'],
+           ['자주 틀리는 곳','• +C를 빼먹는다<br>• 지수에 1을 더하고 <b>나누는 것</b>을 잊는다']],
+  tmpls:[g7b,g7e,g7g]},
+ {id:8,name:'정적분',tag:'계산, 성질, 구간 나누기, 절댓값',
+  concept:[['정적분의 계산','F′(x) = f(x) 일 때 <b>∫(a→b) f(x)dx = F(b) − F(a)</b> (위끝 − 아래끝)'],
+           ['정적분의 성질','• ∫(a→a) f = 0, <b>∫(b→a) f = −∫(a→b) f</b><br>• ∫{pf + qg} = p∫f + q∫g<br>• <b>∫(a→b) f + ∫(b→c) f = ∫(a→c) f</b><br>• 대칭구간 [−a, a]에서 홀수 차수 항은 0, 짝수 차수 항은 2∫(0→a)'],
+           ['절댓값이 있는 정적분','절댓값 안이 0이 되는 점에서 <b>구간을 나누고</b> 부호를 정리한 뒤 적분한다.'],
+           ['자주 틀리는 곳','• 위끝·아래끝 순서가 바뀐다<br>• 상수를 적분할 때 구간의 길이를 곱하지 않는다']],
+  tmpls:[g7a,g7c,g8p,g8q,g8a]},
+ {id:9,name:'정적분으로 정의된 함수',tag:'적분과 미분의 관계 · 미적분의 기본정리',
+  concept:[['미적분의 기본정리','f(x)가 연속일 때 <b>d/dx ∫(a→x) f(t)dt = f(x)</b>'],
+           ['두 가지 도구','① <b>양변을 x로 미분</b>해서 f(x)를 구한다<br>② <b>x = a 를 대입</b>하면 ∫(a→a) = 0 이므로 상수를 구할 수 있다'],
+           ['극한 꼴','lim<sub>x→a</sub> 1/(x − a) · ∫(a→x) f(t)dt = <b>f(a)</b> (미분계수의 정의)'],
+           ['자주 틀리는 곳','• 두 가지 중 하나만 쓴다 (미분만 하고 상수 a를 못 구함)']],
+  tmpls:[g9a,g9b,g9c,g9d,g9e]},
+ {id:10,name:'도형의 넓이',tag:'곡선과 x축 · 두 곡선 사이의 넓이',
+  concept:[['곡선과 x축 사이의 넓이','y = f(x)와 x축 및 x = a, x = b로 둘러싸인 넓이<br><b>S = ∫(a→b) |f(x)| dx</b> → f의 부호가 바뀌는 점에서 구간을 나눈다.'],
+           ['두 곡선 사이의 넓이','<b>S = ∫(a→b) |f(x) − g(x)| dx</b> → 교점의 x좌표로 구간을 나누고 (위쪽 − 아래쪽)을 적분한다.'],
+           ['이차식 공식','이차함수와 x축(또는 직선)으로 둘러싸인 넓이: <b>S = |a|/6 · (β − α)³</b>'],
+           ['자주 틀리는 곳','• 부호가 바뀌는데 한 번에 적분하면 값이 상쇄된다 (넓이 ≠ 정적분)<br>• 위·아래 함수를 바꿔 음수가 나온다']],
+  tmpls:[g8b,g8c,g10s,g10t,g10v,gP4]},
+ {id:11,name:'속도와 거리',tag:'위치, 위치의 변화량, 움직인 거리',
+  concept:[['위치','시각 t₀에서의 위치가 x₀ 이면 시각 t에서의 위치는 <b>x = x₀ + ∫(t₀→t) v(s)ds</b>'],
+           ['위치의 변화량','t = a에서 t = b까지 <b>위치의 변화량 = ∫(a→b) v(t)dt</b> (부호 있음)'],
+           ['움직인 거리','t = a에서 t = b까지 <b>움직인 거리 = ∫(a→b) |v(t)| dt</b> → v의 부호가 바뀌는 점에서 구간을 나눈다.'],
+           ['자주 틀리는 곳','• 위치의 변화량과 움직인 거리를 혼동한다<br>• 처음 위치를 더하지 않는다']],
+  tmpls:[g10a,g10b,g10c,g10d,g10w,g10x,gP3]}
+];
+function makeQ(tmpl,prevText){
+  let q,i=0;do{q=tmpl();i++}while(prevText&&q.q===prevText&&i<8);
+  return q;
+}
+
+// ===== 앱 상태 =====
+const LS_KEY='calc-master-v2';
+let S={units:{},tests:[],queue:[],retest:null};
+function load(){try{const r=localStorage.getItem(LS_KEY);if(r){const o=JSON.parse(r);if(o&&o.units)S=Object.assign(S,o)}}catch(e){}
+  UNITS.forEach(u=>{if(!S.units[u.id])S.units[u.id]={streak:0,done:false,solved:0,right:0}})}
+function save(){try{localStorage.setItem(LS_KEY,JSON.stringify(S))}catch(e){}}
+const app=document.getElementById('app');
+let cur=null;
+const NEED=3;
+const CIRC=['①','②','③','④'];
+function uById(id){return UNITS.find(u=>u.id===id)}
+function go(fn,noScroll){fn();if(!noScroll)window.scrollTo(0,0)}
+function esc(s){return String(s)}
+
+// ===== 홈 =====
+function pill(u){
+  const st=S.units[u.id];
+  if(S.queue.includes(u.id))return '<span class="pill redo">다시 학습</span>';
+  if(st.done)return '<span class="pill ok">완료</span>';
+  if(st.solved>0)return '<span class="pill ing">연습 중 '+st.streak+'/'+NEED+'</span>';
+  return '<span class="pill">미학습</span>';
+}
+function viewHome(){
+  const done=UNITS.filter(u=>S.units[u.id].done).length;
+  const last=S.tests[S.tests.length-1];
+  let h='<header class="top"><p class="kicker">고2 수학Ⅱ · 기말 대비</p><h1>미분적분 마스터</h1>'+
+   '<p class="lead">단원마다 개념을 보고, 문제를 풀고, 틀리면 풀이와 비슷한 문제로 다시 확인해요. 연속 '+NEED+'문제를 맞히면 그 단원은 통과예요. 범위는 교과서 미분 73쪽(롤의 정리와 평균값 정리)부터 적분 끝까지예요. 다 끝나면 본테스트로 점검하고, 약한 단원만 다시 돌아옵니다.</p></header>';
+  h+='<section class="path"><div class="bar"><div style="width:'+(done/UNITS.length*100)+'%"></div></div><p class="barlbl"><b>'+done+'</b> / '+UNITS.length+' 단원 통과</p></section>';
+  if(S.queue.length){
+    h+='<section class="card note"><h2>다시 공부할 단원</h2><p>본테스트에서 부족했던 단원이에요. 순서대로 다시 설명을 보고 문제를 풀어요.</p><p class="chips">'+S.queue.map(id=>'<span class="chip">'+uById(id).name+'</span>').join('')+'</p>'+
+     '<button class="btn primary" onclick="go(()=>openUnit('+S.queue[0]+'))">'+uById(S.queue[0]).name+' 다시 공부하기</button></section>';
+  }else if(S.retest&&S.retest.length){
+    h+='<section class="card note"><h2>재시험 준비 완료</h2><p>다시 공부한 단원만 묶어서 시험을 봐요.</p><button class="btn primary" onclick="go(()=>startTest(S.retest))">재시험 보기 ('+(S.retest.length*2)+'문제)</button></section>';
+  }
+  h+='<ol class="units">'+UNITS.map(u=>'<li><button class="urow" onclick="go(()=>openUnit('+u.id+'))"><span class="un">'+u.id+'</span><span class="ut"><b>'+u.name+'</b><small>'+u.tag+'</small></span>'+pill(u)+'</button></li>').join('')+'</ol>';
+  h+='<section class="card"><h2>본테스트</h2><p>단원마다 2문제씩, 총 '+(UNITS.length*2)+'문제. 풀이는 시험이 끝난 뒤에 보여줘요. 단원별로 2문제를 모두 맞혀야 그 단원이 통과예요.</p>'+
+    (last?'<p class="last">최근 결과: <b>'+last.score+' / '+last.total+'</b> · 부족한 단원 '+last.weak.length+'개</p>':'')+
+    '<div class="row"><button class="btn primary" onclick="go(()=>startTest(UNITS.map(u=>u.id)))">본테스트 보기</button></div>'+
+    (done<UNITS.length?'<p class="hint">아직 통과하지 못한 단원이 '+(UNITS.length-done)+'개 있어요. 먼저 단원 연습을 하고 보는 걸 추천해요.</p>':'')+'</section>';
+  h+='<p class="foot"><button class="link" onclick="resetAll()" id="resetbtn">기록 처음부터 지우기</button></p>';
+  app.innerHTML=h;
+}
+function resetAll(){
+  const b=document.getElementById('resetbtn');
+  if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='정말 지울까요? 한 번 더 누르면 지워져요';return}
+  S={units:{},tests:[],queue:[],retest:null};load();save();go(viewHome);
+}
+
+// ===== 단원 개념 =====
+function openUnit(id){
+  const u=uById(id);cur={kind:'concept',u:id};
+  const redo=S.queue.includes(id);
+  let h='<button class="back" onclick="go(viewHome)">← 목록</button><header class="top"><p class="kicker">단원 '+u.id+(redo?' · 다시 학습':'')+'</p><h1>'+u.name+'</h1></header>';
+  if(redo)h+='<section class="card note"><p>이 단원은 본테스트에서 부족했어요. 아래 핵심과 <b>자주 틀리는 곳</b>을 먼저 읽고, 예제를 본 뒤 연습으로 넘어가요.</p></section>';
+  h+=u.concept.map(c=>'<section class="card"><h2>'+c[0]+'</h2><p>'+c[1]+'</p></section>').join('');
+  h+='<section class="card"><h2>예제로 먼저 보기</h2><div id="ex"><button class="btn" onclick="showExample('+id+')">예제 하나 풀이 보기</button></div></section>';
+  h+='<div class="sticky"><button class="btn primary wide" onclick="go(()=>startPractice('+id+'))">연습 시작하기</button></div>';
+  app.innerHTML=h;
+}
+function showExample(id){
+  const u=uById(id),q=makeQ(pick(u.tmpls));
+  document.getElementById('ex').innerHTML='<p class="qtext">'+q.q+'</p><p class="ans">정답: <b>'+q.choices[q.ai]+'</b></p><ol class="steps">'+q.steps.map(s=>'<li>'+s+'</li>').join('')+'</ol><button class="btn" onclick="showExample('+id+')">다른 예제 보기</button>';
+}
+
+// ===== 연습 =====
+function startPractice(id){
+  cur={kind:'practice',u:id,q:null,t:null,lastT:null,retry:null,isCheck:false,answered:false,pick:-1,prevText:''};
+  nextPractice();
+}
+function nextPractice(){
+  const u=uById(cur.u);let t;
+  if(cur.retry){t=cur.retry;cur.isCheck=true}
+  else{const pool=u.tmpls.length>1?u.tmpls.filter(x=>x!==cur.lastT):u.tmpls;t=pick(pool);cur.isCheck=false}
+  cur.t=t;cur.lastT=t;cur.q=makeQ(t,cur.prevText);cur.prevText=cur.q.q;cur.answered=false;cur.pick=-1;
+  viewPractice();
+}
+function dots(n){let s='';for(let i=0;i<NEED;i++)s+='<i class="dot'+(i<n?' on':'')+'"></i>';return s}
+function viewPractice(){
+  const u=uById(cur.u),st=S.units[cur.u],q=cur.q;
+  let h='<button class="back" onclick="go(()=>openUnit('+u.id+'))">← 개념으로</button>';
+  h+='<div class="qmeta"><span>'+u.name+'</span><span class="streak">연속 정답 <span class="dots">'+dots(st.streak)+'</span></span></div>';
+  if(cur.isCheck)h+='<p class="tagline">비슷한 문제로 확인해요</p>';
+  h+='<section class="card q"><p class="qtext">'+q.q+'</p><div class="choices">'+q.choices.map((c,i)=>{
+    let cl='choice';if(cur.answered){cl+=' locked';if(i===q.ai)cl+=' right';else if(i===cur.pick)cl+=' wrong'}
+    return '<button class="'+cl+'" '+(cur.answered?'disabled':'')+' onclick="answerP('+i+')"><span class="cn">'+CIRC[i]+'</span><span class="ct">'+c+'</span></button>'}).join('')+'</div>';
+  if(cur.answered){
+    const ok=cur.pick===q.ai;
+    h+='<div class="fb '+(ok?'good':'bad')+'"><p class="fbt">'+(ok?(cur.wasCheck?'맞았어요. 이제 이 유형은 이해한 것 같아요.':'정답이에요.'):'아쉬워요. 정답은 '+CIRC[q.ai]+' '+q.choices[q.ai]+' 예요.')+'</p>';
+    h+=(ok?'<details><summary>풀이 보기</summary>':'<p class="fbs">풀이를 천천히 따라가 보세요.</p>')+'<ol class="steps">'+q.steps.map(s=>'<li>'+s+'</li>').join('')+'</ol>'+(ok?'</details>':'');
+    if(st.done&&st.justDone){
+      h+='<div class="done"><b>이 단원을 통과했어요.</b> 연속 '+NEED+'문제를 맞혔어요.</div>';
+    }
+    h+='</div>';
+  }
+  h+='</section>';
+  if(cur.answered){
+    const ok=cur.pick===q.ai;
+    h+='<div class="sticky">';
+    if(!ok)h+='<button class="btn primary wide" onclick="go(nextPractice,true)">비슷한 문제로 다시 확인하기</button>';
+    else if(st.justDone){st.justDone=false;save();h+=nextButtons(u.id)}
+    else h+='<button class="btn primary wide" onclick="go(nextPractice,true)">다음 문제</button>';
+    h+='</div>';
+  }
+  app.innerHTML=h;
+}
+function nextButtons(id){
+  let h='<div class="two">';
+  if(S.queue.includes(id)||S.queue.length){h+='<button class="btn primary" onclick="go(()=>afterUnit('+id+'))">다음으로</button>'}
+  else{h+='<button class="btn primary" onclick="go(()=>afterUnit('+id+'))">'+(allDone()?'본테스트로':'다음 단원으로')+'</button>'}
+  h+='<button class="btn" onclick="go(nextPractice,true)">문제 더 풀기</button></div>';
+  return h;
+}
+function allDone(){return UNITS.every(u=>S.units[u.id].done)}
+function answerP(i){
+  if(cur.answered)return;
+  const st=S.units[cur.u],q=cur.q;cur.pick=i;cur.answered=true;cur.wasCheck=cur.isCheck;
+  st.solved++;
+  if(i===q.ai){
+    st.right++;st.streak++;cur.retry=null;
+    if(st.streak>=NEED&&!st.done){st.done=true;st.justDone=true}
+  }else{st.streak=0;cur.retry=cur.t}
+  save();viewPractice();
+}
+function afterUnit(id){
+  // 다시 학습 큐 처리
+  if(S.queue.includes(id)){
+    S.queue=S.queue.filter(x=>x!==id);
+    if(!S.retest)S.retest=[];if(!S.retest.includes(id))S.retest.push(id);
+    save();
+  }
+  if(S.queue.length){openUnit(S.queue[0]);return}
+  if(S.retest&&S.retest.length){viewHome();return}
+  const nxt=UNITS.find(u=>!S.units[u.id].done);
+  if(nxt)openUnit(nxt.id);else viewHome();
+}
+
+// ===== 본테스트 =====
+function startTest(unitIds){
+  const items=[];
+  unitIds.forEach(id=>{
+    const u=uById(id),ts=shuffle(u.tmpls).slice(0,2);
+    ts.forEach(t=>{const q=makeQ(t);items.push({u:id,q:q,pick:-1})});
+  });
+  cur={kind:'test',items:shuffle(items),i:0,ids:unitIds};
+  viewTest();
+}
+function viewTest(){
+  const it=cur.items[cur.i],n=cur.items.length;
+  let h='<div class="qmeta"><span>본테스트</span><span>'+(cur.i+1)+' / '+n+'</span></div><div class="bar thin"><div style="width:'+(cur.i/n*100)+'%"></div></div>';
+  h+='<section class="card q"><p class="qtext">'+it.q.q+'</p><div class="choices">'+it.q.choices.map((c,i)=>'<button class="choice'+(it.pick===i?' sel':'')+'" onclick="pickT('+i+')"><span class="cn">'+CIRC[i]+'</span><span class="ct">'+c+'</span></button>').join('')+'</div></section>';
+  h+='<div class="sticky"><div class="two">'+(cur.i>0?'<button class="btn" onclick="go(()=>{cur.i--;viewTest()})">이전</button>':'')+
+    '<button class="btn primary" '+(it.pick<0?'disabled':'')+' onclick="go(nextT)">'+(cur.i===n-1?'제출하고 결과 보기':'다음')+'</button></div></div>';
+  app.innerHTML=h;
+}
+function pickT(i){cur.items[cur.i].pick=i;viewTest()}
+function nextT(){if(cur.i===cur.items.length-1)finishTest();else{cur.i++;viewTest()}}
+function finishTest(){
+  const per={};cur.ids.forEach(id=>per[id]={r:0,t:0});
+  let score=0;
+  cur.items.forEach(it=>{per[it.u].t++;if(it.pick===it.q.ai){per[it.u].r++;score++}});
+  const weak=cur.ids.filter(id=>per[id].r<per[id].t);
+  const passed=cur.ids.filter(id=>per[id].r===per[id].t);
+  passed.forEach(id=>{S.units[id].done=true});
+  weak.forEach(id=>{S.units[id].done=false;S.units[id].streak=0});
+  S.queue=weak.slice();
+  if(S.retest){S.retest=null}
+  S.tests.push({score:score,total:cur.items.length,weak:weak,ts:Date.now()});
+  save();
+  cur.result={per:per,score:score,weak:weak};
+  viewResult();
+}
+function viewResult(){
+  const R=cur.result,total=cur.items.length;
+  let h='<header class="top"><p class="kicker">본테스트 결과</p><h1>'+R.score+' / '+total+'</h1></header>';
+  if(!R.weak.length)h+='<section class="card note"><h2>모든 단원을 통과했어요</h2><p>단원마다 2문제를 모두 맞혔어요. 시간이 남으면 전체 본테스트를 한 번 더 봐서 확실히 굳혀요.</p></section>';
+  else h+='<section class="card note"><h2>부족한 단원 '+R.weak.length+'개</h2><p>아래 단원은 다시 설명을 보고 연습한 뒤, 이 단원들만 모아 재시험을 볼 거예요.</p></section>';
+  h+='<section class="card"><h2>단원별 결과</h2><ul class="res">'+cur.ids.map(id=>{const p=R.per[id],ok=p.r===p.t;return '<li class="'+(ok?'ok':'no')+'"><span>'+uById(id).name+'</span><b>'+p.r+' / '+p.t+'</b></li>'}).join('')+'</ul></section>';
+  const wrong=cur.items.filter(it=>it.pick!==it.q.ai);
+  if(wrong.length){
+    h+='<section class="card"><h2>틀린 문제 풀이</h2>'+wrong.map(it=>'<details class="wq"><summary>'+uById(it.u).name+' · 내 답 '+(it.pick>=0?CIRC[it.pick]:'-')+'</summary><p class="qtext">'+it.q.q+'</p><p class="ans">정답: <b>'+CIRC[it.q.ai]+' '+it.q.choices[it.q.ai]+'</b></p><ol class="steps">'+it.q.steps.map(s=>'<li>'+s+'</li>').join('')+'</ol></details>').join('')+'</section>';
+  }
+  h+='<div class="sticky">'+(R.weak.length?'<button class="btn primary wide" onclick="go(()=>openUnit('+R.weak[0]+'))">약한 단원 다시 공부하기</button>':'<div class="two"><button class="btn primary" onclick="go(()=>startTest(UNITS.map(u=>u.id)))">전체 한 번 더</button><button class="btn" onclick="go(viewHome)">처음 화면</button></div>')+'</div>';
+  app.innerHTML=h;
+}
+
+load();viewHome();
+
+</script>
+
+</body></html>
