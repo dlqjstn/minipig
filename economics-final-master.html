@@ -1,0 +1,800 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>경제 기말 마스터</title>
+<meta name="claude:search" content="고등학교 경제 기말고사 대비 학습 페이지. 경제학과 경제 문제, 미시 경제, 거시 경제, 국제 무역 단원의 개념 설명과 그래프를 읽고, 단원별 오지선다 연습문제를 풀고, 30문항 최종테스트로 실력을 점검한다. 시험 대비 문제집, 요약노트와 비슷하다.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap">
+<style>
+/* layout: sticky tab bar on top, one panel at a time; concept = unit chips + stacked cards with inline SVG figures */
+:root{
+  --bg:#f3f7f6;--surface:#ffffff;--ink:#12201e;--muted:#4f625e;--line:#d3dedb;
+  --accent:#0b6e63;--accent-ink:#ffffff;--accent-soft:#dcf0ec;
+  --d:#2159b5;--s:#c2410c;--g:#157a3d;--n:#3a4a47;
+  --ok:#15803d;--okbg:#e2f4e7;--bad:#b91c1c;--badbg:#fbe8e8;--warn:#8a5a00;--warnbg:#fbf0d2;
+  --font:'Noto Sans KR',system-ui,-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0e1a18;--surface:#15251f;--ink:#e5efec;--muted:#9db2ad;--line:#2b3f3a;
+  --accent:#4cc5b3;--accent-ink:#04201b;--accent-soft:#1a3a35;
+  --d:#82b4f7;--s:#f59d6b;--g:#6fd69a;--n:#b9c8c4;
+  --ok:#6fdc97;--okbg:#16351f;--bad:#f58b8b;--badbg:#3a1b1b;--warn:#f0c768;--warnbg:#38300f;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0e1a18;--surface:#15251f;--ink:#e5efec;--muted:#9db2ad;--line:#2b3f3a;
+  --accent:#4cc5b3;--accent-ink:#04201b;--accent-soft:#1a3a35;
+  --d:#82b4f7;--s:#f59d6b;--g:#6fd69a;--n:#b9c8c4;
+  --ok:#6fdc97;--okbg:#16351f;--bad:#f58b8b;--badbg:#3a1b1b;--warn:#f0c768;--warnbg:#38300f;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.75;
+  padding-block:0 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:860px;margin:0 auto}
+header.top{padding:28px 0 12px}
+header.top h1{font-size:clamp(1.6rem,5vw,2.3rem);line-height:1.2;margin:0 0 6px;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
+header.top p{margin:0;color:var(--muted);font-size:.95rem}
+nav.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);display:flex;gap:6px;padding:8px 0;border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+nav.tabs button{flex:1;font:inherit;font-weight:700;padding:10px 6px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;cursor:pointer}
+nav.tabs button[aria-selected="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 8px}
+.chips button{font:inherit;font-size:.9rem;font-weight:500;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.chips button[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:700}
+.unit[hidden]{display:none}
+.uh{font-size:1.35rem;margin:20px 0 4px;font-weight:800}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px 18px 14px;margin:14px 0}
+.card h3{margin:0 0 8px;font-size:1.1rem;font-weight:800}
+.card h4{margin:14px 0 4px;font-size:.98rem;color:var(--accent)}
+.card p{margin:6px 0}.card ul,.card ol{margin:6px 0;padding-left:1.25rem}.card li{margin:3px 0}
+b.k{background:var(--accent-soft);color:var(--ink);padding:0 4px;border-radius:3px;font-weight:700}
+.tip{background:var(--warnbg);border-left:4px solid var(--warn);padding:8px 12px;margin:10px 0;border-radius:0 6px 6px 0;font-size:.95rem}
+.tip b:first-child{color:var(--warn)}
+.tw{overflow-x:auto;margin:8px 0}
+table.t{border-collapse:collapse;width:100%;min-width:420px;font-size:.92rem}
+table.t th,table.t td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+table.t th{background:var(--accent-soft);font-weight:700}
+table.t td.c,table.t th.c{text-align:center}
+.figs{display:flex;flex-wrap:wrap;gap:12px;margin:10px 0}
+.fig{flex:1 1 250px;min-width:0;max-width:380px;margin:0 auto}
+.fig svg{width:100%;height:auto;display:block;background:var(--bg);border:1px solid var(--line);border-radius:8px}
+.fig .cap{font-size:.82rem;color:var(--muted);text-align:center;margin-top:4px;line-height:1.45}
+svg .axl{stroke:var(--muted);stroke-width:1.2}
+svg .axt{fill:var(--muted);font-size:9px;font-family:var(--font)}
+svg .gd{stroke:var(--muted);stroke-width:.8;stroke-dasharray:3 3}
+svg .ln{stroke-width:2.2;fill:none;stroke-linecap:round}
+svg .ln.d{stroke:var(--d)}svg .ln.s{stroke:var(--s)}svg .ln.n{stroke:var(--n)}svg .ln.g{stroke:var(--g)}
+svg .ln.thick{stroke-width:5;opacity:.9}
+svg .tx{font-size:9.5px;font-weight:700;font-family:var(--font)}
+svg .tx.d{fill:var(--d)}svg .tx.s{fill:var(--s)}svg .tx.n{fill:var(--ink)}svg .tx.g{fill:var(--g)}
+svg .ar{stroke:none}svg .ar.d{fill:var(--d);opacity:.28}svg .ar.s{fill:var(--s);opacity:.28}svg .ar.g{fill:var(--g);opacity:.32}svg .ar.n{fill:var(--n);opacity:.2}
+svg .lb{font-size:9.5px;font-weight:700;fill:var(--ink);font-family:var(--font)}
+svg .pt{fill:var(--ink)}
+/* practice & test */
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:12px 0}
+.meter{flex:1 1 200px;height:10px;background:var(--line);border-radius:6px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--accent);width:0;transition:width .25s}
+.stat{font-size:.9rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.btn{font:inherit;font-weight:700;padding:9px 16px;border-radius:8px;border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--accent)}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;margin:12px 0}
+.q .qn{font-weight:800;color:var(--accent);margin-right:6px;font-variant-numeric:tabular-nums}
+.q .stem{font-weight:700;margin:0 0 8px}
+.q .box{border:1px solid var(--muted);border-radius:6px;padding:8px 12px;margin:8px 0;font-size:.93rem}
+.q .box div{margin:2px 0}
+.opts{display:grid;gap:6px;margin-top:10px}
+.opt{font:inherit;text-align:left;display:flex;gap:8px;width:100%;padding:9px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;line-height:1.5}
+.opt .no{flex:none;font-weight:700}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt.sel{border-color:var(--accent);background:var(--accent-soft)}
+.opt.right{border-color:var(--ok);background:var(--okbg)}
+.opt.wrong{border-color:var(--bad);background:var(--badbg)}
+.opt:disabled{cursor:default}
+.exp{margin-top:10px;padding:10px 12px;border-radius:8px;background:var(--accent-soft);font-size:.93rem}
+.exp b.v{display:block;margin-bottom:2px}
+.exp.good b.v{color:var(--ok)}.exp.bad b.v{color:var(--bad)}
+.res{text-align:center;padding:24px 16px}
+.res .score{font-size:3rem;font-weight:800;color:var(--accent);line-height:1.1;font-variant-numeric:tabular-nums}
+.ub{display:grid;grid-template-columns:minmax(90px,150px) 1fr 52px;gap:8px;align-items:center;margin:6px 0;text-align:left;font-size:.9rem}
+.ub .m{height:10px;background:var(--line);border-radius:6px;overflow:hidden}.ub .m i{display:block;height:100%;background:var(--accent)}
+.note{color:var(--muted);font-size:.9rem}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap">
+<header class="top">
+  <h1>경제 기말 마스터</h1>
+  <p>경제학과 경제 문제 · 미시 경제 · 거시 경제 · 국제 경제(무역). 개념을 읽고, 오지선다 연습문제를 풀고, 최종테스트로 마무리하세요.</p>
+</header>
+<nav class="tabs" role="tablist">
+  <button role="tab" id="tb-c" aria-selected="true" data-tab="concept">개념 정리</button>
+  <button role="tab" id="tb-p" aria-selected="false" data-tab="practice">연습문제 <span class="note" id="pc-count"></span></button>
+  <button role="tab" id="tb-f" aria-selected="false" data-tab="final">최종테스트</button>
+</nav>
+
+<!-- ================= 개념 ================= -->
+<main id="p-concept">
+<div class="chips" id="c-chips" role="group" aria-label="단원 선택">
+  <button data-u="A" aria-pressed="true">Ⅰ 경제 문제·체제·선택</button>
+  <button data-u="B" aria-pressed="false">Ⅱ 미시 경제</button>
+  <button data-u="C" aria-pressed="false">Ⅲ 거시 경제</button>
+  <button data-u="D" aria-pressed="false">Ⅳ 무역</button>
+</div>
+
+<!-- ========== A ========== -->
+<section class="unit" data-unit="A">
+<h2 class="uh">Ⅰ. 경제학과 경제 문제</h2>
+
+<article class="card"><h3>1. 희소성과 기본 경제 문제</h3>
+<p><b class="k">희소성</b>은 사람들의 <b>욕구</b>에 비해 상대적으로 <b>자원</b>이 부족한 상태입니다. 자원의 절대량이 적은 <b>희귀성</b>과 달리 상대적인 개념이어서, 같은 자원도 장소·시간·사람에 따라 희소성이 달라집니다.</p>
+<div class="tw"><table class="t"><tr><th>구분</th><th>뜻</th><th>예</th></tr>
+<tr><td><b>자유재</b>(무상재)</td><td>희소성이 없어 무상으로 얻는 재화</td><td>공기, 빛</td></tr>
+<tr><td><b>경제재</b></td><td>희소성이 있어 대가를 지급해야 얻는 재화. 경제학의 분석 대상</td><td>음식, 옷, 휴대폰</td></tr></table></div>
+<div class="tip"><b>시험 포인트</b> 자유재도 상황이 바뀌면 경제재가 됩니다. 오염된 도시의 맑은 공기, 사막의 물이 그 예입니다.</div>
+<h4>자원의 희소성 때문에 생기는 3가지 기본 경제 문제</h4>
+<div class="tw"><table class="t"><tr><th>문제</th><th>결정 내용</th><th>사례</th></tr>
+<tr><td><b>무엇을 얼마나</b> 생산할 것인가</td><td>생산물의 종류와 수량</td><td>신메뉴를 추가할지, 반도체 생산량을 늘릴지</td></tr>
+<tr><td><b>어떻게</b> 생산할 것인가</td><td>생산 방법(노동·기계, 설비 교체)</td><td>자동 주문 시스템 도입, 설비를 신형으로 교체</td></tr>
+<tr><td><b>누구를 위해</b> 생산할 것인가</td><td>분배 방식</td><td>성과급을 어떤 기준으로 지급할지</td></tr></table></div>
+<p>해결 기준은 <b>효율성</b>(적은 비용으로 큰 편익)과 <b>형평성</b>(공정한 분배)입니다. 보통 '무엇을·어떻게'는 효율성, '누구를 위해'는 형평성과 함께 고려합니다.</p>
+</article>
+
+<article class="card"><h3>2. 경제 활동과 경제 주체</h3>
+<ul><li><b class="k">생산</b>: 재화·서비스를 새로 만들거나 가치를 늘리는 활동</li>
+<li><b class="k">소비</b>: 재화·서비스를 구매해 사용하는 활동</li>
+<li><b class="k">분배</b>: 생산에 참여해 생산 요소를 제공하고 대가를 받는 활동</li></ul>
+<div class="tw"><table class="t"><tr><th>주체</th><th>역할</th></tr>
+<tr><td><b>가계</b></td><td>소비의 주체. 생산물 시장의 수요자, 생산 요소 시장의 공급자. 노동·자본·토지를 제공하고 임금·이자·지대를 받음</td></tr>
+<tr><td><b>기업</b></td><td>생산의 주체. 생산물 시장의 공급자, 생산 요소 시장의 수요자. 이윤 극대화 추구</td></tr>
+<tr><td><b>정부</b></td><td>치안·국방 같은 공공재 제공, 공정한 경쟁 유도, 소득 재분배(최저임금제·누진세·사회보장), 경기 안정화. 단 정부 개입은 의도와 다른 결과를 낳을 수 있어 신중해야 함</td></tr></table></div>
+<p><b>자본</b>은 기계·도구·설비 같은 생산 수단, <b>토지</b>는 땅뿐 아니라 천연자원과 원료까지 포함합니다.</p>
+<h4>부가 가치</h4>
+<p>생산 과정에서 새로 만들어낸 가치입니다. <b>부가 가치 = 판매액 − 중간 투입물 구입액</b>. 예) 가죽 생산자가 10만 원어치 가죽을 생산하면 부가 가치는 10만 원. 디자이너가 그 가죽(10만 원)으로 15만 원짜리 가방을 만들면 부가 가치는 <b>5만 원</b>. 부가 가치에 부과하는 세금이 <b class="k">부가가치세</b>입니다.</p>
+<h4>소비와 저축</h4>
+<p>개인에게 소비는 생활의 만족, 저축은 미래 불확실성 대비. 사회적으로 소비는 생산·고용을 늘려 경기를 활성화하고, 저축은 투자로 이어져 경제 성장을 돕습니다. 소비가 너무 줄면 기업 활동이 위축되고, 저축률이 낮으면 투자가 줄어 성장이 둔화됩니다.</p>
+</article>
+
+<article class="card"><h3>3. 경제학의 분류와 두 경제학자</h3>
+<ul><li><b class="k">미시 경제학</b>: 가계·기업의 행동, 개별 시장의 균형 가격과 거래량, 시장의 효율성, 정부 개입을 다룸</li>
+<li><b class="k">거시 경제학</b>: 국민 경제 전체의 움직임. 총생산, 고용, 물가, 수출입, 인플레이션, 실업, 경기 안정화 정책, 경제 성장</li>
+<li>경제 주체는 <b>합리적</b>으로 행동한다고 가정합니다.</li></ul>
+<div class="tw"><table class="t"><tr><th>학자</th><th>주장</th></tr>
+<tr><td>애덤 스미스</td><td>《국부론》. 개인이 자기 이익을 추구하면 <b>보이지 않는 손</b>(시장 가격 기능)에 이끌려 사회 이익도 늘어남. 정부는 최소한의 역할만 하는 <b>자유방임주의</b></td></tr>
+<tr><td>케인스</td><td><b>대공황</b>(1929) 때 정부가 지켜만 보지 말고 공공사업으로 일자리를 만들어야 한다고 주장 → <b>거시 경제학</b>의 탄생</td></tr></table></div>
+</article>
+
+<article class="card"><h3>4. 경제 체제</h3>
+<p>경제 문제를 해결하기 위한 제도나 방식입니다. 자원을 배분하는 방식에 따라 나눕니다.</p>
+<div class="tw"><table class="t"><tr><th>체제</th><th>의미</th><th>장점 / 단점</th></tr>
+<tr><td><b>전통</b></td><td>전통·관습에 따라 해결 (이누이트족이 관습에 따라 사냥한 순록을 나눔)</td><td>갈등·혼란 적음 / 변화 대처 어렵고 발전 느림</td></tr>
+<tr><td><b>계획경제</b></td><td>정부의 계획·명령으로 해결. 정부가 대부분의 생산 수단 소유</td><td>정책 목표 달성, 불평등 해결, 위기 대처 / <b>효율성 낮음</b>(유인 부족), 다양한 욕구 충족 어려움</td></tr>
+<tr><td><b>시장경제</b></td><td>가계·기업이 각자 이익을 추구하며 <b>시장(가격)</b>을 통해 자유롭게 해결</td><td>자원 효율적 배분, 창의성·생산성·경제 성장 / 소득 불평등, 급격한 경기 변동, 환경 문제</td></tr>
+<tr><td><b>혼합경제</b></td><td>계획경제와 시장경제 요소를 모두 가짐. 현대 대부분 국가</td><td>혼합 정도는 국가마다 다름</td></tr></table></div>
+<p>생산 수단의 소유 형태로는 <b>자본주의</b>(사적 소유 보장)와 <b>사회주의</b>(국유·공유 원칙)로도 나눕니다.</p>
+<div class="tip"><b>우리나라</b> 헌법 제119조 ①(개인·기업의 경제상 자유와 창의 존중)은 <b>시장경제</b>, ②(균형 있는 국민경제, 규제와 조정)는 <b>계획경제</b> 요소 → 혼합 경제. 최저임금제·누진세는 계획적 요소, 자유롭게 상품을 사고 기업을 운영하는 것은 시장적 요소입니다.</div>
+</article>
+
+<article class="card"><h3>5. 시장경제의 원리와 뒷받침 제도</h3>
+<ul><li><b class="k">시장 가격 기구</b>: 가격은 의사 결정에 필요한 정보를 주는 신호등이며, 수요·공급을 조절해 자원의 효율적 배분을 유도합니다.</li>
+<li><b class="k">자유로운 경쟁과 이익 추구</b>: 희소한 자원이 효율적으로 배분되고 <b>생산성</b>(생산 요소 1단위로 만든 재화·서비스 양)이 높아집니다.</li>
+<li><b class="k">사유 재산권 보장</b>: 능력과 노력을 발휘할 동기, 자원을 합리적으로 쓸 동기. 헌법 제23조는 재산권을 보장하되, 공공복리에 적합하게 행사하도록 합니다.</li>
+<li><b class="k">공정한 경쟁 보장</b>: 담합, 소비자 기만, 거짓 정보 제공, 로비, 거래상 지위 남용 같은 행위는 효율성을 해치므로 법으로 처벌합니다.</li></ul>
+<p>OPEC(석유수출국기구)이 생산량을 조절해 유가를 높게 유지한 것은 <b>담합</b>(카르텔) 사례입니다.</p>
+</article>
+
+<article class="card"><h3>6. 경제적 유인</h3>
+<p>편익과 비용을 이용해 사람이 특정 방식으로 행동하게 하는 요인입니다.</p>
+<div class="tw"><table class="t"><tr><th>유형</th><th>작용</th><th>예</th></tr>
+<tr><td><b>긍정적 유인</b></td><td>편익↑ 또는 비용↓ → 그 행위를 더 하게 함</td><td>성과급, 연봉 인상, 장학금, 보조금</td></tr>
+<tr><td><b>부정적 유인</b></td><td>편익↓ 또는 비용↑ → 그 행위를 덜 하게 함</td><td>벌금, 과태료, 쓰레기 종량제, 세금</td></tr></table></div>
+<ul><li>시장에서 <b>가격 변동</b>은 가장 핵심적인 유인입니다. 가격 상승은 소비자에게 부정적, 공급자에게 긍정적 유인.</li>
+<li>정부는 보조금(긍정적), 세금(부정적)으로 행동을 유도합니다. 바람직하지 않은 행위에 부과하는 세금은 <b>교정적 조세</b>(피구세).</li></ul>
+<div class="tip"><b>한계</b> 의도하지 않은 결과가 나올 수 있습니다. ① 이스라엘 하이파 어린이집: 지각 벌금을 매겼더니 부모들이 벌금을 '구매 가능한 서비스의 값'으로 여겨 지각이 오히려 두 배 증가, 제도를 없애도 줄지 않음. ② 인도 코브라 보상금: 보상금을 노린 사람들이 코브라를 몰래 사육해 개체 수가 늘어남.</div>
+</article>
+
+<article class="card"><h3>7. 합리적 선택과 기회비용</h3>
+<p><b class="k">합리적 선택</b>은 여러 대안의 편익과 비용을 분석해 <b>순편익</b>이 가장 큰 대안을 고르는 것입니다.</p>
+<p><b>순편익 = 편익 − 기회비용</b></p>
+<div class="tw"><table class="t"><tr><th>용어</th><th>뜻</th></tr>
+<tr><td><b>편익</b></td><td>선택으로 얻는 만족이나 이득</td></tr>
+<tr><td><b>명시적 비용</b></td><td>실제로 지출하는 비용(영화 입장료)</td></tr>
+<tr><td><b>암묵적 비용</b></td><td>다른 선택을 했다면 얻을 수 있었던 만족·이득 (포기한 것)</td></tr>
+<tr><td><b>기회비용</b></td><td>선택 때문에 포기한 것 중 <b>가장 가치가 큰 것</b> = 명시적 비용 + 암묵적 비용</td></tr>
+<tr><td><b>매몰 비용</b></td><td>이미 지불해 회수할 수 없는 비용. 새로운 선택과 무관하므로 <b>고려하면 안 됨</b></td></tr></table></div>
+<div class="tip"><b>계산 예</b> 편의점 하루 임금 6만 원인 갑이 일을 쉬고, 입장권 2만 원 + 교통비 5만 원인 전시회를 본다면 명시적 비용 7만 원, 암묵적 비용 6만 원, 기회비용 <b>13만 원</b>.</div>
+</article>
+
+<article class="card"><h3>8. 한계 분석 (소비자와 생산자)</h3>
+<p><b class="k">한계</b>는 '한 단위 더'를 뜻합니다. 한계 편익은 한 단위를 더 늘려 추가로 얻는 편익, 한계 비용은 추가로 드는 비용입니다. 합리적 선택은 <b>한계 편익 ≥ 한계 비용</b>인 마지막 단위까지 합니다.</p>
+<ul><li><b>한계 효용 체감의 법칙</b>: 소비가 늘수록 총편익은 증가하지만 한계 편익은 점차 감소합니다.</li>
+<li><b>한계 비용 체증의 법칙</b>: 일정 수준 이상 생산하면 생산이 늘수록 한계 비용이 점차 증가합니다.</li></ul>
+<h4>소비자: 사탕 한 개 가격 2,500원</h4>
+<div class="tw"><table class="t"><tr><th class="c">소비량</th><th class="c">한계 편익</th><th class="c">한계 비용</th><th class="c">한계 편익−한계 비용</th><th class="c">총편익</th><th class="c">총비용</th><th class="c">순편익</th></tr>
+<tr><td class="c">1</td><td class="c">5,000</td><td class="c">2,500</td><td class="c">2,500</td><td class="c">5,000</td><td class="c">2,500</td><td class="c">2,500</td></tr>
+<tr><td class="c">2</td><td class="c">4,000</td><td class="c">2,500</td><td class="c">1,500</td><td class="c">9,000</td><td class="c">5,000</td><td class="c">4,000</td></tr>
+<tr><td class="c"><b>3</b></td><td class="c">3,000</td><td class="c">2,500</td><td class="c">500</td><td class="c">12,000</td><td class="c">7,500</td><td class="c"><b>4,500</b></td></tr>
+<tr><td class="c">4</td><td class="c">2,000</td><td class="c">2,500</td><td class="c">−500</td><td class="c">14,000</td><td class="c">10,000</td><td class="c">4,000</td></tr>
+<tr><td class="c">5</td><td class="c">1,000</td><td class="c">2,500</td><td class="c">−1,500</td><td class="c">15,000</td><td class="c">12,500</td><td class="c">2,500</td></tr></table></div>
+<p>한계 편익이 한계 비용보다 크거나 같은 3개까지 소비할 때 순편익이 <b>4,500원</b>으로 최대 → 합리적 소비량은 3개.</p>
+<div class="figs"><div class="fig" data-g="mb" data-cap="한계 편익은 줄어들고(한계 효용 체감) 가격은 일정. 교차 직전인 3개가 합리적 소비량"></div></div>
+<h4>생산자: 연필 한 자루 가격 1,000원</h4>
+<div class="tw"><table class="t"><tr><th class="c">생산량</th><th class="c">한계 수입</th><th class="c">한계 비용</th><th class="c">한계 수입−한계 비용</th><th class="c">총수입</th><th class="c">총비용</th><th class="c">이윤</th></tr>
+<tr><td class="c">1</td><td class="c">1,000</td><td class="c">500</td><td class="c">500</td><td class="c">1,000</td><td class="c">500</td><td class="c">500</td></tr>
+<tr><td class="c">2</td><td class="c">1,000</td><td class="c">700</td><td class="c">300</td><td class="c">2,000</td><td class="c">1,200</td><td class="c">800</td></tr>
+<tr><td class="c"><b>3</b></td><td class="c">1,000</td><td class="c">900</td><td class="c">100</td><td class="c">3,000</td><td class="c">2,100</td><td class="c"><b>900</b></td></tr>
+<tr><td class="c">4</td><td class="c">1,000</td><td class="c">1,100</td><td class="c">−100</td><td class="c">4,000</td><td class="c">3,200</td><td class="c">800</td></tr>
+<tr><td class="c">5</td><td class="c">1,000</td><td class="c">1,300</td><td class="c">−300</td><td class="c">5,000</td><td class="c">4,500</td><td class="c">500</td></tr></table></div>
+<p>한계 수입이 한계 비용 이상인 3개까지 생산할 때 이윤이 <b>900원</b>으로 최대. 총비용은 한계 비용을 모두 더한 값, 이윤은 총수입 − 총비용입니다.</p>
+</article>
+</section>
+
+<!-- ========== B ========== -->
+<section class="unit" data-unit="B" hidden>
+<h2 class="uh">Ⅱ. 미시 경제</h2>
+
+<article class="card"><h3>1. 수요와 공급</h3>
+<div class="tw"><table class="t"><tr><th>구분</th><th>수요</th><th>공급</th></tr>
+<tr><td>의미</td><td>구매 의사와 능력을 갖춘 사람이 사려는 욕구</td><td>생산 능력과 판매 의사를 갖춘 사람이 팔려는 욕구</td></tr>
+<tr><td>양</td><td><b>수요량</b>: 주어진 가격에서 사려는 수량</td><td><b>공급량</b>: 주어진 가격에서 팔려는 수량</td></tr>
+<tr><td>법칙</td><td>가격 외 조건이 같을 때 가격↑ → 수요량↓ (<b>음(−)의 관계</b>, 우하향)</td><td>가격↑ → 공급량↑ (<b>양(+)의 관계</b>, 우상향)</td></tr></table></div>
+<div class="figs"><div class="fig" data-g="dem" data-cap="가격이 P₀에서 P₁으로 하락하면 수요량이 Q₀에서 Q₁으로 증가: 곡선 위의 이동(수요량의 변동)"></div>
+<div class="fig" data-g="sup" data-cap="가격이 P₀에서 P₁으로 상승하면 공급량이 Q₀에서 Q₁으로 증가: 곡선 위의 이동(공급량의 변동)"></div></div>
+<div class="tip"><b>구분</b> 그 재화의 <b>가격</b>이 변하면 곡선 위의 점이 이동(수요량·공급량의 변동). <b>가격 이외</b>의 요인이 변하면 곡선 자체가 이동(수요·공급의 변동).</div>
+</article>
+
+<article class="card"><h3>2. 시장 균형</h3>
+<p>수요량과 공급량이 일치하는 상태가 <b class="k">시장 균형</b>입니다. 그때의 가격이 <b>균형 가격</b>, 거래량이 <b>균형 거래량</b>입니다.</p>
+<div class="figs"><div class="fig" data-g="eq" data-cap="수요 곡선과 공급 곡선이 만나는 E₀에서 균형 가격 P₀, 균형 거래량 Q₀가 결정"></div></div>
+<div class="tw"><table class="t"><tr><th>상태</th><th>조정 과정</th></tr>
+<tr><td><b>초과 수요</b>(수요량 &gt; 공급량), 균형 가격보다 <b>낮은</b> 가격</td><td>가격 상승 압력 → 수요량 감소, 공급량 증가 → 균형</td></tr>
+<tr><td><b>초과 공급</b>(수요량 &lt; 공급량), 균형 가격보다 <b>높은</b> 가격</td><td>가격 하락 압력 → 수요량 증가, 공급량 감소 → 균형</td></tr></table></div>
+<p>예) 출퇴근 시간 택시 요금이 그대로면 초과 수요로 승차 대기가 길어지고, 마감 임박 백화점 식품은 초과 공급이라 할인 판매합니다.</p>
+<div class="tip"><b>표 문제 요령</b> 가격 수준마다 수요량과 공급량을 비교하세요. 같은 가격이 균형 가격, 수요량이 더 크면 초과 수요(가격 상승 압력), 공급량이 더 크면 초과 공급(가격 하락 압력). 판매 수입 = 가격 × 거래량, 거래량은 둘 중 <b>작은 쪽</b>입니다.</div>
+</article>
+
+<article class="card"><h3>3. 시장 균형의 변동</h3>
+<h4>수요의 변동 (수요 곡선 이동)</h4>
+<div class="tw"><table class="t"><tr><th>구분</th><th>수요 증가 (오른쪽 이동)</th><th>수요 감소 (왼쪽 이동)</th></tr>
+<tr><td>요인</td><td>선호 증가 · 소득 증가(정상재) · <b>대체재 가격 상승</b> · <b>보완재 가격 하락</b> · 미래 가격 상승 기대 · 수요자 수 증가</td><td>선호 감소 · 소득 감소(정상재) · 대체재 가격 하락 · 보완재 가격 상승 · 미래 가격 하락 기대 · 수요자 수 감소</td></tr>
+<tr><td>결과</td><td>균형 가격 ↑, 거래량 ↑</td><td>균형 가격 ↓, 거래량 ↓</td></tr></table></div>
+<p><b>정상재</b>: 소득↑ → 수요↑(스마트폰). <b>열등재</b>: 소득↑ → 수요↓(중고차, 즉석 라면). <b>대체재</b>: 용도가 비슷해 서로 바꿔 쓰는 관계(돼지고기와 쇠고기). <b>보완재</b>: 함께 쓸 때 만족이 커지는 관계(샤프와 샤프심).</p>
+<div class="figs"><div class="fig" data-g="dshift" data-cap="수요 증가: D₀→D₁. 초과 수요가 생겨 가격이 오르고 균형 거래량도 증가"></div></div>
+<h4>공급의 변동 (공급 곡선 이동)</h4>
+<div class="tw"><table class="t"><tr><th>구분</th><th>공급 증가 (오른쪽 이동)</th><th>공급 감소 (왼쪽 이동)</th></tr>
+<tr><td>요인</td><td>생산 요소 가격 <b>하락</b> · 생산 기술 <b>발전</b> · 미래 가격 하락 기대 · 공급자 수 증가</td><td>생산 요소 가격 상승 · 생산 여건 악화 · 미래 가격 상승 기대 · 공급자 수 감소</td></tr>
+<tr><td>결과</td><td>균형 가격 ↓, 거래량 ↑</td><td>균형 가격 ↑, 거래량 ↓</td></tr></table></div>
+<div class="figs"><div class="fig" data-g="sshift" data-cap="공급 증가: S₀→S₁. 초과 공급이 생겨 가격이 내려가고 균형 거래량은 증가"></div></div>
+<h4>수요와 공급이 동시에 변할 때</h4>
+<div class="tw"><table class="t"><tr><th>변동</th><th class="c">균형 가격</th><th class="c">균형 거래량</th></tr>
+<tr><td>수요 증가, 공급 증가</td><td class="c">불분명</td><td class="c"><b>증가</b></td></tr>
+<tr><td>수요 증가, 공급 감소</td><td class="c"><b>상승</b></td><td class="c">불분명</td></tr>
+<tr><td>수요 감소, 공급 증가</td><td class="c"><b>하락</b></td><td class="c">불분명</td></tr>
+<tr><td>수요 감소, 공급 감소</td><td class="c">불분명</td><td class="c"><b>감소</b></td></tr></table></div>
+<div class="tip"><b>외우는 법</b> 같은 방향으로 움직이면 거래량이 확정, 반대 방향이면 가격이 확정. 확정된 쪽은 '증가한 쪽'의 방향을 따릅니다(수요 증가·공급 감소 → 가격은 수요 쪽인 상승).</div>
+</article>
+
+<article class="card"><h3>4. 다양한 시장</h3>
+<div class="tw"><table class="t"><tr><th>시장</th><th>수요자</th><th>공급자</th><th>가격 역할</th></tr>
+<tr><td>생산물 시장</td><td>가계</td><td>기업</td><td>상품 가격</td></tr>
+<tr><td><b>노동 시장</b></td><td>기업(노동 구매)</td><td>가계(노동 판매)</td><td><b>임금</b> → 균형 임금·고용량</td></tr>
+<tr><td><b>금융 시장</b></td><td>기업(투자 자금), 가계(대출)</td><td>가계(저축)</td><td><b>이자율</b> → 균형 이자율·거래량</td></tr>
+<tr><td><b>부동산 시장</b></td><td>가계(주택), 기업(사무실·공장)</td><td>기업(건설사 등)</td><td>부동산 가격</td></tr></table></div>
+<ul><li>기업이 투자를 위해 대출을 늘림 → 자금 수요 증가 → 이자율 상승. 가계 저축 감소 → 자금 공급 감소 → 이자율 상승.</li>
+<li>기업이 구인을 줄임 → 노동 수요 감소 → 임금 하락. 구직자가 늘어남 → 노동 공급 증가 → 임금 하락.</li></ul>
+</article>
+
+<article class="card"><h3>5. 가격 상한제와 가격 하한제</h3>
+<div class="tw"><table class="t"><tr><th>구분</th><th>가격 상한제(최고 가격제)</th><th>가격 하한제(최저 가격제)</th></tr>
+<tr><td>설정</td><td>균형 가격보다 <b>낮은</b> 수준에 상한</td><td>균형 가격보다 <b>높은</b> 수준에 하한</td></tr>
+<tr><td>목적</td><td>소비자 보호(아파트 가격 안정)</td><td>생산자·노동자 보호(최저 임금제)</td></tr>
+<tr><td>결과</td><td>초과 수요, 암시장·품귀</td><td>초과 공급(노동 시장에서는 실업)</td></tr></table></div>
+<div class="figs"><div class="fig" data-g="ceil" data-cap="상한제: 규제 가격에서 수요량 &gt; 공급량(초과 수요)"></div><div class="fig" data-g="floor" data-cap="하한제: 규제 가격에서 공급량 &gt; 수요량(초과 공급)"></div></div>
+<div class="tip"><b>실효성</b> 규제 가격이 균형 가격 반대편에 있어야 효과가 있습니다. 상한이 균형보다 높거나 하한이 균형보다 낮으면 실효성이 없습니다.</div>
+</article>
+
+<article class="card"><h3>6. 자원 배분의 효율성과 형평성</h3>
+<ul><li><b>소비자 잉여</b> = 최대 지불 용의 금액 − 실제 지불 금액</li>
+<li><b>생산자 잉여</b> = 실제 받은 금액 − 최소 요구 금액</li>
+<li><b>총잉여</b> = 소비자 잉여 + 생산자 잉여. <b>시장 균형에서 최대</b> → 자원이 가장 효율적으로 배분됨</li></ul>
+<div class="figs"><div class="fig" data-g="surplus" data-cap="수요 곡선 아래·가격 위가 소비자 잉여, 공급 곡선 위·가격 아래가 생산자 잉여"></div></div>
+<p>균형 거래량보다 적으면 소비자 편익 &gt; 생산 비용이라 늘릴수록 총잉여 증가(과소 생산). 많으면 생산 비용 &gt; 소비자 편익이라 줄여야 총잉여 증가(과잉 생산).</p>
+<div class="tw"><table class="t"><tr><th>구분</th><th>초점</th><th>관련 정책</th></tr>
+<tr><td><b>효율성</b></td><td>사회 전체의 이익(총잉여)을 최대화 = 빵의 크기</td><td>시장 균형 달성</td></tr>
+<tr><td><b>형평성</b></td><td>이익을 얼마나 공정하게 나누는가 = 빵을 나누는 비율</td><td>최저 임금제, 누진세, 사회 보장</td></tr></table></div>
+<p>효율성과 형평성은 <b>상충</b>할 수 있습니다. 형평성을 높이려는 개입이 근로 의욕을 떨어뜨려 효율성을 낮출 수 있습니다.</p>
+</article>
+
+<article class="card"><h3>7. 시장 실패</h3>
+<p>시장에서 자원 배분이 효율적으로 이루어지지 못한 상태입니다.</p>
+<div class="tw"><table class="t"><tr><th>원인</th><th>내용</th><th>정부 대응</th></tr>
+<tr><td><b>불완전 경쟁</b></td><td>소수 기업이 시장 지배력 행사. 생산량↓, 가격↑ → 소비자 잉여 감소</td><td>독점 규제, 담합·불공정 거래 규제(공정거래위원회)</td></tr>
+<tr><td><b>공공재 부족</b></td><td>비경합성·비배제성 → <b>무임승차</b> 문제 → 이윤이 안 나 기업이 생산 기피 → 과소 생산</td><td>정부·공기업이 직접 공급</td></tr>
+<tr><td><b>외부 효과</b></td><td>제3자에게 의도치 않은 이익/손해를 주고 대가를 주고받지 않음</td><td>긍정적: 보조금·세금 감면 / 부정적: 세금·부담금·규제</td></tr>
+<tr><td><b>정보의 비대칭</b></td><td><b>역선택</b>: 정보 부족한 쪽이 불리한 선택(중고차 불량 차량)<br><b>도덕적 해이</b>: 정보 가진 쪽이 상대 이익에 반하는 행동(보험 가입 후 불조심)</td><td>정보 공개 의무화(성능 검사), 유인 설계(자기 부담금, 성과급)</td></tr></table></div>
+<div class="tw"><table class="t"><tr><th></th><th>긍정적 외부 효과(외부 경제)</th><th>부정적 외부 효과(외부 불경제)</th></tr>
+<tr><td>예</td><td>독감 예방 접종, 기술 개발</td><td>공장 오염, 흡연, 층간 소음</td></tr>
+<tr><td>생산 측면</td><td>사회적 비용 &lt; 사적 비용 → <b>과소</b> 생산</td><td>사회적 비용 &gt; 사적 비용 → <b>과다</b> 생산</td></tr>
+<tr><td>소비 측면</td><td>사회적 편익 &gt; 사적 편익 → <b>과소</b> 소비</td><td>사회적 편익 &lt; 사적 편익 → <b>과다</b> 소비</td></tr></table></div>
+<div class="figs"><div class="fig" data-g="ext" data-cap="생산 측면의 부정적 외부 효과: 사회적 비용을 반영한 S₂가 사적 비용만 반영한 S₁보다 위. 시장 거래량 Q₁이 사회적 최적 Q₂보다 많음(과다 생산). 생산자에게 세금을 부과하면 S₁이 S₂ 쪽으로 이동"></div></div>
+<div class="tip"><b>정리</b> 공공재: 비경합성(한 사람의 소비가 다른 사람의 소비를 줄이지 않음) + 비배제성(대가 안 낸 사람도 못 막음). 경합성·배제성이 있는 재화는 사적 재화입니다.</div>
+</article>
+
+<article class="card"><h3>8. 정부 실패</h3>
+<p>시장 실패를 보완하려는 정부 개입이 오히려 효율성을 떨어뜨리거나 문제를 악화시키는 현상입니다.</p>
+<ul><li><b>원인</b>: 불완전한 지식과 정보, 관료제의 비효율성(비용 절감 동기 부족, 부서·개인 이익 우선), 정치적 제약(이익 집단 충돌)</li>
+<li><b>대책</b>: 불필요한 규제 완화, 공기업 민영화, 시민 사회의 감시와 참여</li></ul>
+</article>
+</section>
+
+<!-- ========== C ========== -->
+<section class="unit" data-unit="C" hidden>
+<h2 class="uh">Ⅲ. 거시 경제</h2>
+
+<article class="card"><h3>1. 국민 경제와 국내 총생산(GDP)</h3>
+<p>국민 경제의 순환: 가계는 생산 요소를 기업·정부에 제공하고 소득을 얻으며, 기업은 재화·서비스를 생산해 판매하고, 정부는 세금을 걷어 공공재를 제공하는 순환 과정입니다.</p>
+<p><b class="k">국내 총생산(GDP)</b>: 한 나라 안에서 일정 기간 새롭게 생산된 <b>최종 생산물</b>의 <b>시장 가치</b>를 합한 것.</p>
+<div class="tw"><table class="t"><tr><th>조건</th><th>포함되는 예</th><th>포함되지 않는 예</th></tr>
+<tr><td>한 나라 <b>안</b>에서</td><td>외국 기업이 우리나라에 세운 공장의 컴퓨터</td><td>우리 기업이 해외 공장에서 만든 제품</td></tr>
+<tr><td>일정 기간 <b>새롭게</b> 생산</td><td>올해 생산한 자동차</td><td>작년 생산 자동차의 올해 중고차 거래</td></tr>
+<tr><td><b>최종</b> 생산물</td><td>빵</td><td>빵에 들어간 밀가루(중간재, 이중 계산)</td></tr>
+<tr><td><b>시장 가치</b></td><td>시장에서 거래된 재화·서비스</td><td>가사 노동, 자원봉사, 지하 경제</td></tr></table></div>
+<ul><li><b>삼면 등가의 법칙</b>: 국민 소득은 <b>생산·분배·지출</b> 어느 측면에서 측정해도 같음. 지출 국민 소득 = 소비 + 투자 + 정부 지출 + 순수출(수출−수입)</li>
+<li><b>GDP의 한계</b>: 시장 밖 활동 제외, 삶의 질(여가, 환경, 복지) 미반영, 소득 분배·불평등 파악 어려움</li>
+<li><b>국민 총소득(GNI)</b>: 자국민이 번 소득. 해외에서 번 소득은 더하고 외국인이 국내에서 번 소득은 뺌</li></ul>
+<div class="tip"><b>부가 가치 합 = GDP</b> 목재 10억 → 종이 25억 → 공책 60억(소비자 판매)이면 부가 가치는 10 + 15 + 35 = 60억. 최종 생산물 60억과 같습니다.</div>
+</article>
+
+<article class="card"><h3>2. 물가와 인플레이션</h3>
+<ul><li><b>물가</b>: 개별 상품 가격을 평균한 종합적 가격 수준. <b>물가 지수</b> = (비교 시점 물가 / 기준 시점 물가) × 100 (기준 시점 = 100)</li>
+<li><b>물가 상승률</b>(%) = (금년 물가 지수 − 전년 물가 지수) / 전년 물가 지수 × 100. 예) 125 → 130이면 (5/125)×100 = <b>4%</b></li>
+<li>종류: 소비자 물가 지수(가계의 구입 상품), 생산자 물가 지수(국내 생산자가 공급하는 상품), <b>GDP 디플레이터</b>(GDP에 포함되는 모든 재화·서비스)</li></ul>
+<p><b class="k">인플레이션</b>: 물가가 지속적으로 상승하는 현상</p>
+<div class="tw"><table class="t"><tr><th></th><th>수요 견인 인플레이션</th><th>비용 인상 인플레이션</th></tr>
+<tr><td>원인</td><td>소비·투자·정부 지출 증가, 통화량 증가 → 총수요 <b>증가</b></td><td>원자재 가격·임금 상승 → 총공급 <b>감소</b></td></tr>
+<tr><td>대책</td><td>통화량 축소, 이자율 인상, 재정 지출 감소</td><td>기술 혁신 등으로 생산비 절감</td></tr></table></div>
+<h4>인플레이션의 영향</h4>
+<ul><li>저축·장기 투자 감소 → 경제 성장 저해</li>
+<li>화폐 가치 하락: <b>실물 자산 소유자·채무자 유리</b>, <b>화폐 자산 소유자·채권자·고정 소득 생활자(연금) 불리</b></li>
+<li>국내 물가가 해외보다 빨리 오르면 수출 감소·수입 증가 → 경상 수지 악화</li></ul>
+<p><b>디플레이션</b>: 물가가 지속적으로 하락(총수요 크게 감소). 소비·투자·고용 위축으로 침체 악순환. <b>스태그플레이션</b>: 경기 침체와 물가 상승이 동시에(총공급 감소 시).</p>
+</article>
+
+<article class="card"><h3>3. 실업과 고용 지표</h3>
+<p><b class="k">실업</b>: 일할 능력과 의사가 있는데도 일자리를 구하지 못한 상태.</p>
+<div class="tw"><table class="t"><tr><th>유형</th><th>의미</th><th>대책</th></tr>
+<tr><td><b>경기적</b></td><td>경기 침체로 기업 활동 위축</td><td>재정 지출 확대, 세율·금리 인하</td></tr>
+<tr><td><b>구조적</b></td><td>산업 구조 변화·기술 혁신(키오스크 → 계산원 감소)으로 특정 기술 수요 감소</td><td>직업 훈련, 기술 교육</td></tr>
+<tr><td><b>계절적</b></td><td>기후·계절 요인(겨울 해수욕장 상점)</td><td>보조금, 부업 활성화</td></tr>
+<tr><td><b>마찰적</b></td><td>적합한 일자리를 찾는 과정에서의 일시적 실업</td><td>고용 정보 제공, 취업 알선</td></tr></table></div>
+<h4>인구 구성</h4>
+<p>전체 인구 = <b>15세 미만</b> + <b>15세 이상 인구</b>. 15세 이상 인구 = <b>경제 활동 인구</b>(취업자 + 실업자) + <b>비경제 활동 인구</b>(학생, 주부, 구직 포기자 등).</p>
+<ul><li><b>취업자</b>: 조사 대상 주간에 수입을 목적으로 1시간 이상 일한 사람(아르바이트 포함)</li>
+<li><b>실업자</b>: 일을 하지 않았고, 지난 4주간 적극적으로 구직했으며, 일자리가 있으면 즉시 취업 가능한 사람</li>
+<li>구직을 포기하고 쉬는 사람은 <b>비경제 활동 인구</b>.</li></ul>
+<div class="tw"><table class="t"><tr><th>지표</th><th>계산</th></tr>
+<tr><td>경제 활동 참가율</td><td>경제 활동 인구 / 15세 이상 인구 × 100</td></tr>
+<tr><td>실업률</td><td>실업자 수 / 경제 활동 인구 × 100</td></tr>
+<tr><td>고용률</td><td>취업자 수 / 15세 이상 인구 × 100</td></tr></table></div>
+<div class="tip"><b>계산 예</b> 15세 이상 200만, 취업자 90만, 실업자 10만 → 경제 활동 인구 100만. 참가율 50%, 실업률 10%, 고용률 45%. 분모가 서로 다르다는 점이 함정입니다.</div>
+</article>
+
+<article class="card"><h3>4. 명목 GDP, 실질 GDP, 경제 성장률</h3>
+<ul><li><b>명목 GDP</b>: 당해 연도 가격으로 계산. 물가 변동이 섞임</li>
+<li><b>실질 GDP</b>: 기준 연도 가격으로 계산. 생산량 변화만 반영 → 경제 규모, 경제 성장률 판단에 사용</li>
+<li><b>GDP 디플레이터</b> = (명목 GDP / 실질 GDP) × 100. 100보다 크면 기준 연도보다 물가가 높음</li>
+<li><b>경제 성장률</b> = 실질 GDP 증가율</li></ul>
+<div class="tip"><b>예</b> 기준 연도 2023. 2024년 명목 GDP 600, 실질 GDP 500이면 디플레이터 120. 물가는 기준 연도보다 20% 높고, 실질 GDP는 그대로라 경제 성장률은 0%. 기준 연도에는 명목 GDP = 실질 GDP, 디플레이터 = 100.</div>
+</article>
+
+<article class="card"><h3>5. 총수요와 총공급</h3>
+<div class="tw"><table class="t"><tr><th></th><th>총수요(AD)</th><th>총공급(AS)</th></tr>
+<tr><td>의미</td><td>한 나라에서 생산된 재화·서비스에 대한 수요의 합</td><td>생산자들이 판매하고자 하는 재화·서비스의 합</td></tr>
+<tr><td>구성</td><td>소비 + 투자 + 정부 지출 + 순수출(수출−수입)</td><td></td></tr>
+<tr><td>곡선</td><td>물가와 국내 총생산 사이 <b>우하향</b></td><td>물가와 국내 총생산 사이 <b>우상향</b></td></tr></table></div>
+<p>균형: 총수요 = 총공급인 점에서 균형 물가 수준과 균형 국내 총생산이 결정됩니다. 곡선이 이동하는 요인은 가격 이외입니다.</p>
+<div class="tw"><table class="t"><tr><th>변동</th><th>요인</th><th>결과</th></tr>
+<tr><td>총수요 증가(오른쪽)</td><td>소비·투자·정부 지출·순수출 증가</td><td>물가 <b>상승</b>, 국내 총생산 <b>증가</b></td></tr>
+<tr><td>총수요 감소(왼쪽)</td><td>소비·투자·정부 지출·순수출 감소</td><td>물가 하락, 국내 총생산 감소</td></tr>
+<tr><td>총공급 증가(오른쪽)</td><td>생산 기술 향상, 생산 요소 양 증가, 생산 비용 감소</td><td>물가 <b>하락</b>, 국내 총생산 <b>증가</b></td></tr>
+<tr><td>총공급 감소(왼쪽)</td><td>생산 요소 양 감소, 생산 비용 증가(원자재 가격 상승)</td><td>물가 <b>상승</b>, 국내 총생산 <b>감소</b></td></tr></table></div>
+<div class="figs"><div class="fig" data-g="adAD" data-cap="총수요 증가: AD₀→AD₁. 물가 상승, 국내 총생산 증가"></div><div class="fig" data-g="adAS" data-cap="총공급 감소: AS₀→AS₁. 물가 상승, 국내 총생산 감소(스태그플레이션 가능)"></div></div>
+</article>
+
+<article class="card"><h3>6. 경기 변동</h3>
+<p><b>경기 변동</b>은 경기가 장기 추세를 중심으로 호황과 침체를 거듭하는 현상입니다. 저점 → 회복기 → 호황기 → 정점 → 후퇴기 → 불황기 → 저점의 순환입니다.</p>
+<div class="figs"><div class="fig" data-g="cycle" data-cap="경기 순환의 4국면: 저점에서 정점까지가 확장 국면, 정점에서 저점까지가 수축 국면"></div></div>
+<div class="tw"><table class="t"><tr><th>국면</th><th>특징</th></tr>
+<tr><td><b>회복기</b></td><td>경제 활동이 회복되기 시작. 생산이 활발해지고 고용 증가</td></tr>
+<tr><td><b>호황기</b></td><td>평균 이상으로 활발. 생산·소비·투자가 가장 활발</td></tr>
+<tr><td><b>후퇴기</b></td><td>경제 활동이 둔화. 생산·소비·투자 감소, <b>재고 증가</b></td></tr>
+<tr><td><b>불황기</b></td><td>평균 이하로 내려가 가장 침체. 생산·고용·소득이 크게 감소</td></tr></table></div>
+<p>총수요 측면: 소비·투자 증가 → 총수요 증가 → 생산·고용·소득 증가, 물가 상승 → 호황. 총공급 측면: 기술 발전·원자재 가격 하락 → 총공급 증가 → 호황, 원자재 가격 상승 → 총공급 감소 → 침체.</p>
+</article>
+
+<article class="card"><h3>7. 경제 안정화 정책</h3>
+<p>경기 과열(물가 상승)이나 침체(실업·소득 감소)에 대응해 정부와 중앙은행이 경제를 안정시키는 정책입니다.</p>
+<h4>재정 정책 (정부: 지출·조세)</h4>
+<div class="tw"><table class="t"><tr><th></th><th>긴축 재정 정책</th><th>확대 재정 정책</th></tr>
+<tr><td>시기</td><td>경기 <b>과열</b></td><td>경기 <b>침체</b></td></tr>
+<tr><td>수단</td><td>정부 지출 축소, 세율 인상</td><td>정부 지출 확대, 세율 인하</td></tr>
+<tr><td>효과</td><td>처분 가능 소득↓ → 소비·투자↓ → 총수요↓ → 경기 진정</td><td>처분 가능 소득↑ → 소비·투자↑ → 총수요↑ → 경기 부양</td></tr></table></div>
+<h4>통화 정책 (중앙은행: 통화량·이자율)</h4>
+<div class="tw"><table class="t"><tr><th></th><th>긴축 통화 정책 (과열 시)</th><th>확대 통화 정책 (침체 시)</th></tr>
+<tr><td>공개 시장 운영</td><td>국공채 <b>매각</b> → 통화량↓, 이자율↑</td><td>국공채 <b>매입</b> → 통화량↑, 이자율↓</td></tr>
+<tr><td>지급 준비율</td><td>인상 → 대출 가능 금액↓</td><td>인하 → 대출 가능 금액↑</td></tr>
+<tr><td>기준 금리</td><td>인상</td><td>인하</td></tr>
+<tr><td>여·수신</td><td>대출 축소, 예금 확대</td><td>대출 확대, 예금 축소</td></tr></table></div>
+<p>재정 정책의 주체는 <b>정부</b>, 통화 정책의 주체는 <b>중앙은행</b>(한국은행)입니다. 중앙은행은 화폐 발행, 통화 정책 수립·집행, 금융 시스템 안정, '은행의 은행', '정부의 은행' 역할을 합니다.</p>
+<div class="tip"><b>한 줄 정리</b> 침체 = 돈을 풀고 세금을 줄인다(세율↓, 지출↑, 매입, 금리↓). 과열 = 반대. 정책이 총수요를 어느 쪽으로 움직이는지로 판단하세요.</div>
+</article>
+</section>
+
+<!-- ========== D ========== -->
+<section class="unit" data-unit="D" hidden>
+<h2 class="uh">Ⅳ. 국제 경제: 무역 원리와 무역 정책</h2>
+
+<article class="card"><h3>1. 특화와 절대 우위</h3>
+<p><b class="k">특화</b>(전문화)는 자신이 가진 생산 요소를 가장 효율적으로 쓸 수 있는 재화·서비스 생산에 집중하는 것입니다. 특화하고 교환하면 양국 모두 이익을 얻고, 국내에서 생산하지 못하는 재화도 소비할 수 있어 생활 수준이 향상됩니다.</p>
+<p><b class="k">절대 우위</b>: 다른 나라보다 <b>절대적으로 더 적은 비용(투입량)</b>으로 생산할 수 있는 능력. 대표 학자는 애덤 스미스. 한계: 한 나라가 모든 상품에서 절대 우위일 때의 무역을 설명하기 어렵습니다.</p>
+<div class="tw"><table class="t"><tr><th>1단위 생산에 필요한 노동자</th><th class="c">옷</th><th class="c">쌀</th></tr><tr><td>갑국</td><td class="c">1명</td><td class="c">2명</td></tr><tr><td>을국</td><td class="c">2명</td><td class="c">1명</td></tr></table></div>
+<p>갑국은 옷, 을국은 쌀에 절대 우위. 각자 옷·쌀을 10단위씩 소비하다가 특화해 갑국 옷 30, 을국 쌀 30을 만들고 15단위씩 교환하면 양국 모두 옷 15, 쌀 15를 소비해 <b>옷 5·쌀 5단위씩 이익</b>을 봅니다.</p>
+</article>
+
+<article class="card"><h3>2. 비교 우위와 기회비용</h3>
+<p><b class="k">비교 우위</b>: 다른 나라보다 상대적으로 더 낮은 <b>기회비용</b>으로 생산하는 능력. 대표 학자는 데이비드 리카도. 한 나라가 모든 상품에서 절대 우위여도 <b>비교 우위 상품에 특화해 교환하면 양국 모두 이익</b>입니다. 결정 요인: 생산 요소 부존량, 지리적 조건, 기술 수준.</p>
+<h4>기회비용 구하는 법</h4>
+<div class="tw"><table class="t"><tr><th>자료</th><th>공식</th><th>예</th></tr>
+<tr><td><b>생산비(필요 노동자·비용)</b>가 주어질 때</td><td>선택한 재화의 비용 ÷ 다른 재화의 비용</td><td>수박 10만, 사과 5만 → 수박 1개 기회비용 = 사과 2개</td></tr>
+<tr><td><b>최대 생산량</b>이 주어질 때</td><td>다른 재화의 최대 생산량 ÷ 선택한 재화의 최대 생산량</td><td>책상 10, 의자 20 → 책상 1개 기회비용 = 의자 2개</td></tr></table></div>
+<div class="tip"><b>주의</b> 두 자료는 분자·분모가 <b>반대</b>입니다. 비용 자료는 '내 것 ÷ 상대 재화', 최대 생산량 자료는 '상대 재화 ÷ 내 것'. 직접 '무엇을 포기하는가'를 생각하면 헷갈리지 않습니다.</div>
+<div class="tw"><table class="t"><tr><th>1단위 생산 노동자</th><th class="c">옷</th><th class="c">쌀</th><th>옷의 기회비용</th><th>쌀의 기회비용</th></tr>
+<tr><td>갑국</td><td class="c">1명</td><td class="c">2명</td><td>쌀 1/2</td><td>옷 2</td></tr><tr><td>을국</td><td class="c">6명</td><td class="c">4명</td><td>쌀 3/2</td><td>옷 2/3</td></tr></table></div>
+<p>갑국은 옷·쌀 모두 절대 우위(노동자가 적음). 그래도 옷은 갑국(1/2 &lt; 3/2), 쌀은 을국(2/3 &lt; 2)이 기회비용이 낮아 <b>비교 우위</b>. 옷 30(갑국), 쌀 25(을국)로 특화하고 옷 12·쌀 12를 교환하면 갑국은 옷 18·쌀 12, 을국은 옷 12·쌀 13을 소비해 양국 모두 이익입니다.</p>
+<p><b>교역 조건</b>(교환 비율)은 양국이 특화하는 상품의 <b>기회비용 사이</b>에서 결정됩니다. 위 예에서 옷 1개 : 쌀 x개 교환이라면 1/2 &lt; x &lt; 3/2일 때 양국 모두 이익입니다.</p>
+</article>
+
+<article class="card"><h3>3. 자유 무역 정책</h3>
+<p><b>무역 정책</b>은 고용, 물가 안정, 경제 성장 같은 목표를 위해 국가가 무역을 규제·조정·촉진하는 정책. 국가 간섭을 배제하고 시장 원리로 자유로운 거래를 추구하면 <b>자유 무역</b>, 국가가 국내 법규를 정비해 무역에 개입하면 <b>보호 무역</b>입니다.</p>
+<ul><li><b>긍정적</b>: 소비 가능한 재화의 양 증가, 더 낮은 가격, 규모의 경제로 생산비 절감, 경쟁으로 생산성 향상, 국내 생산·고용·소득 증가 가능</li>
+<li><b>부정적</b>: 개발 도상국은 1차 산업에 머물러 산업 고도화 기회를 잃을 수 있음, 경쟁력 낮은 산업 위축·실업, 해외 경제 충격의 영향 확대</li></ul>
+<h4>자유 무역이 수입국에 미치는 효과</h4>
+<div class="figs"><div class="fig" data-g="free" data-cap="국제 가격 Pw가 국내 균형 가격 P₀보다 낮으면 수입. 소비자 잉여는 ㉡+㉢ 증가, 생산자 잉여는 ㉡ 감소, 총잉여는 ㉢만큼 증가. 수입량은 Q₁Q₂"></div></div>
+<p>가격이 내려 소비량은 늘고(Q₀→Q₂), 국내 생산량은 줄어(Q₀→Q₁) 그 차이만큼 수입합니다. 소비자 잉여 증가분이 생산자 잉여 감소분보다 크므로 사회 전체의 잉여와 효율성이 증가합니다.</p>
+</article>
+
+<article class="card"><h3>4. 보호 무역 정책</h3>
+<ul><li><b>목적</b>: 유치산업 보호(잠재력은 있지만 경쟁력이 약한 산업), 국내 고용 안정, 국가 안보(식량·무기)</li>
+<li><b>부정적 측면</b>: 상대국에 손해를 줄 수 있어 무역 마찰로 확대</li></ul>
+<div class="tw"><table class="t"><tr><th>구분</th><th>수단</th></tr>
+<tr><td><b>관세 장벽</b></td><td>수입품에 세금을 부과해 가격을 높이고 수입을 감소</td></tr>
+<tr><td><b>비관세 장벽</b></td><td><b>수입 할당제</b>(정해진 양·금액만 수입 허용), <b>생산(수출) 보조금</b>, <b>무역 기술 장벽</b>(기술 규정, 적합성 평가 절차)</td></tr></table></div>
+<h4>관세의 효과 (그래프 읽기)</h4>
+<div class="figs"><div class="fig" data-g="tariff" data-cap="국제 가격 25달러에서 관세 10달러 부과 → 국내 가격 35달러. 소비량 75→65, 생산량 25→35, 수입량 50→30(만 개). 관세 수입 = 10 × 30 = 300(만 달러)"></div></div>
+<ul><li>국내 가격 상승 → 국내 소비량 감소, 국내 생산량 증가, 수입량 감소</li>
+<li>국내 생산자 잉여 증가, 소비자 잉여 감소, 정부는 관세 수입 획득</li>
+<li>관세 수입 = 관세액 × 관세 부과 후 수입량</li></ul>
+<div class="tip"><b>혼동 주의</b> 관세는 <b>수입품</b>에 부과합니다(수출품이 아님). 보조금·무역 기술 장벽은 관세가 아닌 <b>비관세</b> 장벽입니다.</div>
+<p>사례: 2025년 미국의 한국산 자동차 고율 관세 부과는 <b>보호 무역</b>, 유럽연합(EU)의 단일 시장(재화·서비스·자본·노동의 자유 이동)은 <b>자유 무역</b> 추구입니다.</p>
+</article>
+</section>
+</main>
+
+<!-- ================= 연습 ================= -->
+<main id="p-practice" hidden>
+  <div class="chips" id="p-chips" role="group" aria-label="연습 단원 선택"></div>
+  <div class="bar"><div class="meter"><i id="p-meter"></i></div><div class="stat" id="p-stat"></div></div>
+  <div class="bar"><span class="note">보기를 누르면 바로 정답과 해설이 나옵니다.</span><span><button class="btn ghost" id="p-wrong">틀린 문제만 보기</button> <button class="btn ghost" id="p-reset">이 단원 다시 풀기</button></span></div>
+  <div id="p-list"></div>
+</main>
+
+<!-- ================= 최종 ================= -->
+<main id="p-final" hidden>
+  <div id="f-body"></div>
+</main>
+</div>
+<script>
+const UN={A:'Ⅰ 경제 문제·체제·선택',B:'Ⅱ 미시 경제',C:'Ⅲ 거시 경제',D:'Ⅳ 무역'};
+const tb=(h,r)=>'<div class="tw"><table class="t"><tr>'+h.map(x=>'<th class="c">'+x+'</th>').join('')+'</tr>'+r.map(x=>'<tr>'+x.map(y=>'<td class="c">'+y+'</td>').join('')+'</tr>').join('')+'</table></div>';
+const P=[],F=[];
+const Q=(arr,u,q,o,a,e,x)=>arr.push(Object.assign({u,q,o,a,e},x||{}));
+const p=(...a)=>Q(P,...a), f=(...a)=>Q(F,...a);
+
+/* ===================== 연습문제 A ===================== */
+p('A','희소성에 대한 설명으로 옳은 것은?',['자원의 절대적인 양이 적은 상태를 뜻한다.','인간의 욕구에 비해 상대적으로 자원이 부족한 상태이다.','시간과 장소에 관계없이 모든 사람에게 똑같이 나타난다.','자유재는 희소성이 매우 높은 재화이다.','희소성이 없는 재화를 경제재라고 한다.'],2,'희소성은 욕구에 비해 자원이 부족한 <b>상대적</b> 개념입니다. ①은 희귀성에 대한 설명이고, ③ 희소성은 시간·장소·사람에 따라 다릅니다. ④ 자유재는 희소성이 없고, ⑤ 희소성이 있는 재화가 경제재입니다.');
+p('A','자유재와 경제재에 대한 설명으로 옳은 것은?',['자유재는 경제학의 주된 분석 대상이다.','경제재는 희소성이 있어 얻으려면 대가를 치러야 한다.','공기는 어떤 경우에도 자유재이다.','경제재는 교환 가치가 없다.','자유재는 사람에게 편익을 주지 못한다.'],2,'경제재는 희소성이 있어 대가를 지불해야 얻습니다. ① 분석 대상은 경제재입니다. ③ 오염된 도시의 맑은 공기처럼 상황에 따라 경제재가 될 수 있습니다. ④ 경제재는 교환 가치가 있습니다. ⑤ 공기처럼 편익이 큰 자유재도 있습니다.');
+p('A','다음 (가)~(다)에 나타난 기본 경제 문제를 바르게 연결한 것은?',['(가) 무엇을 얼마나 – (나) 누구를 위해 – (다) 어떻게','(가) 어떻게 – (나) 무엇을 얼마나 – (다) 누구를 위해','(가) 무엇을 얼마나 – (나) 어떻게 – (다) 누구를 위해','(가) 누구를 위해 – (나) 어떻게 – (다) 무엇을 얼마나','(가) 어떻게 – (나) 누구를 위해 – (다) 무엇을 얼마나'],3,'(가) 생산물의 종류·수량 → 무엇을 얼마나, (나) 생산 방법 → 어떻게, (다) 이익을 나누는 기준 → 누구를 위해(분배)입니다.',{b:['(가) 신제품을 몇 개 생산할지 정한다.','(나) 사람이 만들지 로봇이 만들지 정한다.','(다) 이익을 직원에게 어떤 기준으로 나눌지 정한다.']});
+p('A','가죽 생산자가 10만 원어치 가죽을 생산해 디자이너에게 팔았다. 디자이너는 이 가죽으로 15만 원짜리 가방을 만들어 판매했다. 디자이너가 창출한 부가 가치는?',['1만 원','5만 원','10만 원','15만 원','25만 원'],2,'부가 가치 = 판매액 − 중간 투입물 구입액 = 15만 − 10만 = <b>5만 원</b>입니다.');
+p('A','경제 주체에 대한 설명으로 옳은 것은?',['가계는 생산 요소 시장의 수요자이다.','기업은 생산물 시장의 수요자이다.','정부는 공정한 경쟁이 이루어지도록 법과 제도로 지원한다.','기업은 생산 요소를 제공하고 임금·이자·지대를 받는다.','가계는 이윤 극대화를 목적으로 생산 활동을 한다.'],3,'① 가계는 생산 요소 시장의 <b>공급자</b>. ② 기업은 생산물 시장의 공급자. ④ 임금·이자·지대는 가계가 받는 것. ⑤ 이윤 극대화는 기업의 목적입니다.');
+p('A','다음 중 거시 경제학이 다루는 주제만을 고른 것은?',['ㄱ, ㄴ','ㄱ, ㄷ','ㄴ, ㄹ','ㄷ, ㄹ','ㄱ, ㄹ'],3,'미시 경제학은 개별 시장·경제 주체(ㄱ, ㄷ), 거시 경제학은 국민 경제 전체(ㄴ 실업과 인플레이션, ㄹ 국민 소득의 구성)를 다룹니다.',{b:['ㄱ. 개별 시장의 균형 가격 결정','ㄴ. 실업과 인플레이션','ㄷ. 기업의 이윤 극대화 방법','ㄹ. 국민 소득의 구성 요소']});
+p('A','애덤 스미스와 케인스에 대한 설명으로 옳은 것은?',['스미스는 정부의 적극적인 시장 개입을 주장했다.','케인스는 대공황 때 정부가 공공사업을 일으켜 일자리를 만들어야 한다고 주장했다.','스미스의 주장은 거시 경제학의 탄생으로 이어졌다.','케인스는 \'보이지 않는 손\'을 강조했다.','두 사람 모두 계획경제를 주장했다.'],2,'케인스는 대공황 당시 정부의 적극적 개입을 주장했고 이는 거시 경제학의 탄생으로 이어졌습니다. 스미스는 보이지 않는 손과 자유방임주의를 강조했습니다.');
+p('A','(가)~(다)에 해당하는 경제 체제를 바르게 연결한 것은?',['(가) 전통 – (나) 시장 – (다) 계획','(가) 계획 – (나) 전통 – (다) 시장','(가) 시장 – (나) 계획 – (다) 전통','(가) 전통 – (나) 계획 – (다) 시장','(가) 계획 – (나) 시장 – (다) 전통'],4,'(가) 관습에 따른 분배 → 전통, (나) 중앙 정부의 목표량 할당 → 계획, (다) 가격 변화에 따른 농부의 결정 → 시장경제입니다.',{b:['(가) 이누이트족이 오랫동안 이어 온 관습에 따라 사냥한 순록을 나눈다.','(나) 중앙 정부가 쌀 생산 목표량을 정하고 농장에 할당한다.','(다) 사과 가격이 폭등하자 농부가 사과 재배 면적을 늘린다.']});
+p('A','계획경제 체제의 단점으로 가장 적절한 것은?',['소득 불평등이 가장 심하다.','경제 활동 유인이 부족해 효율성이 낮고 다양한 욕구를 충족하기 어렵다.','급격한 경기 변동이 자주 나타난다.','경제 주체의 자유로운 경쟁이 지나치게 보장된다.','정부가 위기 상황에 대처하기 어렵다.'],2,'계획경제는 참여 유인이 부족해 효율성이 낮고, 정부가 다양한 욕구를 파악하기 어렵습니다. ①, ③은 시장경제의 단점, ⑤는 오히려 계획경제의 장점입니다.');
+p('A','OPEC이 회원국의 석유 생산량을 조절해 가격을 높게 유지한 것은 시장경제를 뒷받침하는 제도 중 무엇을 저해한 사례인가?',['사유 재산권 보장','공정한 경쟁 보장','가격 기구','정부의 계획','전통과 관습'],2,'생산량을 짜고 조절하는 <b>담합(카르텔)</b>은 공정한 경쟁을 저해합니다.');
+p('A','헌법 제119조 ①(개인과 기업의 경제상 자유와 창의 존중)과 ②(균형 있는 국민 경제를 위한 규제와 조정)에 대한 설명으로 옳은 것은?',['①은 계획경제 요소를 나타낸다.','②는 시장경제 요소만을 나타낸다.','①은 시장경제, ②는 계획경제 요소를 나타내며 우리나라는 혼합 경제 체제이다.','①과 ②는 모두 전통경제 요소이다.','우리나라는 순수한 시장경제 체제이다.'],3,'①은 시장경제, ②는 계획경제 요소를 도입한 것으로, 우리나라는 두 요소가 모두 담긴 혼합 경제 체제입니다.');
+p('A','긍정적 유인에 해당하는 것은?',['쓰레기 무단 투기 과태료','우수 직원에게 지급하는 성과급','음주 운전 벌금','탄소 배출에 부과하는 세금','쓰레기 종량제 봉투 사용 의무'],2,'편익을 늘려 어떤 행위를 더 하게 하는 것이 긍정적 유인(성과급, 장학금, 보조금)입니다. 나머지는 비용을 늘려 행위를 줄이는 부정적 유인입니다.');
+p('A','이스라엘 어린이집에서 늦게 오는 부모에게 벌금을 부과했더니 지각하는 부모가 오히려 두 배로 늘었다. 이 사례에 대한 설명으로 옳은 것은?',['벌금은 긍정적 유인이다.','벌금 부과로 지각이 줄어 정책 목적이 달성되었다.','경제적 유인은 항상 의도한 결과를 가져온다.','부모들이 벌금을 지각의 \'대가\'로 인식해 책임감이 약해져 의도와 반대 결과가 나타났다.','벌금을 없애자 지각 부모 수가 곧바로 원래대로 줄었다.'],4,'부정적 유인인 벌금이 오히려 \'지각을 살 수 있는 값\'으로 인식되었습니다. 경제적 유인이 의도하지 않은 결과를 가져올 수 있다는 한계를 보여 줍니다. 벌금을 없앤 뒤에도 지각 부모 수는 줄지 않았습니다.');
+p('A','갑은 편의점에서 하루 일하면 6만 원을 받는다. 오늘은 일을 쉬고 입장권이 2만 원인 전시회를 관람하려 하며 교통비가 5만 원 든다. 전시회 관람의 기회비용, 명시적 비용, 암묵적 비용을 순서대로 나열한 것은?',['13만 원, 7만 원, 6만 원','13만 원, 6만 원, 7만 원','7만 원, 6만 원, 1만 원','6만 원, 7만 원, 13만 원','11만 원, 5만 원, 6만 원'],1,'명시적 비용 = 입장권 2만 + 교통비 5만 = 7만 원. 암묵적 비용 = 포기한 임금 6만 원. 기회비용 = 7만 + 6만 = 13만 원입니다.');
+p('A','합리적 선택을 할 때 고려하지 않아야 하는 비용은?',['기회비용','명시적 비용','암묵적 비용','이미 지불해 회수할 수 없는 매몰 비용','포기한 것 중 가장 가치가 큰 것'],4,'매몰 비용은 이미 발생해 되돌릴 수 없으므로 새로운 선택과 무관해 고려하면 안 됩니다.');
+p('A','표는 사탕 개수에 따른 갑의 총편익이다. 사탕 한 개의 시장 가격이 2,500원일 때 갑의 합리적인 소비량과 그때의 순편익은?',['2개, 4,000원','3개, 4,500원','3개, 12,000원','4개, 4,000원','5개, 2,500원'],2,'순편익 = 총편익 − 총비용입니다. 3개: 12,000 − 7,500 = <b>4,500</b>원(최대). 2개 4,000, 4개 4,000, 5개 2,500. 한계 편익(3,000)이 한계 비용(2,500) 이상인 3개까지 소비합니다.',{t:tb(['소비량(개)','1','2','3','4','5'],[['총편익(원)','5,000','9,000','12,000','14,000','15,000']])});
+p('A','연필 한 자루의 가격이 1,000원으로 일정할 때 A 기업의 합리적인 생산량과 그때의 이윤은?',['2개, 800원','3개, 900원','3개, 1,000원','4개, 800원','5개, 500원'],2,'한계 수입(1,000)이 한계 비용 이상인 3개까지 생산합니다(4개째 한계 비용 1,100 > 1,000). 3개: 총수입 3,000 − 총비용(500+700+900=2,100) = <b>900원</b>.',{t:tb(['생산량(개)','1','2','3','4','5'],[['한계 비용(원)','500','700','900','1,100','1,300']])});
+p('A','표는 갑의 X재 소비량에 따른 총편익과 총비용이다. 옳은 것은?',['2개 소비할 때 한계 편익은 20만 원이다.','합리적인 소비량은 2개이다.','최대 순편익은 15만 원이다.','2개 소비할 때 한계 편익은 15만 원이고, 합리적인 소비량은 3개이다.','4개 소비할 때 순편익이 가장 크다.'],4,'순편익(만 원): 1개 10, 2개 15, 3개 18, 4개 14. 최대는 3개의 18만 원. 2개째 한계 편익 = 35 − 20 = 15만 원입니다.',{t:tb(['소비량(개)','1','2','3','4'],[['총편익(만 원)','20','35','48','54'],['총비용(만 원)','10','20','30','40']])});
+
+/* ===================== 연습문제 B ===================== */
+p('B','다음 중 수요 곡선 자체가 이동하는 경우가 아닌 것은?',['소득 증가(정상재)','대체재 가격 상승','소비자 선호 변화','해당 재화 가격 하락으로 수요량 증가','미래 가격 상승에 대한 기대'],4,'해당 재화의 <b>가격</b> 변화는 곡선 위의 이동(수요량의 변동)입니다. 가격 이외 요인이 변할 때 곡선 자체가 이동합니다.');
+p('B','표는 X재의 가격별 수요량과 공급량이다. 옳은 것은?',['가격이 100원일 때 초과 공급이 발생한다.','가격이 200원일 때 초과 수요가 발생해 가격 상승 압력이 작용한다.','균형 가격은 400원이다.','가격이 400원일 때 초과 수요가 발생한다.','균형 거래량은 500개이다.'],2,'200원: 수요량 400 > 공급량 200 → 초과 수요 200개, 가격 상승 압력. 균형은 300원, 300개(수요량=공급량). 100원: 초과 수요, 400원: 초과 공급(수요량 200 &lt; 공급량 400).',{t:tb(['가격(원)','100','200','300','400','500'],[['수요량(개)','500','400','300','200','100'],['공급량(개)','100','200','300','400','500']])});
+p('B','X재(정상재) 수요 곡선을 오른쪽으로 이동시키는 요인만을 고른 것은?',['ㄱ, ㄴ','ㄱ, ㄷ','ㄴ, ㄷ','ㄴ, ㄹ','ㄷ, ㄹ'],2,'대체재 가격 상승(ㄱ) → X재 수요 증가, 소득 증가(ㄷ, 정상재) → 수요 증가. 보완재 가격 상승(ㄴ)은 수요 감소, X재 자신의 가격 하락(ㄹ)은 곡선 위의 이동입니다.',{b:['ㄱ. X재의 대체재 가격 상승','ㄴ. X재의 보완재 가격 상승','ㄷ. 소비자의 소득 증가','ㄹ. X재의 가격 하락']});
+p('B','그림은 X재 시장에서 공급 곡선이 S₀에서 S₁으로 이동한 것을 나타낸다. 옳은 것은?',['균형 가격은 상승했다.','균형 거래량은 감소했다.','생산 기술의 발전은 이러한 이동의 요인이 될 수 있다.','공급량의 변동을 나타낸다.','원래 가격에서 초과 수요가 발생한다.'],3,'공급 곡선의 오른쪽 이동은 공급 증가(기술 발전, 생산 요소 가격 하락)입니다. 균형 가격은 하락, 거래량은 증가하며, 원래 가격에서는 초과 공급이 발생합니다. 곡선 자체의 이동은 \'공급량\'이 아니라 \'공급\'의 변동입니다.',{g:'sshift'});
+p('B','(가)~(다)에 들어갈 말로 옳은 것은? (단, 초콜릿은 수요와 공급 법칙을 따른다.)',['증가 – 상승 – 감소','감소 – 하락 – 증가','감소 – 상승 – 감소','증가 – 하락 – 증가','감소 – 상승 – 증가'],3,'카카오 가격 상승 → 생산 비용 증가 → 초콜릿 공급 <b>감소</b>(가) → 균형 가격 <b>상승</b>(나), 균형 거래량 <b>감소</b>(다).',{b:['초콜릿 수요는 변함없는데 카카오 가격이 급등해 초콜릿의 (가)가 일어났다. 그 결과 초콜릿의 균형 가격은 (나)하고 균형 거래량은 (다)할 것이다.']});
+p('B','X재의 균형 가격은 상승하지만 균형 거래량은 알 수 없는 경우는?',['수요 증가, 공급 증가','수요 증가, 공급 감소','수요 감소, 공급 증가','수요 감소, 공급 감소','수요 증가, 공급 불변'],2,'수요 증가 + 공급 감소: 가격 상승(확정), 거래량은 변동 폭에 따라 불분명. ①은 가격 불분명·거래량 증가, ③ 가격 하락·거래량 불분명, ④ 가격 불분명·거래량 감소, ⑤ 가격·거래량 모두 증가.');
+p('B','갑국 수박 시장에서 스마트팜 기술이 보편화되어 생산비가 감소했고, 폭염으로 수박 수요도 증가했다. 두 변동의 폭이 같다면 균형 가격과 균형 거래량의 변화는?',['하락, 감소','상승, 증가','상승, 변동 없음','변동 없음, 감소','변동 없음, 증가'],5,'공급 증가는 가격을 낮추고 수요 증가는 가격을 올립니다. 폭이 같으면 균형 가격은 변동이 없고, 두 변동 모두 거래량을 늘리므로 거래량은 증가합니다.');
+p('B','노동 시장과 금융 시장에 대한 설명으로 옳은 것은?',['노동 시장에서 수요자는 가계이다.','노동 시장의 가격 역할을 하는 것은 이자율이다.','금융 시장에서 자금의 가격 역할을 하는 것은 이자율이다.','금융 시장에서 기업은 자금 공급자의 역할만 한다.','노동 시장에서 임금이 오르면 노동 공급자인 기업은 고용을 늘린다.'],3,'금융 시장의 가격은 이자율. 노동 시장은 수요자가 기업, 공급자가 가계이며 가격은 임금입니다. 금융 시장의 주된 공급자는 가계(저축), 기업은 투자 자금의 수요자입니다.');
+p('B','경기 회복 조짐으로 기업들이 투자를 위해 은행 대출을 늘리고, 가계의 소비가 늘면서 저축이 감소하고 있다. 이때 금융 시장의 균형 이자율과 자금 거래량의 변화는?',['상승, 증가','하락, 증가','상승, 불분명','하락, 불분명','불분명, 증가'],3,'기업 대출 증가 = 자금 수요 증가, 저축 감소 = 자금 공급 감소. 수요 증가·공급 감소이므로 이자율은 상승, 거래량은 변동 폭에 따라 불분명합니다.');
+p('B','그림과 같이 정부가 가격 규제를 실시했을 때 옳은 것은?',['균형 가격보다 높은 수준에서 설정한 최저 가격제이다.','규제 가격에서 초과 공급이 발생한다.','소비자 보호가 목적이며 암시장이 생길 수 있다.','규제 이후 거래량이 균형 거래량보다 늘어난다.','생산자를 보호하려는 정책이다.'],3,'균형 가격보다 낮은 상한을 설정하면(가격 상한제) 규제 가격에서 수요량 > 공급량인 초과 수요가 생기고, 실제 거래량은 공급량이므로 균형 거래량보다 줄어듭니다. 소비자 보호가 목적이며 암시장이 나타날 수 있습니다.',{g:'ceil'});
+p('B','그림은 노동 시장의 상황이다. 정부가 실효성 있는 최저 임금제를 시행할 때의 설명으로 옳은 것은?',['균형 임금보다 낮은 수준에서 설정한다.','규제 임금에서 초과 수요가 발생한다.','규제 임금에서 초과 공급(실업)이 발생한다.','소비자를 보호하기 위한 제도이다.','기업의 고용량이 균형 때보다 늘어난다.'],3,'최저 임금제는 균형 임금보다 높은 가격 하한제입니다. 그 임금에서 노동 공급량 > 노동 수요량이어서 초과 공급(실업)이 생기고, 고용량은 노동 수요량이므로 감소합니다. 목적은 노동자 보호입니다.',{g:'floor'});
+p('B','소비자 갑~병의 최대 지불 용의 금액과 생산자 A~C의 최소 요구 금액이 표와 같다. X재는 1개씩만 거래되고 시장 균형 가격에서 거래될 때 옳은 것은?',['균형 가격은 600원이다.','총잉여는 600원이다.','병은 거래에 참여하지 못한다.','C의 생산자 잉여가 가장 크다.','소비자 잉여는 700원이다.'],2,'균형 가격 500원(수요량 3 = 공급량 3). 소비자 잉여 = 0 + 100 + 200 = 300, 생산자 잉여 = 200 + 100 + 0 = 300. 총잉여 = <b>600</b>원. 병도 참여하고, 생산자 잉여는 A가 가장 큽니다.',{t:tb(['소비자','갑','을','병'],[['최대 지불 용의(원)','500','600','700']])+tb(['생산자','A','B','C'],[['최소 요구 금액(원)','300','400','500']])});
+p('B','(가)~(다)에 해당하는 시장 실패 요인을 바르게 연결한 것은?',['(가) 불완전 경쟁 – (나) 공공재 부족 – (다) 역선택','(가) 외부 효과 – (나) 공공재 부족 – (다) 도덕적 해이','(가) 불완전 경쟁 – (나) 외부 효과 – (다) 역선택','(가) 공공재 부족 – (나) 불완전 경쟁 – (다) 도덕적 해이','(가) 외부 효과 – (나) 불완전 경쟁 – (다) 역선택'],1,'(가) 소수 기업의 시장 지배 → 불완전 경쟁, (나) 무임승차로 민간이 공급 기피 → 공공재 부족, (다) 정보를 가진 쪽의 불량 차량 판매 → 정보 비대칭 중 역선택.',{b:['(가) 소수 기업이 시장 지배력을 행사해 가격을 높게 책정한다.','(나) 국방 서비스는 대가를 내지 않아도 이용할 수 있어 민간이 공급을 꺼린다.','(다) 중고차 시장에서 판매자만 차량 상태를 알아 불량 차량이 쏠려 거래된다.']});
+p('B','긍정적 외부 효과에 대한 설명으로 옳은 것은?',['사회적 편익이 사적 편익보다 작다.','사회적 최적 수준보다 과다하게 생산·소비된다.','사회적 최적 수준보다 과소하게 생산·소비된다.','세금 부과나 규제로 해결한다.','대표적인 사례로 흡연을 들 수 있다.'],3,'긍정적 외부 효과(독감 예방 접종, 기술 개발)는 사회적 편익 > 사적 편익이라 과소 생산·소비되고, 보조금·세금 감면으로 장려합니다. ②, ④, ⑤는 부정적 외부 효과에 해당.');
+p('B','그림은 생산 측면의 외부 효과가 있는 X재 시장이다. S₁은 사적 비용, S₂는 사회적 비용을 반영한 공급 곡선이다. 옳은 것은?',['시장 거래량은 사회적 최적 거래량보다 적다.','사적 비용이 사회적 비용보다 크다.','생산자에게 세금을 부과하면 공급 곡선이 S₂ 쪽으로 이동해 거래량이 줄어든다.','긍정적 외부 효과의 사례이다.','시장 가격은 사회적 최적 가격보다 높다.'],3,'사적 비용 < 사회적 비용이므로 부정적 외부 효과이고 시장 거래량(Q₁)이 사회적 최적(Q₂)보다 많으며, 시장 가격은 최적 가격보다 낮습니다. 세금을 부과하면 사적 비용이 올라 S₁이 S₂ 쪽으로 이동하고 거래량이 줄어 과다 생산이 해소됩니다.',{g:'ext'});
+p('B','정부 실패에 대한 설명으로 옳은 것은?',['시장이 스스로 자원을 효율적으로 배분하지 못하는 상태이다.','정부 개입이 오히려 자원 배분의 효율성을 떨어뜨리거나 문제를 악화시키는 현상이다.','공공재 부족으로 나타나는 시장 실패이다.','정보 비대칭으로 인해 나타난다.','정부가 시장에 개입하지 않아서 발생한다.'],2,'① 은 시장 실패입니다. 정부 실패는 정보 부족, 관료제의 비효율성, 정치적 제약 등으로 개입이 오히려 비효율을 낳는 현상입니다. 대책으로 규제 완화, 공기업 민영화, 시민 감시가 있습니다.');
+p('B','시장 실패와 정부의 대응이 바르게 짝지어진 것은?',['긍정적 외부 효과 – 세금 부과','부정적 외부 효과 – 보조금 지급','공공재 부족 – 정부나 공기업이 직접 공급','불완전 경쟁 – 독점 허용','정보 비대칭 – 정보 공개 금지'],3,'공공재는 수익성이 없어 민간이 기피하므로 정부가 직접 공급합니다. 긍정적 외부 효과에는 보조금, 부정적 외부 효과에는 세금·규제, 불완전 경쟁에는 독점 규제, 정보 비대칭에는 정보 공개 의무화가 대응입니다.');
+
+/* ===================== 연습문제 C ===================== */
+p('C','우리나라의 국내 총생산(GDP)에 포함되는 것만을 고른 것은?',['ㄱ','ㄱ, ㄷ','ㄴ, ㄹ','ㄷ','ㄱ, ㄹ'],1,'ㄱ만 포함됩니다. ㄴ 중고차 거래는 새로 생산된 것이 아니고, ㄷ 밀가루는 중간재(이중 계산), ㄹ 국민이 해외에서 번 소득은 국내 생산이 아니라 GNI에 포함됩니다.',{b:['ㄱ. 외국 기업이 우리나라 공장에서 올해 생산한 전자 제품','ㄴ. 작년에 생산된 자동차가 올해 중고차 시장에서 거래된 금액','ㄷ. 빵집이 구입한 밀가루의 가치(빵 가격과 별도 합산)','ㄹ. 우리 국민이 해외에서 벌어들인 소득']});
+p('C','표는 갑국의 어떤 해 생산 활동이다. 옳은 것은? (단, 중간재는 모두 투입되고 생산된 재화는 모두 판매된다.)',['GDP는 95억 원이다.','종이 공장의 부가 가치는 25억 원이다.','공책 공장의 부가 가치는 35억 원이다.','목재 농장의 부가 가치는 0이다.','최종 생산물은 종이이다.'],3,'부가 가치: 목재 농장 10, 종이 공장 25 − 10 = 15, 공책 공장 60 − 25 = 35. 합 60억 원이 GDP(최종 생산물 공책 60억 원). 공책 공장의 부가 가치는 35억 원입니다.',{t:tb(['생산 단계','판매 상대','판매액(억 원)'],[['목재 농장','종이 공장','10'],['종이 공장','공책 공장','25'],['공책 공장','소비자','60']])});
+p('C','국민 소득에 대한 설명으로 옳은 것은?',['생산·분배·지출 어느 측면에서 측정해도 같은 값을 가진다.','지출 국민 소득은 일정 기간 가계가 받은 소득의 합이다.','분배 국민 소득은 최종 생산물의 시장 가치의 합이다.','생산 국민 소득은 소비 지출과 투자 지출의 합이다.','삼면 등가의 법칙은 우리나라에서만 성립한다.'],1,'삼면 등가의 법칙: 생산·분배·지출 국민 소득은 같습니다. 생산 국민 소득이 최종 생산물의 시장 가치, 분배 국민 소득이 분배된 소득, 지출 국민 소득이 소비+투자+정부 지출+순수출입니다.');
+p('C','갑국의 2025년 물가 지수는 125, 2026년 물가 지수는 130이다. 2026년의 물가 상승률은?',['4%','5%','25%','30%','0.4%'],1,'물가 상승률 = (130 − 125) ÷ 125 × 100 = <b>4%</b>. 분모는 전년 물가 지수입니다(5%로 계산하기 쉬우니 주의).');
+p('C','(가), (나)에 대한 설명으로 옳은 것은?',['(가)는 비용 인상 인플레이션이다.','(나)는 총수요 증가가 원인이다.','(가)의 대책으로 통화량 축소, 금리 인상이 있다.','(나)의 대책으로 정부 지출 확대가 적절하다.','(가), (나) 모두 실질 GDP 증가를 동반한다.'],3,'(가) 총수요 증가 → 수요 견인 인플레이션(통화량 축소·금리 인상·재정 지출 감소로 대응). (나) 원자재 가격 상승 → 총공급 감소 → 비용 인상 인플레이션(생산비 절감으로 대응, 실질 GDP 감소 동반).',{b:['(가) 소비·투자·정부 지출이 증가해 물가가 지속적으로 상승한다.','(나) 원자재 가격이 상승해 물가가 지속적으로 상승한다.']});
+p('C','인플레이션이 발생했을 때의 영향으로 옳은 것은?',['채권자가 채무자보다 유리해진다.','채무자가 채권자보다 유리해진다.','연금으로 생활하는 사람이 유리해진다.','화폐 자산 소유자가 실물 자산 소유자보다 유리해진다.','수출이 증가하고 수입이 감소한다.'],2,'화폐 가치가 하락하므로 채무자와 실물 자산 소유자가 유리하고, 채권자·화폐 자산 소유자·고정 소득 생활자는 불리합니다. 국내 물가가 상대적으로 더 오르면 수출은 감소하고 수입은 증가합니다.');
+p('C','스태그플레이션에 대한 설명으로 옳은 것은?',['물가가 지속적으로 하락하는 현상이다.','경기 침체와 물가 상승이 동시에 나타나는 현상이다.','총수요가 크게 감소해 나타난다.','경기 호황과 물가 상승이 함께 나타난다.','실업률이 하락하는 현상이다.'],2,'생산 비용 상승 등으로 총공급이 감소할 때 경기 침체와 물가 상승이 함께 나타나 해결이 어렵습니다. ①은 디플레이션입니다.');
+p('C','(가)~(라)에 해당하는 실업 유형을 순서대로 나열한 것은?',['계절적 – 마찰적 – 구조적 – 경기적','경기적 – 마찰적 – 구조적 – 계절적','구조적 – 계절적 – 마찰적 – 경기적','마찰적 – 계절적 – 경기적 – 구조적','계절적 – 구조적 – 마찰적 – 경기적'],1,'(가) 겨울철 해수욕장 상점 폐업 → 계절적, (나) 적성에 맞는 직장을 탐색 → 마찰적, (다) 키오스크 확산(기술 변화) → 구조적, (라) 경기 침체 → 경기적.',{b:['(가) 겨울철에 해수욕장 주변 상점이 영업을 중단해 일시적으로 일자리를 잃었다.','(나) 대학 졸업 후 자신의 적성에 맞는 직장을 찾기 위해 취업을 준비하고 있다.','(다) 키오스크가 확대되어 마트 계산원 수요가 줄었다.','(라) 경기 침체로 자동차 회사가 생산을 줄여 일부 노동자가 일자리를 잃었다.']});
+p('C','15세 이상 인구가 200만 명, 취업자가 90만 명, 실업자가 10만 명일 때 경제 활동 참가율, 실업률, 고용률은?',['50%, 10%, 45%','45%, 10%, 50%','50%, 5%, 45%','100%, 10%, 45%','50%, 10%, 90%'],1,'경제 활동 인구 = 90 + 10 = 100만. 참가율 = 100/200 = 50%, 실업률 = 10/100 = 10%, 고용률 = 90/200 = 45%.');
+p('C','다음 중 실업자에 해당하는 사람은?',['용돈을 벌기 위해 주 3시간 아르바이트를 한 학생','구직 활동을 포기하고 3개월째 쉬고 있는 청년','지난 4주간 구직 활동을 했고 일자리가 있으면 바로 일할 수 있는 사람','가사에 전념하는 주부','15세 미만의 아동'],3,'실업자는 일을 하지 않았고, 최근 4주간 적극적으로 구직했으며, 즉시 취업이 가능한 사람입니다. ①은 취업자, ②④는 비경제 활동 인구입니다.');
+p('C','표는 갑국의 연도별 명목 GDP와 실질 GDP이다. 기준 연도는 2023년이다. 옳은 것은?',['2023년의 GDP 디플레이터는 120이다.','2024년의 GDP 디플레이터는 120이다.','2024년의 경제 성장률은 20%이다.','2024년의 물가 수준은 기준 연도보다 낮다.','2023년의 실질 GDP는 명목 GDP보다 작다.'],2,'GDP 디플레이터 = 명목/실질 × 100. 2024년 = 600/500 × 100 = 120. 기준 연도(2023) 디플레이터는 100이고 명목=실질. 경제 성장률은 실질 GDP 증가율이라 2024년은 0%입니다.',{t:tb(['구분','2023년','2024년'],[['명목 GDP(억 원)','500','600'],['실질 GDP(억 원)','500','500']])});
+p('C','총수요를 구성하는 요소에 대한 설명으로 옳은 것은?',['총수요는 소비 + 저축 + 투자로 구성된다.','순수출은 수입에서 수출을 뺀 값이다.','투자 지출은 기업이 생산 설비 등을 마련하기 위해 쓰는 비용이다.','정부 지출에는 세금 수입이 포함된다.','총수요 곡선은 우상향한다.'],3,'총수요 = 소비 + 투자 + 정부 지출 + 순수출(수출 − 수입). 총수요 곡선은 우하향, 총공급 곡선이 우상향입니다.');
+p('C','그림과 같은 총수요 곡선의 이동(AD₀→AD₁)을 가져오는 요인으로 옳은 것은?',['원자재 가격 하락','가계의 소비 증가','생산 기술 발전','정부 지출 감소','기업의 투자 감소'],2,'총수요 곡선의 오른쪽 이동은 총수요 증가입니다. 소비·투자·정부 지출·순수출의 증가가 요인이며, ①, ③은 총공급 요인입니다.',{g:'adAD'});
+p('C','그림은 총공급 곡선이 AS₀에서 AS₁로 이동한 것을 나타낸다. 이로 인한 균형 변화로 옳은 것은?',['물가 하락, 국내 총생산 증가','물가 상승, 국내 총생산 감소','물가 상승, 국내 총생산 증가','물가 하락, 국내 총생산 감소','물가와 국내 총생산 모두 불변'],2,'총공급 감소(왼쪽 이동, 원자재 가격 상승 등)는 균형 물가를 높이고 국내 총생산을 줄입니다. 경기 침체와 물가 상승이 동시에 나타나는 스태그플레이션이 될 수 있습니다.',{g:'adAS'});
+p('C','그림은 경기 순환 곡선이다. (가)~(라) 국면에 대한 설명으로 옳은 것은?',['(가)는 생산이 활발해지고 고용이 증가하기 시작하는 회복기이다.','(나)는 경제 활동이 가장 침체된 시기이다.','(다)는 경기가 가장 활발한 호황기이다.','(라)는 경기가 평균 수준 이상인 시기이다.','(나)에서 (다)로 갈수록 투자와 소비가 증가한다.'],1,'(가) 회복기, (나) 호황기, (다) 후퇴기, (라) 불황기입니다. (나)에서 (다)로 가면 경기가 둔화되어 생산·소비·투자가 감소하고 재고가 증가합니다.',{g:'cycle2'});
+p('C','경기 침체 시 정부와 중앙은행이 시행할 정책으로 적절한 것만을 고른 것은?',['ㄱ, ㄴ','ㄱ, ㄷ','ㄴ, ㄷ','ㄴ, ㄹ','ㄷ, ㄹ'],2,'침체 시에는 확대 재정(세율 인하 ㄱ, 정부 지출 확대)과 확대 통화(국공채 매입 ㄷ, 지급 준비율·기준 금리 인하)를 씁니다. ㄴ, ㄹ은 긴축 정책입니다.',{b:['ㄱ. 소득세율 인하','ㄴ. 정부 지출 축소','ㄷ. 국공채 매입','ㄹ. 지급 준비율 인상']});
+p('C','경기 과열 시 정책의 효과로 옳은 것은?',['기준 금리를 인하하면 투자가 줄어든다.','중앙은행이 국공채를 매각하면 통화량이 감소하고 이자율이 상승한다.','세율을 인하하면 총수요가 감소한다.','정부 지출을 확대하면 경기가 진정된다.','지급 준비율을 인하하면 통화량이 감소한다.'],2,'국공채 매각 → 시중 자금 흡수 → 통화량 감소, 이자율 상승 → 경기 진정(긴축 통화 정책). 과열 시에는 세율 인상, 정부 지출 축소, 기준 금리·지급 준비율 인상을 씁니다.');
+
+/* ===================== 연습문제 D ===================== */
+p('D','절대 우위와 비교 우위에 대한 설명으로 옳은 것은?',['절대 우위는 상대적으로 더 낮은 기회비용으로 생산하는 능력이다.','비교 우위는 절대적으로 더 적은 비용으로 생산하는 능력이다.','모든 재화에 절대 우위를 가진 나라는 무역으로 이익을 얻을 수 없다.','리카도는 비교 우위 상품에 특화해 교환하면 두 나라 모두 이익을 본다고 주장했다.','애덤 스미스는 비교 우위 이론을 주장했다.'],4,'비교 우위는 기회비용이 더 낮은 능력(리카도), 절대 우위는 더 적은 비용으로 생산하는 능력(애덤 스미스)입니다. 모든 재화에 절대 우위가 있어도 비교 우위 상품에 특화하면 이익이 있습니다.');
+p('D','표는 X재와 Y재만 생산하는 갑국과 을국이 각 재화 1단위를 생산하는 데 필요한 노동자 수이다. 옳은 것은?',['갑국은 X재와 Y재 모두에 절대 우위가 있다.','을국은 Y재 생산에 비교 우위가 있다.','갑국의 X재 1단위 기회비용은 Y재 1/2단위이다.','갑국은 X재 생산에 비교 우위가 있다.','을국의 Y재 1단위 기회비용은 X재 1/3단위이다.'],3,'갑국 X재 기회비용 = 6/12 = Y재 1/2, Y재 = 12/6 = X재 2. 을국 X재 = 3/9 = Y재 1/3, Y재 = 9/3 = X재 3. X재는 을국, Y재는 갑국이 비교 우위입니다(을국이 두 재화 모두 절대 우위).',{t:tb(['구분','갑국','을국'],[['X재','6명','3명'],['Y재','12명','9명']])});
+p('D','표는 옷과 쌀 1단위 생산에 필요한 노동자 수이다. 옷 1단위와 쌀 x단위를 교환할 때 두 나라 모두 이익을 얻을 수 있는 x의 값은?',['1/4','1/2','1','2','3'],3,'옷의 기회비용은 갑국 쌀 1/2, 을국 쌀 3/2. 교역 조건은 그 사이(1/2 &lt; x &lt; 3/2)에서 결정되므로 x = 1이 가능합니다.',{t:tb(['구분','옷','쌀'],[['갑국','1명','2명'],['을국','6명','4명']])});
+p('D','표는 갑국과 을국이 하루 동안 생산할 수 있는 최대 생산량이다. 옳은 것은?',['갑국은 의자 생산에 비교 우위가 있다.','을국은 책상 생산에 비교 우위가 있다.','갑국의 책상 1개 생산의 기회비용은 의자 2개이다.','을국의 의자 1개 생산의 기회비용은 책상 3개이다.','갑국은 어떤 재화에도 절대 우위가 없다.'],3,'책상 1개 기회비용: 갑국 20/10 = 의자 2개, 을국 15/5 = 의자 3개 → 갑국이 책상 비교 우위. 의자 1개: 갑국 책상 1/2개, 을국 1/3개 → 을국이 의자 비교 우위. 갑국은 두 재화 모두 생산량이 많아 절대 우위입니다.',{t:tb(['구분','책상','의자'],[['갑','10개','20개'],['을','5개','15개']])});
+p('D','갑과 을이 재화 1개를 생산하는 데 드는 비용이 표와 같을 때 옳은 것은?',['갑의 수박 1개 기회비용은 사과 3개이다.','을의 수박 1개 기회비용은 사과 2개이다.','갑은 수박에, 을은 사과에 비교 우위가 있다.','갑은 수박과 사과 모두에 절대 우위가 있다.','갑은 사과에 비교 우위가 있다.'],3,'수박 1개 기회비용: 갑 10/5 = 사과 2개, 을 12/4 = 사과 3개 → 갑이 수박 비교 우위. 사과 1개: 갑 수박 1/2개, 을 1/3개 → 을이 사과 비교 우위. 절대 우위는 수박은 갑(10&lt;12), 사과는 을(4&lt;5)입니다.',{t:tb(['구분','수박(1개)','사과(1개)'],[['갑','10만 원','5만 원'],['을','12만 원','4만 원']])});
+p('D','갑국과 을국이 비교 우위 재화에 특화해 교환했을 때의 결과이다. 옳은 것은?',['갑국은 옷 소비량이 줄었다.','갑국은 무역으로 옷 8단위, 쌀 2단위를 더 소비하게 되었다.','을국은 쌀 소비량이 감소했다.','을국은 옷을 5단위 더 소비하게 되었다.','양국 모두 무역으로 손해를 보았다.'],2,'갑국: 옷 10→18(+8), 쌀 10→12(+2). 을국: 옷 10→12(+2), 쌀 10→13(+3). 양국 모두 이익입니다.',{t:tb(['구분','자급자족(옷/쌀)','특화(옷/쌀)','무역 이후(옷/쌀)'],[['갑국','10 / 10','30 / 0','18 / 12'],['을국','10 / 10','0 / 25','12 / 13']])});
+p('D','자유 무역이 수입국에 미치는 영향으로 옳은 것은?',['소비자 잉여가 감소한다.','생산자 잉여가 증가한다.','사회 전체의 잉여가 증가한다.','국내 가격이 상승한다.','국내 소비량이 감소한다.'],3,'국제 가격이 더 낮을 때 수입하면 국내 가격이 하락하고 소비량이 늘어 소비자 잉여는 증가, 생산자 잉여는 감소하며 사회 전체 잉여는 증가합니다.');
+p('D','그림은 X재 시장에서 국제 가격 Pw로 자유 무역을 하는 상황이다. 옳은 것은?',['수입량은 Q₀Q₂이다.','국내 가격은 P₀로 유지된다.','소비자 잉여는 ㉡ + ㉢만큼 증가한다.','생산자 잉여는 ㉢만큼 감소한다.','사회 전체의 잉여는 ㉡만큼 증가한다.'],3,'수입량은 Q₁Q₂, 국내 가격은 Pw로 하락. 소비자 잉여 +(㉡+㉢), 생산자 잉여 −㉡, 총잉여 +㉢입니다.',{g:'free'});
+p('D','비관세 장벽에 해당하는 것만을 고른 것은?',['ㄱ, ㄴ','ㄱ, ㄷ','ㄴ, ㄷ, ㄹ','ㄱ, ㄹ','ㄱ, ㄴ, ㄷ'],3,'수입품에 세금을 매기는 것(ㄱ)이 관세 장벽입니다. 수입 할당제(ㄴ), 수출 보조금(ㄷ), 무역 기술 장벽(ㄹ)은 비관세 장벽입니다.',{b:['ㄱ. 수입품에 관세 부과','ㄴ. 수입 할당제','ㄷ. 수출 보조금','ㄹ. 무역 기술 장벽']});
+p('D','표는 갑국 X재 시장의 가격별 국내 수요량과 국내 공급량이다. 국제 가격이 10달러이고 정부가 수입품에 개당 10달러의 관세를 부과할 때 옳은 것은?',['자유 무역 시 수입량은 6만 개이다.','관세 부과 후 국내 가격은 20달러이다.','관세 수입은 80만 달러이다.','관세 부과로 국내 소비량이 증가한다.','관세 부과로 국내 생산량이 감소한다.'],2,'자유 무역(10달러): 수요 8, 공급 0 → 수입 8만 개. 관세 후 국내 가격 20달러: 수요 6, 공급 2 → 수입 4만 개. 관세 수입 = 10 × 4 = 40만 달러. 소비량은 8→6 감소, 생산량은 0→2 증가합니다.',{t:tb(['가격(달러)','10','20','30','40'],[['국내 수요량(만 개)','8','6','4','2'],['국내 공급량(만 개)','0','2','4','6']])});
+p('D','보호 무역 정책의 목적으로 적절하지 않은 것은?',['유치산업 보호','국내 고용 안정','국가 안보 확보','경쟁력이 약한 산업을 정부가 지원해 장기적으로 육성','외국 상품의 가격 인하로 소비자 후생 극대화'],5,'보호 무역은 자국 산업 보호가 목적입니다. 외국 상품의 가격 인하로 소비자 후생을 높이는 것은 자유 무역의 효과입니다.');
+p('D','다음 (가), (나) 정책에 대한 설명으로 옳은 것은?',['(가)는 자유 무역 정책이다.','(나)는 보호 무역 정책이다.','(가)는 비관세 장벽에 해당한다.','(가)와 달리 (나)는 국가의 개입을 최소화하고 자유로운 거래를 추구한다.','(나)와 달리 (가)는 소비자 후생을 증가시킨다.'],4,'(가) 높은 관세 부과 → 보호 무역(관세 장벽), (나) 단일 시장으로 재화·서비스·자본·노동의 자유로운 이동 보장 → 자유 무역입니다.',{b:['(가) 미국이 자국 산업 보호를 위해 수입 자동차에 높은 관세를 부과했다.','(나) 유럽연합(EU)이 단일 시장을 확대해 재화·서비스·자본·노동의 자유로운 이동을 보장했다.']});
+
+/* ===================== 최종테스트 (30문항) ===================== */
+f('A','밀 농가는 밀을 20만 원에 제분소에 팔고, 제분소는 밀가루를 50만 원에 빵집에 팔고, 빵집은 빵을 120만 원에 소비자에게 판다. 옳은 것은?',['제분소의 부가 가치는 50만 원이다.','빵집의 부가 가치는 120만 원이다.','세 주체가 창출한 부가 가치의 합은 120만 원이다.','밀 농가의 부가 가치는 0이다.','최종 생산물은 밀가루이다.'],3,'부가 가치: 농가 20, 제분소 50 − 20 = 30, 빵집 120 − 50 = 70. 합 = 120만 원 = 최종 생산물(빵)의 가치입니다.');
+f('A','사막 여행객이 마실 물을 돈을 주고 사는 반면, 해변의 햇빛은 무료이다. 이에 대한 설명으로 옳은 것은?',['물은 언제나 경제재이다.','같은 재화도 시간·장소에 따라 희소성이 달라질 수 있다.','햇빛은 경제재이다.','희소성은 절대적 개념이다.','자유재는 경제학의 주된 분석 대상이다.'],2,'희소성은 상대적 개념이어서 같은 물도 사막에서는 경제재, 물이 풍부한 곳에서는 자유재에 가까울 수 있습니다.');
+f('A','표는 계획경제 체제(A)와 시장경제 체제(B)에 대한 질문과 답이다. 옳은 것은?',['㉠은 \'예\'이다.','㉡은 \'아니요\'이다.','㉢은 \'아니요\'이다.','㉣은 \'예\'이다.','㉠과 ㉢은 모두 \'예\'이다.'],1,'계획경제(A)는 정부 계획·명령에 의한 배분이 중시되므로 ㉠은 \'예\', 시장경제(B)는 \'아니요\'(㉡). 사유 재산권은 시장경제에서 보장(㉣ 예), 계획경제는 원칙적으로 부정(㉢ 아니요).',{t:tb(['질문','A(계획)','B(시장)'],[['정부의 계획·명령에 따라 자원이 배분되는가?','㉠','㉡'],['사유 재산권을 원칙적으로 보장하는가?','㉢','㉣']])});
+f('A','공정한 경쟁을 저해하는 행위만을 고른 것은?',['ㄱ, ㄴ','ㄱ, ㄴ, ㄹ','ㄴ, ㄷ','ㄷ, ㄹ','ㄱ, ㄷ'],2,'담합(ㄱ), 거짓 정보 제공(ㄴ), 로비(ㄹ)는 공정한 경쟁을 저해합니다. 기술 개발(ㄷ)은 경쟁을 촉진합니다.',{b:['ㄱ. 기업들의 가격 담합','ㄴ. 소비자에게 거짓 정보 제공','ㄷ. 신기술 개발','ㄹ. 입법에 영향을 주기 위한 로비']});
+f('A','표는 갑의 Y재 소비량에 따른 총편익과 총비용이다. 옳은 것은?',['2개 소비할 때 한계 편익은 20만 원이고 합리적 소비량은 3개이다.','2개 소비할 때 한계 편익은 50만 원이고 합리적 소비량은 2개이다.','2개 소비할 때 한계 편익은 20만 원이고 합리적 소비량은 4개이다.','2개 소비할 때 한계 편익은 30만 원이고 합리적 소비량은 3개이다.','2개 소비할 때 한계 편익은 13만 원이고 합리적 소비량은 2개이다.'],1,'2개째 한계 편익 = 50 − 30 = 20만 원. 순편익: 1개 20, 2개 30, 3개 33, 4개 30 → 최대인 3개가 합리적 소비량입니다(3개째 한계 편익 13 > 한계 비용 10, 4개째 7 &lt; 10).',{t:tb(['소비량(개)','1','2','3','4'],[['총편익(만 원)','30','50','63','70'],['총비용(만 원)','10','20','30','40']])});
+f('A','다음 중 부정적 유인만을 고른 것은?',['ㄱ, ㄷ','ㄱ, ㅁ','ㄴ, ㄹ','ㄷ, ㅁ','ㄴ, ㅁ'],3,'비용을 늘려 행위를 줄이는 ㄴ(연금 보험료 체납 가산금), ㄹ(과태료)이 부정적 유인. ㄱ·ㄷ(보조금·지원금), ㅁ(성과급)은 긍정적 유인입니다.',{b:['ㄱ. 전기차 구매 보조금','ㄴ. 연금 보험료 체납 시 가산금','ㄷ. 청년 월세 지원금','ㄹ. 종량제 봉투 미사용 시 과태료','ㅁ. 우수 근무자 성과급']});
+f('A','경제 주체에 대한 설명으로 옳지 않은 것은?',['정부는 치안·국방 서비스를 제공한다.','정부는 최저 임금제와 누진세로 소득 재분배를 시도한다.','정부는 공정한 경쟁이 이루어지도록 법과 제도로 지원한다.','정부는 경기 과열·침체 시 개입해 경기를 안정화한다.','가계는 정부에 생산 요소를 제공하고 이윤을 얻는다.'],5,'가계가 생산 요소를 제공하고 받는 대가는 임금·이자·지대이며, 이윤은 기업이 얻습니다. 생산 요소는 주로 기업에 제공합니다.');
+
+f('B','표는 X재의 가격별 수요량과 공급량이다. 옳은 것은?',['1,000원일 때 초과 공급이 발생한다.','2,000원일 때 초과 수요 30개가 발생한다.','4,000원일 때 초과 수요가 발생한다.','균형 거래량은 60개이다.','5,000원일 때 가격 상승 압력이 작용한다.'],2,'2,000원: 수요 60 − 공급 30 = 초과 수요 30. 균형은 3,000원, 40개. 1,000원은 초과 수요(80 > 10), 4,000원과 5,000원은 초과 공급이라 가격 하락 압력입니다.',{t:tb(['가격(원)','1,000','2,000','3,000','4,000','5,000'],[['수요량(개)','80','60','40','20','10'],['공급량(개)','10','30','40','50','60']])});
+f('B','그림과 같이 수요 곡선이 D₀에서 D₁으로 이동하는 요인으로 옳은 것은?',['X재의 대체재 가격 하락','X재의 대체재 가격 상승','X재의 보완재 가격 상승','X재 생산 기술의 발전','X재 자체의 가격 상승'],2,'수요 증가 요인은 대체재 가격 상승, 보완재 가격 하락, 소득 증가(정상재), 선호 증가, 미래 가격 상승 기대 등입니다. ④는 공급 요인, ⑤는 곡선 위의 이동입니다.',{g:'dshift'});
+f('B','노동 시장에서 균형 임금이 상승하는 요인은?',['노동 공급 증가','노동 수요 증가','노동 수요 감소','구직자 수 증가','기업의 구인 규모 축소'],2,'기업이 신규 채용을 늘리면 노동 수요가 증가하여 균형 임금이 오릅니다. 노동 공급 증가·구직자 증가는 임금을 낮추고, 구인 축소는 수요 감소로 임금을 낮춥니다.');
+f('B','표는 정부가 X재 시장에서 시행한 가격 규제 A, B이다. 옳은 것은? (단, 수요와 공급 곡선은 직선)',['A는 최고 가격제이다.','B는 생산자 보호를 목적으로 한다.','A는 가격 하한제이며 생산자 보호가 목적이다.','B의 규제 가격은 균형 가격보다 높다.','P₁은 P₂보다 낮다.'],3,'A: 수요량 &lt; 공급량(초과 공급) → 규제 가격이 균형 가격보다 높음 → 가격 하한제(생산자 보호). B: 수요량 &gt; 공급량(초과 수요) → 균형보다 낮음 → 가격 상한제(소비자 보호). 따라서 P₁ &gt; P₂.',{t:tb(['정책','규제 가격','수요량과 공급량'],[['A','P₁','수요량 &lt; 공급량'],['B','P₂','수요량 &gt; 공급량']])});
+f('B','소비자 갑~병과 생산자 A~C가 X재를 1개씩 거래한다. 시장 균형 가격에서 거래될 때 옳은 것은?',['균형 가격은 4,000원이다.','균형 거래량은 2개이다.','소비자 잉여는 3,000원이다.','생산자 잉여는 3,000원이다.','총잉여는 5,000원이다.'],3,'균형 가격 3,000원(수요량 3 = 공급량 3). 소비자 잉여 = 2,000 + 1,000 + 0 = 3,000원, 생산자 잉여 = 1,000 + 0 + 0 = 1,000원, 총잉여 4,000원입니다.',{t:tb(['소비자','갑','을','병'],[['최대 지불 용의(원)','5,000','4,000','3,000']])+tb(['생산자','A','B','C'],[['최소 요구 금액(원)','2,000','3,000','3,000']])});
+f('B','다음 외부 효과에 대한 정부의 대응으로 옳은 것은?',['예방 접종에 보조금을 지급해 접종을 장려한다.','공장의 오염 물질 배출에 보조금을 지급한다.','부정적 외부 효과가 있는 재화에 보조금을 준다.','긍정적 외부 효과가 있는 재화에 세금을 부과한다.','층간 소음은 개입하지 않고 방치한다.'],1,'긍정적 외부 효과(예방 접종)는 과소 소비되므로 보조금·세금 감면으로 장려, 부정적 외부 효과(오염, 층간 소음)는 세금·규제·부담금으로 억제합니다.');
+f('B','밑줄 친 (가)에 들어갈 용어로 옳은 것은?',['역선택','도덕적 해이','무임승차','담합','외부 불경제'],2,'정보를 가진 쪽(가입자)이 상대방(보험사)의 이익에 반하는 행동을 하는 것은 정보 비대칭 중 도덕적 해이입니다. 역선택은 거래 전에 정보가 부족한 쪽이 불리한 선택을 하는 것입니다.',{b:['화재 보험에 가입한 뒤 \'보험금이 나오니 괜찮아\' 하며 불조심을 소홀히 하는 행위는 (가)의 사례이다.']});
+f('B','자원 배분의 효율성에 대한 설명으로 옳은 것은?',['소비자 잉여는 최대 지불 용의 금액에 실제 지불 금액을 더한 값이다.','생산자 잉여는 실제로 받은 금액에서 최소 요구 금액을 뺀 값이다.','총잉여는 시장 균형이 아닌 거래량에서 가장 크다.','형평성은 총잉여를 극대화하는 것에 초점을 둔다.','불완전 경쟁이 심해지면 소비자 잉여가 증가한다.'],2,'소비자 잉여 = 최대 지불 용의 − 실제 지불, 생산자 잉여 = 실제 받은 금액 − 최소 요구 금액. 총잉여는 균형 거래량에서 최대이고, 총잉여 극대화는 효율성의 초점입니다. 불완전 경쟁에서는 소비자 잉여가 감소합니다.');
+
+f('C','2026년 GDP에 포함되는 것은?',['2025년에 생산된 자동차가 올해 중고차 시장에서 거래된 금액','한국 기업이 베트남 공장에서 생산한 의류','외국 기업이 우리나라 공장에서 올해 생산한 전자 제품','주부의 가사 노동','빵집이 구입한 밀가루 값을 빵 값과 별도로 합산한 금액'],3,'GDP는 국내에서, 일정 기간 새로, 최종 생산물을, 시장 가치로 합한 것. 외국 기업이라도 국내에서 생산하면 포함되고, 중고 거래·해외 생산·가사 노동·중간재는 제외됩니다.');
+f('C','인플레이션으로 유리해지는 경우만을 고른 것은?',['㉠, ㉡','㉢, ㉣','㉡, ㉤','㉠, ㉤','㉡, ㉣'],2,'화폐 가치가 하락하므로 채무자(㉢)와 실물 자산 소유자(㉣)가 유리합니다. 고정 연금 생활자(㉠), 채권자(㉡), 화폐 자산 소유자(㉤)는 불리합니다.',{b:['㉠ 고정 연금 생활자  ㉡ 채권자  ㉢ 채무자','㉣ 실물 자산 소유자  ㉤ 화폐 자산 소유자']});
+f('C','갑국의 15세 이상 인구는 100만 명, 경제 활동 인구는 60만 명, 취업자는 54만 명이다. 실업률, 고용률, 경제 활동 참가율을 순서대로 나열한 것은?',['10%, 54%, 60%','6%, 54%, 60%','10%, 60%, 54%','10%, 90%, 60%','6%, 90%, 54%'],1,'실업자 = 60 − 54 = 6만 명. 실업률 = 6/60 = 10%, 고용률 = 54/100 = 54%, 참가율 = 60/100 = 60%.');
+f('C','기준 연도가 2020년인 갑국의 2026년 명목 GDP는 600억 원, 실질 GDP는 500억 원이다. 옳은 것은?',['2026년의 GDP 디플레이터는 120이다.','2026년의 GDP 디플레이터는 83이다.','2026년의 물가 수준은 기준 연도보다 낮다.','2026년의 실질 GDP는 600억 원이다.','명목 GDP는 항상 실질 GDP보다 작다.'],1,'GDP 디플레이터 = 600/500 × 100 = 120 → 기준 연도보다 물가가 20% 높습니다. 명목 GDP가 실질 GDP보다 크거나 작은지는 기준 연도 대비 물가에 따라 달라집니다.');
+f('C','총수요 곡선을 왼쪽으로 이동시키는 요인은?',['가계 소비 증가','정부 지출 확대','순수출 증가','기업의 투자 감소','소득세율 인하'],4,'소비·투자·정부 지출·순수출이 줄면 총수요가 감소합니다. 소득세율 인하는 처분 가능 소득을 늘려 총수요를 늘립니다.');
+f('C','생산 기술이 발전했을 때 국민 경제의 균형 변화로 옳은 것은?',['물가 상승, 국내 총생산 감소','물가 하락, 국내 총생산 증가','물가 상승, 국내 총생산 증가','물가 하락, 국내 총생산 감소','변화 없음'],2,'생산 기술 발전 → 총공급 증가(오른쪽 이동) → 균형 물가 하락, 국내 총생산 증가입니다.');
+f('C','경기 순환 국면과 특징을 바르게 연결한 것은?',['회복기 – 재고가 급격히 증가한다.','호황기 – 생산·소비·투자가 가장 활발하다.','후퇴기 – 고용이 증가한다.','불황기 – 경기가 평균 수준 이상이다.','정점 – 경제 활동이 가장 침체되어 있다.'],2,'호황기는 평균 이상으로 활발해 생산·소비·투자가 가장 활발한 시기. 회복기는 생산·고용이 늘기 시작하는 시기, 후퇴기는 둔화·재고 증가, 불황기는 가장 침체된 시기입니다.');
+f('C','경기 침체 시 통화 정책으로 적절한 것은?',['기준 금리 인상','지급 준비율 인상','국공채 매입','국공채 매각','대출 축소'],3,'국공채를 매입하면 시중에 자금이 풀려 통화량이 증가하고 이자율이 하락해 경기가 부양됩니다. 나머지는 긴축 수단입니다.');
+
+f('D','표는 갑국과 을국이 의류와 식량 1단위를 생산하는 데 필요한 노동자 수이다. 옳은 것은?',['을국은 의류 생산에 절대 우위가 있다.','갑국은 식량 생산에 비교 우위가 있다.','갑국은 의류 생산에 비교 우위가 있다.','을국은 의류 생산에 비교 우위가 있다.','갑국은 어떤 재화에도 절대 우위가 없다.'],3,'의류 기회비용: 갑국 2/4 = 식량 1/2, 을국 3/3 = 식량 1 → 갑국이 의류 비교 우위. 식량 기회비용: 갑국 의류 2, 을국 의류 1 → 을국이 식량 비교 우위. 갑국은 두 재화 모두 노동자가 적어 절대 우위입니다.',{t:tb(['구분','의류','식량'],[['갑국','2명','4명'],['을국','3명','3명']])});
+f('D','의류 1개 생산의 기회비용이 갑국은 식량 1/2개, 을국은 식량 1개일 때, 의류 1개와 식량 x개를 교환하여 두 나라 모두 이익을 얻을 수 있는 x는?',['1/4','1/3','3/4','3/2','2'],3,'교역 조건은 두 나라의 기회비용 사이(1/2 &lt; x &lt; 1)에서 결정됩니다. 선택지 중 3/4만 해당합니다.');
+f('D','표는 갑국과 을국이 같은 시간에 생산할 수 있는 최대 생산량이다. 옳은 것은?',['갑국은 냉장고 생산에 비교 우위가 있다.','을국은 TV 생산에 비교 우위가 있다.','갑국의 TV 1대 생산의 기회비용은 냉장고 1/2대이다.','갑국은 TV 생산에 절대 열위이다.','을국의 TV 1대 생산의 기회비용은 냉장고 2대이다.'],3,'TV 1대 기회비용: 갑국 10/20 = 냉장고 1/2, 을국 12/12 = 냉장고 1 → 갑국이 TV 비교 우위, 을국이 냉장고 비교 우위. 갑국의 TV 생산량(20)이 더 커서 TV 절대 우위입니다.',{t:tb(['구분','TV','냉장고'],[['갑국','20대','10대'],['을국','12대','12대']])});
+f('D','다음 중 보호 무역 정책 수단만을 고른 것은?',['ㄱ, ㄴ','ㄴ, ㄹ','ㄱ, ㄷ, ㅁ','ㄴ, ㄷ, ㄹ','ㄱ, ㄹ, ㅁ'],3,'수입 할당제(ㄱ), 수출 보조금(ㄷ), 무역 기술 장벽(ㅁ)은 보호 무역 수단입니다. 관세 인하(ㄴ), FTA 체결(ㄹ)은 자유 무역 방향의 정책입니다.',{b:['ㄱ. 수입 할당제','ㄴ. 관세 인하','ㄷ. 수출 보조금','ㄹ. 자유 무역 협정(FTA) 체결','ㅁ. 무역 기술 장벽']});
+f('D','그림은 갑국 X재 시장이다. 국제 가격은 25달러이고, 개당 10달러의 관세를 부과했다. 옳은 것은? (단, 수량의 단위는 만 개)',['관세 부과 후 수입량은 50만 개이다.','관세 부과 후 관세 수입은 300만 달러이다.','관세 부과 후 국내 가격은 30달러이다.','관세 부과 후 국내 소비량은 75만 개이다.','관세 부과 후 국내 생산량은 25만 개이다.'],2,'관세 후 국내 가격 35달러, 소비량 65, 생산량 35 → 수입량 30만 개. 관세 수입 = 10 × 30 = 300만 달러. 관세 전: 소비 75, 생산 25, 수입 50.',{g:'tariff'});
+f('D','자유 무역의 부정적 측면으로 옳은 것은?',['소비자의 상품 선택의 폭이 넓어진다.','규모의 경제로 생산비를 절감할 수 있다.','경쟁력이 낮은 국내 산업이 위축되어 관련 실업이 생길 수 있다.','국내 소비자가 더 낮은 가격에 상품을 소비한다.','국내 기업의 생산성이 향상된다.'],3,'①②④⑤는 긍정적 측면입니다. 자유 무역은 경쟁력이 약한 산업의 위축과 실업, 개발 도상국의 산업 고도화 기회 상실, 해외 충격의 영향 확대 같은 부정적 측면이 있습니다.');
+f('D','애덤 스미스와 리카도의 무역 이론에 대한 설명으로 옳은 것은?',['스미스는 비교 우위 이론을 주장했다.','리카도는 한 국가가 모든 상품에서 절대 우위를 가져도 비교 우위 상품에 특화하면 두 국가 모두 이익이라고 주장했다.','스미스는 모든 상품에서 절대 우위를 가진 나라만 무역을 해야 한다고 주장했다.','리카도는 보호 무역을 주장했다.','두 사람 모두 계획경제를 주장했다.'],2,'스미스는 절대 우위 상품에 특화해 교환하면 양국이 이익이라고 주장했고, 리카도는 비교 우위 이론으로 모든 상품에서 절대 우위인 나라도 무역 이익이 있음을 설명했습니다.');
+
+/* ===================== 그래프 ===================== */
+const X=x=>40+x*1.7, Y=y=>158-y*1.38;
+function chart(s){
+  const f=n=>n.toFixed(1);
+  let o='<svg viewBox="0 0 250 190" role="img" aria-label="'+(s.alt||'그래프')+'">';
+  (s.areas||[]).forEach(a=>{o+='<polygon class="ar '+a.k+'" points="'+a.p.map(q=>f(X(q[0]))+','+f(Y(q[1]))).join(' ')+'"/>';});
+  o+='<line class="axl" x1="40" y1="158" x2="40" y2="12"/><line class="axl" x1="40" y1="158" x2="234" y2="158"/>';
+  o+='<text class="axt" x="42" y="9">'+(s.yl||'가격')+'</text><text class="axt" x="234" y="186" text-anchor="end">'+(s.xl||'수량')+'</text><text class="axt" x="35" y="168" text-anchor="end">0</text>';
+  (s.tk||[]).forEach(t=>{o+='<line class="axl" x1="'+f(X(t.x))+'" y1="158" x2="'+f(X(t.x))+'" y2="162"/><text class="axt" x="'+f(X(t.x))+'" y="171" text-anchor="middle">'+t.t+'</text>';});
+  (s.tky||[]).forEach(t=>{o+='<line class="axl" x1="36" y1="'+f(Y(t.y))+'" x2="40" y2="'+f(Y(t.y))+'"/><text class="axt" x="34" y="'+f(Y(t.y)+3)+'" text-anchor="end">'+t.t+'</text>';});
+  (s.pts||[]).forEach(p=>{
+    if(p.g&&p.g.includes('x'))o+='<line class="gd" x1="'+f(X(p.x))+'" y1="'+f(Y(p.y))+'" x2="'+f(X(p.x))+'" y2="158"/><text class="axt" x="'+f(X(p.x))+'" y="171" text-anchor="middle">'+(p.tx||'')+'</text>';
+    if(p.g&&p.g.includes('y'))o+='<line class="gd" x1="40" y1="'+f(Y(p.y))+'" x2="'+f(X(p.x))+'" y2="'+f(Y(p.y))+'"/><text class="axt" x="34" y="'+f(Y(p.y)+3)+'" text-anchor="end">'+(p.ty||'')+'</text>';
+  });
+  (s.gl||[]).forEach(l=>{o+='<line class="gd" x1="'+f(X(l[0]))+'" y1="'+f(Y(l[1]))+'" x2="'+f(X(l[2]))+'" y2="'+f(Y(l[3]))+'"/>';});
+  (s.lines||[]).forEach(l=>{
+    o+='<line class="ln '+l.k+(l.th?' thick':'')+'"'+(l.dash?' stroke-dasharray="5 4"':'')+' x1="'+f(X(l.p[0][0]))+'" y1="'+f(Y(l.p[0][1]))+'" x2="'+f(X(l.p[1][0]))+'" y2="'+f(Y(l.p[1][1]))+'"/>';
+    if(l.t)o+='<text class="tx '+l.k+'" x="'+f(X(l.lx))+'" y="'+f(Y(l.ly))+'"'+(l.a?' text-anchor="'+l.a+'"':'')+'>'+l.t+'</text>';
+  });
+  if(s.poly)o+='<polyline class="ln n" points="'+s.poly.map(q=>f(X(q[0]))+','+f(Y(q[1]))).join(' ')+'"/>';
+  (s.areas||[]).forEach(a=>{if(a.t)o+='<text class="lb" x="'+f(X(a.lx))+'" y="'+f(Y(a.ly))+'" text-anchor="middle">'+a.t+'</text>';});
+  (s.tx||[]).forEach(t=>{o+='<text class="lb" x="'+f(X(t.x))+'" y="'+f(Y(t.y))+'" text-anchor="'+(t.a||'middle')+'">'+t.t+'</text>';});
+  (s.pts||[]).forEach(p=>{o+='<circle class="pt" cx="'+f(X(p.x))+'" cy="'+f(Y(p.y))+'" r="3"/>';if(p.t)o+='<text class="lb" x="'+f(X(p.x)+(p.dx||0))+'" y="'+f(Y(p.y)+(p.dy||0))+'">'+p.t+'</text>';});
+  return o+'</svg>';
+}
+const DL=[[8,92],[92,8]], SL=[[8,8],[92,92]];
+const cyc=[];for(let x=0;x<=100;x+=2)cyc.push([x,50-32*Math.cos(2*Math.PI*x/100)]);
+const cycG=(n)=>({alt:'경기 순환 곡선',xl:'시간',yl:'경제 활동 수준',poly:cyc,
+  lines:[{p:[[0,50],[100,50]],k:'n',dash:1,t:'평균 수준',lx:99,ly:53,a:'end'}],
+  tx:[{x:24,y:18,t:n[0]},{x:29,y:82,t:n[1]},{x:73,y:82,t:n[2]},{x:78,y:18,t:n[3]},{x:50,y:92,t:'정점'}]});
+const G={
+ dem:{alt:'수요 곡선',lines:[{p:DL,k:'d',t:'수요',lx:90,ly:18}],pts:[{x:30,y:70,g:'xy',tx:'Q₀',ty:'P₀',t:'점1',dx:5,dy:-5},{x:60,y:40,g:'xy',tx:'Q₁',ty:'P₁',t:'점2',dx:5,dy:-5}],gl:[]},
+ sup:{alt:'공급 곡선',lines:[{p:SL,k:'s',t:'공급',lx:84,ly:98}],pts:[{x:30,y:30,g:'xy',tx:'Q₀',ty:'P₀',t:'점1',dx:5,dy:-6},{x:60,y:60,g:'xy',tx:'Q₁',ty:'P₁',t:'점2',dx:5,dy:-6}]},
+ eq:{alt:'시장 균형',lines:[{p:DL,k:'d',t:'수요',lx:90,ly:18},{p:SL,k:'s',t:'공급',lx:84,ly:98}],pts:[{x:50,y:50,g:'xy',tx:'Q₀',ty:'P₀',t:'E₀',dx:6,dy:-6}],
+   tx:[{x:50,y:66,t:'초과 공급'},{x:50,y:34,t:'초과 수요'}]},
+ dshift:{alt:'수요 증가',lines:[{p:[[8,82],[82,8]],k:'d',dash:1,t:'D₀',lx:84,ly:8},{p:[[20,85],[97,8]],k:'d',t:'D₁',lx:98,ly:12},{p:SL,k:'s',t:'S',lx:84,ly:98}],
+   pts:[{x:45,y:45,g:'xy',tx:'Q₀',ty:'P₀',t:'E₀',dx:-18,dy:12},{x:52.5,y:52.5,g:'xy',tx:'Q₁',ty:'P₁',t:'E₁',dx:6,dy:-6}]},
+ sshift:{alt:'공급 증가',lines:[{p:[[8,82],[82,8]],k:'d',t:'D',lx:84,ly:8},{p:SL,k:'s',dash:1,t:'S₀',lx:88,ly:96},{p:[[23,8],[100,85]],k:'s',t:'S₁',lx:101,ly:88}],
+   pts:[{x:45,y:45,g:'xy',tx:'Q₀',ty:'P₀',t:'E₀',dx:-18,dy:-4},{x:52.5,y:37.5,g:'xy',tx:'Q₁',ty:'P₁',t:'E₁',dx:6,dy:12}]},
+ ceil:{alt:'가격 규제 그래프',lines:[{p:DL,k:'d',t:'수요',lx:90,ly:18},{p:SL,k:'s',t:'공급',lx:84,ly:98},{p:[[0,35],[100,35]],k:'n',dash:1,t:'규제 가격',lx:99,ly:38,a:'end'},{p:[[35,35],[65,35]],k:'g',th:1}],
+   pts:[{x:35,y:35,g:'x',tx:'공급량'},{x:65,y:35,g:'x',tx:'수요량'},{x:50,y:50,t:'E',dx:6,dy:-4}]},
+ floor:{alt:'가격 규제 그래프',lines:[{p:DL,k:'d',t:'수요',lx:90,ly:18},{p:SL,k:'s',t:'공급',lx:84,ly:98},{p:[[0,65],[100,65]],k:'n',dash:1,t:'규제 가격',lx:1,ly:68,a:'start'},{p:[[35,65],[65,65]],k:'g',th:1}],
+   pts:[{x:35,y:65,g:'x',tx:'수요량'},{x:65,y:65,g:'x',tx:'공급량'},{x:50,y:50,t:'E',dx:6,dy:12}]},
+ surplus:{alt:'소비자 잉여와 생산자 잉여',areas:[{p:[[0,100],[50,50],[0,50]],k:'d',t:'소비자 잉여',lx:13,ly:66},{p:[[0,0],[50,50],[0,50]],k:'s',t:'생산자 잉여',lx:13,ly:32}],
+   lines:[{p:[[0,100],[100,0]],k:'d',t:'수요',lx:92,ly:10},{p:[[0,0],[100,100]],k:'s',t:'공급',lx:86,ly:100}],pts:[{x:50,y:50,g:'xy',tx:'Q₀',ty:'P₀',t:'E₀',dx:6,dy:-6}]},
+ ext:{alt:'부정적 외부 효과',lines:[{p:[[8,92],[92,8]],k:'d',t:'수요',lx:93,ly:8},{p:[[10,0],[96,86]],k:'s',t:'S₁',lx:97,ly:86},{p:[[0,10],[86,96]],k:'n',t:'S₂',lx:87,ly:98}],
+   pts:[{x:55,y:45,g:'xy',tx:'Q₁',ty:'P₁',t:'E₁',dx:6,dy:12},{x:45,y:55,g:'xy',tx:'Q₂',ty:'P₂',t:'E₂',dx:-18,dy:-4}]},
+ adAD:{alt:'총수요 증가',yl:'물가 수준',xl:'국내 총생산',lines:[{p:[[10,90],[90,10]],k:'d',dash:1,t:'AD₀',lx:91,ly:8},{p:[[20,100],[100,20]],k:'d',t:'AD₁',lx:100,ly:12},{p:SL,k:'s',t:'AS',lx:86,ly:98}],
+   pts:[{x:50,y:50,g:'xy',tx:'Y₀',ty:'P₀',t:'E₀',dx:-18,dy:14},{x:60,y:60,g:'xy',tx:'Y₁',ty:'P₁',t:'E₁',dx:6,dy:-6}]},
+ adAS:{alt:'총공급 감소',yl:'물가 수준',xl:'국내 총생산',lines:[{p:[[10,90],[90,10]],k:'d',t:'AD',lx:91,ly:8},{p:SL,k:'s',dash:1,t:'AS₀',lx:90,ly:96},{p:[[0,20],[80,100]],k:'s',t:'AS₁',lx:76,ly:100,a:'end'}],
+   pts:[{x:50,y:50,g:'xy',tx:'Y₀',ty:'P₀',t:'E₀',dx:6,dy:12},{x:40,y:60,g:'xy',tx:'Y₁',ty:'P₁',t:'E₁',dx:-18,dy:-4}]},
+ cycle:cycG(['회복기','호황기','후퇴기','불황기']),
+ cycle2:cycG(['(가)','(나)','(다)','(라)']),
+ free:{alt:'자유 무역과 잉여',areas:[{p:[[0,100],[50,50],[0,50]],k:'d',t:'㉠',lx:10,ly:66},{p:[[0,50],[50,50],[25,25],[0,25]],k:'g',t:'㉡',lx:14,ly:38},{p:[[25,25],[50,50],[75,25]],k:'g',t:'㉢',lx:50,ly:32},{p:[[0,25],[25,25],[0,0]],k:'s',t:'㉣',lx:6,ly:11}],
+   lines:[{p:[[0,100],[100,0]],k:'d',t:'수요',lx:90,ly:10},{p:[[0,0],[100,100]],k:'s',t:'공급',lx:86,ly:100},{p:[[0,25],[100,25]],k:'n',dash:1,t:'국제 가격',lx:99,ly:29,a:'end'}],
+   tk:[{x:25,t:'Q₁'},{x:50,t:'Q₀'},{x:75,t:'Q₂'}],tky:[{y:25,t:'Pw'},{y:50,t:'P₀'}],gl:[[50,50,50,0],[0,50,50,50]]},
+ tariff:{alt:'관세의 효과',xl:'수량(만 개)',yl:'가격(달러)',areas:[{p:[[35,25],[65,25],[65,35],[35,35]],k:'g',t:'관세 수입',lx:50,ly:29}],
+   lines:[{p:[[0,100],[100,0]],k:'d',t:'수요',lx:90,ly:10},{p:[[0,0],[100,100]],k:'s',t:'공급',lx:86,ly:100},{p:[[0,25],[100,25]],k:'n',dash:1},{p:[[0,35],[100,35]],k:'n',dash:1}],
+   tk:[{x:25,t:'25'},{x:35,t:'35'},{x:65,t:'65'},{x:75,t:'75'}],tky:[{y:25,t:'25'},{y:35,t:'35'}],
+   gl:[[25,25,25,0],[35,35,35,0],[65,35,65,0],[75,25,75,0]]},
+ mb:{alt:'한계 편익과 한계 비용',xl:'사탕 소비량(개)',yl:'원',lines:[{p:[[18,100],[90,20]],k:'d',t:'한계 편익',lx:92,ly:20},{p:[[0,50],[100,50]],k:'s',t:'한계 비용(가격)',lx:2,ly:44,a:'start'}],
+   tk:[1,2,3,4,5].map(n=>({x:n*18,t:String(n)})),tky:[{y:100,t:'5,000'},{y:60,t:'3,000'},{y:50,t:'2,500'},{y:20,t:'1,000'}],
+   pts:[{x:54,y:60,t:'3개',dx:-4,dy:-7}]}
+};
+
+/* ===================== 공통 ===================== */
+const $=s=>document.querySelector(s);
+const NUM='①②③④⑤';
+function card(q,n,onPick){
+  const d=document.createElement('div');d.className='q';
+  let h='<p class="stem"><span class="qn">'+n+'.</span>'+q.q+'</p>';
+  if(q.b)h+='<div class="box">'+q.b.map(x=>'<div>'+x+'</div>').join('')+'</div>';
+  if(q.t)h+=q.t;
+  if(q.g)h+='<div class="figs"><div class="fig">'+chart(G[q.g])+'</div></div>';
+  d.innerHTML=h+'<div class="opts"></div>';
+  const ol=d.querySelector('.opts');
+  q.o.forEach((t,i)=>{const b=document.createElement('button');b.type='button';b.className='opt';b.innerHTML='<span class="no">'+NUM[i]+'</span><span>'+t+'</span>';b.addEventListener('click',()=>onPick(i));ol.appendChild(b);});
+  d.paint=(sel,reveal)=>{
+    d.querySelectorAll('.opt').forEach((b,i)=>{
+      b.classList.remove('sel','right','wrong');b.disabled=!!reveal&&reveal!=='soft';
+      if(reveal){if(i===q.a-1)b.classList.add('right');else if(i===sel)b.classList.add('wrong');}
+      else if(i===sel)b.classList.add('sel');
+    });
+    let e=d.querySelector('.exp');if(e)e.remove();
+    if(reveal){
+      const ok=sel===q.a-1;
+      e=document.createElement('div');e.className='exp '+(sel==null?'bad':ok?'good':'bad');
+      e.innerHTML='<b class="v">'+(sel==null?'답을 고르지 않았어요. 정답은 '+NUM[q.a-1]+'번':ok?'정답입니다 ('+NUM[q.a-1]+')':'오답이에요. 정답은 '+NUM[q.a-1]+'번')+'</b>'+q.e;
+      d.appendChild(e);
+    }
+  };
+  return d;
+}
+
+/* 개념 탭 */
+document.querySelectorAll('.fig[data-g]').forEach(el=>{el.innerHTML=chart(G[el.dataset.g])+'<div class="cap">'+(el.dataset.cap||'')+'</div>';});
+const tabs=['concept','practice','final'];
+function showTab(t){
+  tabs.forEach(k=>{$('#p-'+k).hidden=k!==t;});
+  document.querySelectorAll('nav.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));
+  window.scrollTo({top:0});
+}
+document.querySelectorAll('nav.tabs button').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
+document.querySelectorAll('#c-chips button').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('#c-chips button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  document.querySelectorAll('.unit').forEach(u=>{u.hidden=u.dataset.unit!==b.dataset.u;});
+  window.scrollTo({top:0});
+}));
+
+/* ===================== 연습 ===================== */
+const pans={};           // 전체 인덱스 -> 선택
+let pu='A',pwrong=false;
+const pidx=u=>P.map((q,i)=>i).filter(i=>P[i].u===u);
+function pStat(){
+  const ix=pidx(pu),done=ix.filter(i=>pans[i]!=null),ok=done.filter(i=>pans[i]===P[i].a-1);
+  $('#p-meter').style.width=(ix.length?done.length/ix.length*100:0)+'%';
+  $('#p-stat').textContent='푼 문제 '+done.length+'/'+ix.length+' · 정답 '+ok.length+(done.length?' ('+Math.round(ok.length/done.length*100)+'%)':'');
+  document.querySelectorAll('#p-chips button').forEach(b=>{
+    const u=b.dataset.u,ii=pidx(u),dn=ii.filter(i=>pans[i]!=null).length;b.textContent=UN[u]+' ('+dn+'/'+ii.length+')';
+  });
+}
+function renderP(){
+  const list=$('#p-list');list.innerHTML='';
+  const ix=pidx(pu);let shown=0;
+  ix.forEach((gi,n)=>{
+    if(pwrong&&!(pans[gi]!=null&&pans[gi]!==P[gi].a-1))return;
+    const q=P[gi];
+    const el=card(q,n+1,i=>{if(pans[gi]!=null)return;pans[gi]=i;el.paint(i,true);pStat();});
+    if(pans[gi]!=null)el.paint(pans[gi],true);
+    list.appendChild(el);shown++;
+  });
+  if(!shown)list.innerHTML='<p class="note">'+(pwrong?'틀린 문제가 없어요. 잘하고 있어요.':'문제가 없습니다.')+'</p>';
+  pStat();
+}
+(function(){
+  const c=$('#p-chips');
+  Object.keys(UN).forEach(u=>{const b=document.createElement('button');b.dataset.u=u;b.setAttribute('aria-pressed',u===pu);b.addEventListener('click',()=>{pu=u;pwrong=false;$('#p-wrong').textContent='틀린 문제만 보기';c.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderP();window.scrollTo({top:0});});c.appendChild(b);});
+  $('#p-wrong').addEventListener('click',e=>{pwrong=!pwrong;e.target.textContent=pwrong?'모든 문제 보기':'틀린 문제만 보기';renderP();});
+  $('#p-reset').addEventListener('click',()=>{pidx(pu).forEach(i=>delete pans[i]);pwrong=false;$('#p-wrong').textContent='틀린 문제만 보기';renderP();});
+  $('#pc-count').textContent='('+P.length+')';
+  renderP();
+})();
+
+/* ===================== 최종테스트 ===================== */
+let fOrder=[],fAns=[],fPhase='intro',fWarn=false;
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+function fIntro(){
+  fPhase='intro';
+  const cnt={};F.forEach(q=>cnt[q.u]=(cnt[q.u]||0)+1);
+  $('#f-body').innerHTML='<div class="card"><h3>최종테스트 '+F.length+'문항</h3><p>연습문제와 겹치지 않는 새 문제로 구성했습니다. 문제 순서는 매번 섞이고, 모든 문항이 오지선다입니다. 끝까지 풀고 제출하면 점수, 단원별 정답률, 틀린 문제의 해설이 한꺼번에 나옵니다.</p><ul>'+Object.keys(UN).map(u=>'<li>'+UN[u]+': '+(cnt[u]||0)+'문항</li>').join('')+'</ul><p><button class="btn" id="f-start">시작하기</button></p></div>';
+  $('#f-start').addEventListener('click',fStart);
+}
+function fStart(){
+  fOrder=shuffle(F.map((q,i)=>i));fAns=F.map(()=>null);fWarn=false;fPhase='run';
+  const b=$('#f-body');b.innerHTML='<div class="bar" style="position:sticky;top:calc(env(safe-area-inset-top,0px) + 56px);z-index:15;background:var(--bg);padding:6px 0"><div class="meter"><i id="f-meter"></i></div><div class="stat" id="f-stat"></div></div><div id="f-list"></div><div class="bar"><span class="note" id="f-warn"></span><button class="btn" id="f-submit">제출하기</button></div>';
+  const list=$('#f-list');
+  fOrder.forEach((gi,n)=>{
+    const el=card(F[gi],n+1,i=>{fAns[gi]=fAns[gi]===i?null:i;el.paint(fAns[gi],false);fProg();});
+    list.appendChild(el);
+  });
+  $('#f-submit').addEventListener('click',()=>{
+    const left=fAns.filter(a=>a==null).length;
+    if(left&&!fWarn){fWarn=true;$('#f-warn').textContent=left+'문항을 풀지 않았어요. 그대로 제출하려면 한 번 더 누르세요.';return;}
+    fDone();
+  });
+  fProg();window.scrollTo({top:0});
+}
+function fProg(){
+  const n=fAns.filter(a=>a!=null).length;
+  $('#f-meter').style.width=n/F.length*100+'%';$('#f-stat').textContent=n+'/'+F.length+' 응답';
+  fWarn=false;$('#f-warn').textContent='';
+}
+function fDone(){
+  fPhase='done';
+  const ok=F.map((q,i)=>fAns[i]===q.a-1),score=ok.filter(Boolean).length,pct=Math.round(score/F.length*100);
+  const msg=pct>=90?'아주 잘했어요. 이대로 시험장에 가도 됩니다.':pct>=70?'탄탄해요. 틀린 문제의 해설만 한 번 더 읽어 보세요.':pct>=50?'절반 이상 맞혔어요. 약한 단원의 개념 정리를 다시 읽고 연습문제를 풀어 보세요.':'아직 개념이 덜 잡혔어요. 개념 정리부터 다시 천천히 읽고 단원별로 풀어 보세요.';
+  let h='<div class="card res"><div class="note">최종테스트 결과</div><div class="score">'+score+' / '+F.length+'</div><p><b>'+pct+'점</b> · '+msg+'</p><div>';
+  Object.keys(UN).forEach(u=>{
+    const ii=F.map((q,i)=>i).filter(i=>F[i].u===u),c=ii.filter(i=>ok[i]).length;
+    h+='<div class="ub"><span>'+UN[u]+'</span><span class="m"><i style="width:'+(ii.length?c/ii.length*100:0)+'%"></i></span><span>'+c+'/'+ii.length+'</span></div>';
+  });
+  h+='</div><p><button class="btn" id="f-again">새로 풀기</button></p></div><h3 class="uh" style="font-size:1.1rem">틀린 문제 해설 ('+(F.length-score)+'개)</h3><div id="f-wrong"></div><h3 class="uh" style="font-size:1.1rem">전체 문제 보기</h3><div id="f-all"></div>';
+  $('#f-body').innerHTML=h;
+  const w=$('#f-wrong'),all=$('#f-all');
+  fOrder.forEach((gi,n)=>{
+    const mk=()=>{const el=card(F[gi],n+1,()=>{});el.paint(fAns[gi],true);return el;};
+    if(!ok[gi])w.appendChild(mk());
+    all.appendChild(mk());
+  });
+  if(!w.children.length)w.innerHTML='<p class="note">틀린 문제가 없습니다.</p>';
+  $('#f-again').addEventListener('click',()=>{fIntro();window.scrollTo({top:0});});
+  window.scrollTo({top:0});
+}
+fIntro();
+</script>
+
+</body></html>
