@@ -33,6 +33,16 @@ kbd{font-family:var(--font-body);font-weight:700;font-size:.72rem;color:var(--fg
 .tools button{font:700 .8rem var(--font-body);color:var(--fg);background:#1d1d29;border:1px solid #3a3a4c;border-radius:6px;padding:7px 12px;cursor:pointer}
 .tools button:hover{background:#262636;border-color:#5a5a74}
 .tools button:focus-visible{outline:2px solid #9ee0ff;outline-offset:2px}
+.key-modal{position:fixed;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.78)}
+.key-dialog{width:min(620px,100%);max-height:min(82vh,760px);display:flex;flex-direction:column;gap:12px;padding:20px;background:#13131b;border:1px solid #3a3a4c;border-radius:10px;box-shadow:0 16px 60px #000}
+.key-dialog header,.key-dialog footer{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.key-dialog h2{margin:0;font:400 1.4rem var(--font-display)}
+.key-dialog p{margin:0;color:var(--dim);font-size:.82rem}
+.key-rows{overflow:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:7px}
+.key-row{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:42px;padding:6px 9px;background:#1a1a25;border:1px solid var(--line);border-radius:6px;font-size:.82rem}
+.key-row button,.key-dialog footer button,.key-dialog header button{font:700 .8rem var(--font-body);color:var(--fg);background:#262636;border:1px solid #4a4a60;border-radius:5px;padding:6px 10px;cursor:pointer}
+.key-row button.waiting{border-color:#9ee0ff;color:#9ee0ff}
+.key-status{min-height:1.2em;color:#ff9a9a!important}
 .note{margin:0;font-size:.75rem;color:var(--dim)}
 .note b{color:var(--fg);font-weight:700}
 </style>
@@ -43,35 +53,45 @@ kbd{font-family:var(--font-body);font-weight:700;font-size:.72rem;color:var(--fg
     <p>졸라맨 카이의 색채 계승 · 2D 탑다운 성장형 액션 RPG</p>
   </div>
   <div class="tools">
-    <button type="button" id="autoBtn">자동 모드 켜기/끄기 (T)</button>
-    <button type="button" id="hardBtn">난이도 보통/하드/슈퍼하드/임포시블 (H · 타이틀에서)</button>
-    <button type="button" id="spdBtn">배속 x1 → x2 → x4 (R)</button>
+    <button type="button" id="autoBtn">자동 모드 켜기/끄기</button>
+    <button type="button" id="hardBtn">난이도 선택</button>
+    <button type="button" id="spdBtn">자동 배속</button>
+    <button type="button" id="keysBtn">키 설정</button>
+  </div>
+  <div class="key-modal" id="keyModal" hidden>
+    <section class="key-dialog" role="dialog" aria-modal="true" aria-labelledby="keyTitle">
+      <header><h2 id="keyTitle">키 설정</h2><button type="button" id="closeKeysBtn">닫기</button></header>
+      <p>바꿀 조작을 누른 다음 원하는 키를 입력하세요. 같은 키를 여러 조작에 지정할 수 없습니다.</p>
+      <div class="key-rows" id="keyRows"></div>
+      <p class="key-status" id="keyStatus" aria-live="polite"></p>
+      <footer><span class="note">설정은 이 브라우저에 저장됩니다.</span><button type="button" id="resetKeysBtn">기본값 복원</button></footer>
+    </section>
   </div>
   <div class="stage"><canvas id="c" tabindex="0" aria-label="태초의 흰색 게임 화면"></canvas></div>
   <div class="keys">
-    <div><kbd>W A S D</kbd>이동</div>
-    <div><kbd>J</kbd>체술(근접 펀치)</div>
-    <div><kbd>K</kbd>방어 · 흡수</div>
-    <div><kbd>U</kbd>반격 발사</div>
-    <div><kbd>I</kbd>손끝 재현</div>
-    <div><kbd>O</kbd>순백의 작은 구</div>
-    <div><kbd>Space</kbd>각성기</div>
-    <div><kbd>Q E · 1~6</kbd>재현할 색 선택</div>
-    <div><kbd>Tab</kbd>상태창 · 스킬 트리</div>
-    <div><kbd>T</kbd>자동 모드 ON/OFF</div>
-    <div><kbd>R</kbd>자동 모드 배속</div>
-    <div><kbd>H</kbd>타이틀에서 난이도 전환</div>
-    <div><kbd>M</kbd>소리 끄기/켜기</div>
+    <div><kbd data-bind="up">W</kbd><kbd data-bind="left">A</kbd><kbd data-bind="down">S</kbd><kbd data-bind="right">D</kbd>이동</div>
+    <div><kbd data-bind="punch">J</kbd>체술(근접 펀치)</div>
+    <div><kbd data-bind="guard">K</kbd>방어 · 흡수</div>
+    <div><kbd data-bind="counter">U</kbd>반격 발사</div>
+    <div><kbd data-bind="recreate">I</kbd>손끝 재현</div>
+    <div><kbd data-bind="orb">O</kbd>순백의 작은 구</div>
+    <div><kbd data-bind="awaken">Space</kbd>각성기</div>
+    <div><kbd data-bind="prevColor">Q</kbd><kbd data-bind="nextColor">E</kbd>재현할 색 선택</div>
+    <div><kbd data-bind="status">Tab</kbd>상태창 · 스킬 트리</div>
+    <div><kbd data-bind="autoMode">T</kbd>자동 모드 ON/OFF</div>
+    <div><kbd data-bind="speed">R</kbd>자동 모드 배속</div>
+    <div><kbd data-bind="difficulty">H</kbd>타이틀 난이도 변경</div>
+    <div><kbd data-bind="mute">M</kbd>소리 끄기/켜기</div>
   </div>
-  <p class="note"><b>키보드가 필요한 게임이에요.</b> 화면을 한 번 클릭해 포커스를 준 뒤 시작하세요. 적의 공격이 닿기 직전 <b>K</b>를 눌러야 색을 흡수할 수 있어요.</p>
+  <p class="note"><b>키보드가 필요한 게임이에요.</b> 화면을 한 번 클릭해 포커스를 준 뒤 시작하세요. 위의 키 설정에서 조작을 바꿀 수 있고 설정은 이 브라우저에 저장돼요. 적의 공격이 닿기 직전 방어 키를 눌러야 색을 흡수할 수 있어요.</p>
 </main>
 
 <script>
 (()=>{
-const fireKey=c=>{window.dispatchEvent(new KeyboardEvent('keydown',{code:c}));window.dispatchEvent(new KeyboardEvent('keyup',{code:c}));const cv=document.getElementById('c');if(cv)cv.focus()};
-document.getElementById('autoBtn').addEventListener('click',()=>fireKey('KeyT'));
-document.getElementById('spdBtn').addEventListener('click',()=>fireKey('KeyR'));
-document.getElementById('hardBtn').addEventListener('click',()=>fireKey('KeyH'));
+const fireAction=action=>window.dispatchEvent(new CustomEvent('game-control',{detail:action}));
+document.getElementById('autoBtn').addEventListener('click',()=>fireAction('autoMode'));
+document.getElementById('spdBtn').addEventListener('click',()=>fireAction('speed'));
+document.getElementById('hardBtn').addEventListener('click',()=>fireAction('difficulty'));
 })();
 (()=>{
 'use strict';
@@ -208,35 +228,78 @@ function bolt(ax,ay,bx,by,col,life){const pts=[[ax,ay]],n=7;for(let i=1;i<n;i++)
 
 /* ================= input ================= */
 const keys={},kp={};
+const KEY_ACTIONS=[
+  ['up','위로 이동','KeyW'],['down','아래로 이동','KeyS'],['left','왼쪽 이동','KeyA'],['right','오른쪽 이동','KeyD'],
+  ['punch','체술','KeyJ'],['guard','방어 · 흡수','KeyK'],['counter','반격 발사','KeyU'],['recreate','손끝 재현','KeyI'],['orb','순백의 작은 구','KeyO'],['awaken','각성기','Space'],
+  ['prevColor','이전 색 선택','KeyQ'],['nextColor','다음 색 선택','KeyE'],
+  ...PRIM.map((c,i)=>['color'+(i+1),CL[c].n+' 색 직접 선택','Digit'+(i+1)]),
+  ['status','상태창','Tab'],['autoMode','자동 모드','KeyT'],['speed','자동 배속','KeyR'],['difficulty','난이도 선택','KeyH'],['mute','소리 켜기/끄기','KeyM'],['confirm','확인 · 계속','Enter'],['cancel','닫기 · 취소','Escape']
+].map(([id,label,code])=>({id,label,code}));
+const DEFAULT_BINDINGS=Object.fromEntries(KEY_ACTIONS.map(({id,code})=>[id,code]));
+const BIND={};
+try{
+  const saved=JSON.parse(localStorage.getItem('primordial-white-key-bindings')||'{}');
+  const used=new Set();
+  for(const {id} of KEY_ACTIONS){const code=saved[id];if(typeof code==='string'&&code&&!used.has(code)){BIND[id]=code;used.add(code)}}
+}catch(e){}
+const usedBindings=new Set(Object.values(BIND));
+for(const {id,code} of KEY_ACTIONS){if(BIND[id])continue;let fallback=code;if(usedBindings.has(fallback)){fallback=['F1','F2','F3','F4','F5','F6','F7','F8','F9','F10','F11','F12'].find(key=>!usedBindings.has(key))||code}BIND[id]=fallback;usedBindings.add(fallback)}
+let waitingBind=null;
+const keyModal=document.getElementById('keyModal'),keyRows=document.getElementById('keyRows'),keyStatus=document.getElementById('keyStatus');
+const keyLabel=code=>code==='Space'?'Space':code==='ArrowUp'?'↑':code==='ArrowDown'?'↓':code==='ArrowLeft'?'←':code==='ArrowRight'?'→':code.startsWith('Key')?code.slice(3):code.startsWith('Digit')?code.slice(5):code;
+function updateKeyHints(){document.querySelectorAll('[data-bind]').forEach(el=>{el.textContent=keyLabel(BIND[el.dataset.bind])});
+  document.getElementById('autoBtn').textContent='자동 모드 켜기/끄기 ('+keyLabel(BIND.autoMode)+')';
+  document.getElementById('spdBtn').textContent='배속 x1 → x2 → x4 ('+keyLabel(BIND.speed)+')';
+  document.getElementById('hardBtn').textContent='난이도 선택 ('+keyLabel(BIND.difficulty)+' · 타이틀에서)'}
+function saveBindings(){try{localStorage.setItem('primordial-white-key-bindings',JSON.stringify(BIND))}catch(e){keyStatus.textContent='브라우저 설정에 키를 저장하지 못했습니다.'}}
+function renderKeyRows(){
+  keyRows.replaceChildren();
+  for(const action of KEY_ACTIONS){const row=document.createElement('div'),label=document.createElement('span'),button=document.createElement('button');
+    row.className='key-row';label.textContent=action.label;button.type='button';button.textContent=waitingBind===action.id?'새 키 입력…':keyLabel(BIND[action.id]);button.className=waitingBind===action.id?'waiting':'';
+    button.addEventListener('click',()=>{waitingBind=action.id;keyStatus.textContent=action.label+'에 사용할 키를 누르세요.';renderKeyRows()});
+    row.append(label,button);keyRows.append(row)}
+}
+function openKeySettings(){keyModal.hidden=false;waitingBind=null;keyStatus.textContent='';renderKeyRows();document.getElementById('closeKeysBtn').focus()}
+function closeKeySettings(){keyModal.hidden=true;waitingBind=null;keyStatus.textContent='';renderKeyRows();document.getElementById('keysBtn').focus()}
+document.getElementById('keysBtn').addEventListener('click',openKeySettings);
+document.getElementById('closeKeysBtn').addEventListener('click',closeKeySettings);
+document.getElementById('resetKeysBtn').addEventListener('click',()=>{Object.assign(BIND,DEFAULT_BINDINGS);saveBindings();waitingBind=null;keyStatus.textContent='기본 키 설정으로 복원했습니다.';renderKeyRows();updateKeyHints()});
+keyModal.addEventListener('mousedown',e=>{if(e.target===keyModal)closeKeySettings()});
+window.addEventListener('game-control',e=>{const code=BIND[e.detail];if(code)onKey(code);cv.focus()});
+updateKeyHints();
 const pressed=c=>{if(kp[c]){kp[c]=false;return true}return false};
-addEventListener('keydown',e=>{const c=e.code;if(['Space','Tab','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(c))e.preventDefault();
+addEventListener('keydown',e=>{if(waitingBind){e.preventDefault();e.stopImmediatePropagation();const action=KEY_ACTIONS.find(a=>a.id===waitingBind);const duplicate=KEY_ACTIONS.find(a=>a.id!==waitingBind&&BIND[a.id]===e.code);
+    if(!action)return;if(duplicate){keyStatus.textContent=keyLabel(e.code)+' 키는 이미 '+duplicate.label+'에 지정돼 있어요.';return}
+    BIND[action.id]=e.code;waitingBind=null;keyStatus.textContent=action.label+' 키를 '+keyLabel(e.code)+'(으)로 설정했습니다.';saveBindings();renderKeyRows();updateKeyHints();return}
+  const c=e.code;if(['Space','Tab','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(c))e.preventDefault();
   if(!e.repeat){kp[c]=true;onKey(c)}keys[c]=true});
 addEventListener('keyup',e=>{keys[e.code]=false});
 addEventListener('blur',()=>{for(const k in keys)keys[k]=false});
 function mpos(e){const r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)*W/r.width,y:(e.clientY-r.top)*H/r.height}}
 cv.addEventListener('mousedown',e=>{cv.focus();const m=mpos(e);
   if(G.mode==='status'||G.mode==='rest'){for(const z of UIZ){if(m.x>=z.x&&m.x<=z.x+z.w&&m.y>=z.y&&m.y<=z.y+z.h){z.f();return}}}
-  else if(G.mode==='title'||G.mode==='story'||G.mode==='dead'||G.mode==='ending')onKey('Enter')});
+  else if(G.mode==='title'||G.mode==='story'||G.mode==='dead'||G.mode==='ending')onKey(BIND.confirm)});
 
 function onKey(c){
-  if(c==='KeyM'){muted=!muted;return}
-  if(c==='KeyT'){autoToggle();return}
-  if(c==='KeyR'){autoSpeed();return}
+  if(!keyModal.hidden){if(c===BIND.cancel)closeKeySettings();return}
+  if(c===BIND.mute){muted=!muted;return}
+  if(c===BIND.autoMode){autoToggle();return}
+  if(c===BIND.speed){autoSpeed();return}
   const m=G.mode;
-  if(m==='title'){if(c==='KeyH'){if(!G.hard){G.hard=true;G.superHard=false;G.impossible=false}else if(!G.superHard){G.superHard=true;G.impossible=false}else if(!G.impossible)G.impossible=true;else{G.hard=false;G.superHard=false;G.impossible=false}sfx(G.hard?120:520,.2,G.hard?'sawtooth':'triangle',.06,G.hard?-40:200);return}if(c==='Enter'||c==='Space')beginGame();return}
-  if(c==='KeyH'&&m==='play'){toast('난이도는 타이틀 화면에서 바꿀 수 있어요','#cfcfe0',1.8);return}
-  if(m==='story'){if(c==='Enter'||c==='Space')nextStory();return}
-  if(m==='dead'){if(c==='Enter'||c==='Space')retry();return}
-  if(m==='ending'){if(c==='Enter'||c==='Space'){G.mode='title';G.t=0}return}
-  if(m==='status'){if(c==='Tab'||c==='Escape')G.mode='play';invKey(c);return}
-  if(m==='rest'){if(c==='Enter')leaveRest();invKey(c);return}
+  if(m==='title'){if(c===BIND.difficulty){if(!G.hard){G.hard=true;G.superHard=false;G.impossible=false}else if(!G.superHard){G.superHard=true;G.impossible=false}else if(!G.impossible)G.impossible=true;else{G.hard=false;G.superHard=false;G.impossible=false}sfx(G.hard?120:520,.2,G.hard?'sawtooth':'triangle',.06,G.hard?-40:200);return}if(c===BIND.confirm||c===BIND.awaken)beginGame();return}
+  if(c===BIND.difficulty&&m==='play'){toast('난이도는 타이틀 화면에서 바꿀 수 있어요','#cfcfe0',1.8);return}
+  if(m==='story'){if(c===BIND.confirm||c===BIND.awaken)nextStory();return}
+  if(m==='dead'){if(c===BIND.confirm||c===BIND.awaken)retry();return}
+  if(m==='ending'){if(c===BIND.confirm||c===BIND.awaken){G.mode='title';G.t=0}return}
+  if(m==='status'){if(c===BIND.status||c===BIND.cancel)G.mode='play';invKey(c);return}
+  if(m==='rest'){if(c===BIND.confirm)leaveRest();invKey(c);return}
   if(m==='play'&&!P.dead){
-    if(c==='Tab'||c==='Escape'){G.mode='status';return}
-    if(c==='KeyQ')cycleSel(-1);if(c==='KeyE')cycleSel(1);
-    const d=/^Digit([1-6])$/.exec(c);if(d){selColor(PRIM[+d[1]-1])}
+    if(c===BIND.status||c===BIND.cancel){G.mode='status';return}
+    if(c===BIND.prevColor)cycleSel(-1);if(c===BIND.nextColor)cycleSel(1);
+    const colorAction=KEY_ACTIONS.find(a=>/^color[1-6]$/.test(a.id)&&BIND[a.id]===c);if(colorAction)selColor(PRIM[Number(colorAction.id.slice(5))-1]);
   }
 }
-function invKey(c){const k={Digit1:'hp',Digit2:'pw',Digit3:'ab',Digit4:'sp'}[c];if(k)invest(k)}
+function invKey(c){const index=[1,2,3,4].find(i=>BIND['color'+i]===c);if(index)invest(['hp','pw','ab','sp'][index-1])}
 function invest(k){if(P.pts<=0){sfx(160,.08,'square',.03);return}P.pts--;P.st[k]++;if(k==='hp')P.hp=Math.min(maxHP(),P.hp+14);if(k==='pw')P.mp=Math.min(maxMP(),P.mp+6);sfx(660,.09,'triangle',.05,300)}
 function selColor(c){if(!iOK()){toast('손끝 재현은 Lv.4에 해금돼요','#cfcfe0',1.6);return}P.sel=c;sfx(500,.05,'sine',.04)}
 function cycleSel(d){if(!iOK()){return}const i=PRIM.indexOf(P.sel);P.sel=PRIM[(i+d+6)%6];sfx(500,.05,'sine',.04)}
@@ -327,18 +390,18 @@ function updatePlayer(dt){
   p.mp=Math.min(maxMP(),p.mp+(3+p.st.pw*.35+(p.awake?4:0))*dt);
   if(p.awake)p.hp=Math.min(maxHP(),p.hp+1.2*dt);
   if(p.tintA>0)p.tintA=Math.max(0,p.tintA-.22*dt);
-  const ax=(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0),ay=(keys.KeyS||keys.ArrowDown?1:0)-(keys.KeyW||keys.ArrowUp?1:0);
+  const ax=(keys[BIND.right]?1:0)-(keys[BIND.left]?1:0),ay=(keys[BIND.down]?1:0)-(keys[BIND.up]?1:0);
   const g=p.guard;if(g.lock>0)g.lock-=dt;if(g.flashT>0)g.flashT-=dt;
-  if(keys.KeyK&&g.lock<=0&&!p.laser&&p.punchT<=0){if(!g.on){g.on=true;g.t=0;sfx(300,.06,'sine',.04)}g.t+=dt}
+  if(keys[BIND.guard]&&g.lock<=0&&!p.laser&&p.punchT<=0){if(!g.on){g.on=true;g.t=0;sfx(300,.06,'sine',.04)}g.t+=dt}
   else if(g.on){g.on=false;g.lock=.28}
   let spd=moveSpd();if(g.on)spd*=.5;if(p.punchT>0)spd*=.65;if(p.laser)spd*=.2;
   p.moving=!!(ax||ay);
   if(p.moving){const l=Math.hypot(ax,ay);const dx=ax/l,dy=ay/l;p.x+=dx*spd*dt;p.y+=dy*spd*dt;p.walk+=dt*11;if(!g.on&&p.punchT<=0||p.laser){p.face.x=dx;p.face.y=dy}}
   if(G.ch===3&&G.barrier&&p.y<312)p.y=312;
   pushOut(p,p.r+2);bound(p);
-  if(keys.KeyJ&&p.pcd<=0&&!g.on&&!p.laser)startPunch();
+  if(keys[BIND.punch]&&p.pcd<=0&&!g.on&&!p.laser)startPunch();
   if(p.punchT>0){p.punchT-=dt;if(!p.punchHit&&p.punchT<=p.punchDur*.55){p.punchHit=true;resolvePunch()}}
-  if(pressed('KeyU'))useU();if(pressed('KeyI'))useI();if(pressed('KeyO'))useO();if(pressed('Space'))useSpace();
+  if(pressed(BIND.counter))useU();if(pressed(BIND.recreate))useI();if(pressed(BIND.orb))useO();if(pressed(BIND.awaken))useSpace();
   if(p.laser)updateLaser(dt);
   // aura particles
   const lk=kaiLook();if(Math.random()<dt*(6+lk.w*20)){
@@ -664,23 +727,23 @@ function retry(){P=JSON.parse(G.snap);P.dead=false;P.hp=maxHP();P.mp=maxMP();P.l
 
 
 /* ================= auto pilot ================= */
-const SW={hp:3,pw:3,ab:2,sp:1},AK=['KeyW','KeyA','KeyS','KeyD','KeyJ','KeyK'];
-function autoToggle(){AU.on=!AU.on;AU.menuT=0;if(!AU.on){AK.forEach(k=>keys[k]=false);AU.spd=1}else AU.spd=4;
+const SW={hp:3,pw:3,ab:2,sp:1},AK=()=>Object.values(BIND);
+function autoToggle(){AU.on=!AU.on;AU.menuT=0;if(!AU.on){AK().forEach(k=>keys[k]=false);AU.spd=1}else AU.spd=4;
   toast(AU.on?'자동 모드 ON':'자동 모드 OFF',AU.on?'#9ee0ff':'#cfcfe0',2);sfx(AU.on?700:400,.12,'triangle',.05)}
-function autoSpeed(){if(!AU.on){toast('배속은 자동 모드에서만 쓸 수 있어요 (T)','#cfcfe0',1.6);return}AU.spd=AU.spd>=4?1:AU.spd*2;toast('배속 x'+AU.spd,'#9ee0ff',1.4)}
+function autoSpeed(){if(!AU.on){toast('배속은 자동 모드에서만 쓸 수 있어요 ('+keyLabel(BIND.autoMode)+')','#cfcfe0',1.6);return}AU.spd=AU.spd>=4?1:AU.spd*2;toast('배속 x'+AU.spd,'#9ee0ff',1.4)}
 function autoInvest(){let n=0;while(P.pts>0&&n++<40){let b='hp',bv=1e9;for(const k in SW){const v=(P.st[k]+.5)/SW[k];if(v<bv){bv=v;b=k}}invest(b)}}
 function autoMenu(dt){const m=G.mode;if(m==='play')return;AU.menuT+=dt;
   if(m==='title'){if(AU.menuT>.9){AU.menuT=0;beginGame()}}
   else if(m==='story'){if(AU.menuT>1.2){AU.menuT=0;nextStory()}}
   else if(m==='rest'){autoInvest();if(AU.menuT>1.4){AU.menuT=0;leaveRest()}}
   else if(m==='dead'){if(AU.menuT>1.4){AU.menuT=0;AU.deaths++;retry()}}
-  else if(m==='ending'){AU.on=false;AU.spd=1;AK.forEach(k=>keys[k]=false)}}
+  else if(m==='ending'){AU.on=false;AU.spd=1;AK().forEach(k=>keys[k]=false)}}
 function freeAt(x,y){if(x<44||x>WW-44||y<minY()+4||y>WH-44)return false;for(const b of OBS){if(x>b[0]-24&&x<b[0]+b[2]+24&&y>b[1]-24&&y<b[1]+b[3]+24)return false}return true}
 function steer(p,vx,vy){const l=Math.hypot(vx,vy);if(l<.12)return[0,0];vx/=l;vy/=l;const base=Math.atan2(vy,vx);
   for(const o of[0,.6,-.6,1.2,-1.2,1.9,-1.9,2.6]){const a=base+o,dx=Math.cos(a),dy=Math.sin(a);if(freeAt(p.x+dx*30,p.y+dy*30))return[dx,dy]}return[0,0]}
 function autoColor(near){let b=null,bv=999;for(const c of PRIM){if(!unlockedPrim(c))continue;const m=P.mast[c];if(m>=5&&m<40&&m<bv){bv=m;b=c}}return b||(near>=3?'Y':'R')}
 function autoPilot(dt){
-  const p=P,g=p.guard;AK.forEach(k=>keys[k]=false);if(p.dead)return;
+  const p=P,g=p.guard;AK().forEach(k=>keys[k]=false);if(p.dead)return;
   autoInvest();
   const gw=guardWin(),hpr=p.hp/maxHP(),safeTh=AU.deaths>0?.72:.5,evade=hpr<safeTh;
   // 목표 선택
@@ -726,10 +789,10 @@ function autoPilot(dt){
   let cast=false;const sl=p.slots.length,sm=slotMax();
   if(p.laser){if(tgt){const d=Math.hypot(tgt.x-p.x,tgt.y-p.y)||1;p.face.x=(tgt.x-p.x)/d;p.face.y=(tgt.y-p.y)/d}return}
   if(tgt&&!wantK){const td=dist(tgt.x,tgt.y,p.x,p.y);let k=null;
-    if(p.awake&&p.scd<=0&&p.mp>=50&&td<620&&((boss&&bd<640)||near>=3||n>=4))k='Space';
-    else if(oOK()&&p.ocd<=0&&p.mp>=22&&td<480&&sl>=Math.min(3,sm)&&(new Set(p.slots).size>=2||sl>=sm))k='KeyO';
-    else if(uOK()&&p.ucd<=0&&sl>0&&td<520&&(oOK()?(sl>=sm&&p.ocd>0):(sl>=Math.min(2,sm)||boss||near>=2||hpr<.4)))k='KeyU';
-    else if(iOK()&&p.icd<=0&&td<520){const res=p.awake&&p.scd<=0?50:(oOK()&&p.ocd<=0&&sl>=3?22:0);p.sel=autoColor(near);if(p.mast[p.sel]>=5&&p.mp>=res+14)k='KeyI'}
+    if(p.awake&&p.scd<=0&&p.mp>=50&&td<620&&((boss&&bd<640)||near>=3||n>=4))k=BIND.awaken;
+    else if(oOK()&&p.ocd<=0&&p.mp>=22&&td<480&&sl>=Math.min(3,sm)&&(new Set(p.slots).size>=2||sl>=sm))k=BIND.orb;
+    else if(uOK()&&p.ucd<=0&&sl>0&&td<520&&(oOK()?(sl>=sm&&p.ocd>0):(sl>=Math.min(2,sm)||boss||near>=2||hpr<.4)))k=BIND.counter;
+    else if(iOK()&&p.icd<=0&&td<520){const res=p.awake&&p.scd<=0?50:(oOK()&&p.ocd<=0&&sl>=3?22:0);p.sel=autoColor(near);if(p.mast[p.sel]>=5&&p.mp>=res+14)k=BIND.recreate}
     if(k){const d=Math.hypot(tgt.x-p.x,tgt.y-p.y)||1;p.face.x=(tgt.x-p.x)/d;p.face.y=(tgt.y-p.y)/d;kp[k]=true;cast=true}}
   // 공격
   let J=false;
@@ -737,7 +800,7 @@ function autoPilot(dt){
     if(d<50+tgt.r&&!(t<.42&&!evade)){const ml=Math.hypot(mx,my);if(ml<.25){J=true}else if((mx*dx+my*dy)/(ml*d)>-.2)J=true}}
   let[sx,sy]=cast?[0,0]:steer(p,mx,my);
   if(J&&!sx&&!sy&&tgt){const d=Math.hypot(tgt.x-p.x,tgt.y-p.y)||1;p.face.x=(tgt.x-p.x)/d;p.face.y=(tgt.y-p.y)/d}
-  keys.KeyA=sx<-.35;keys.KeyD=sx>.35;keys.KeyW=sy<-.35;keys.KeyS=sy>.35;keys.KeyJ=J;keys.KeyK=wantK&&!cast}
+  keys[BIND.left]=sx<-.35;keys[BIND.right]=sx>.35;keys[BIND.up]=sy<-.35;keys[BIND.down]=sy>.35;keys[BIND.punch]=J;keys[BIND.guard]=wantK&&!cast}
 
 /* ================= update loop ================= */
 function update(dt){
@@ -951,7 +1014,7 @@ function drawTitle(){
   T('잿빛 소년 카이가 모든 색을 받아내고, 순백으로 돌아가는 이야기',W/2,180,16,'#a8a8c0','center');
   T('졸라맨 액션 RPG · 4개 챕터',W/2,206,13,'#6a6a80','center');
   const difficulty=G.impossible?'임포시블 (가드 100회 · 보스 회복 · 난사 패턴)':G.superHard?'슈퍼하드 (잔몹 2배 · 경험치 0.5배 · 탄막 강화)':G.hard?'하드 (적 체력·공격력·패턴 강화)':'보통';
-  T('난이도   H 로 전환   ▸   '+difficulty,W/2,H-92,15,G.impossible?'#ff172c':G.superHard?'#ff3b4a':G.hard?'#ff7a7a':'#cfcfe0','center');
+  T('난이도   '+keyLabel(BIND.difficulty)+' 로 전환   ▸   '+difficulty,W/2,H-92,15,G.impossible?'#ff172c':G.superHard?'#ff3b4a':G.hard?'#ff7a7a':'#cfcfe0','center');
   ctx.globalAlpha=.55+.45*Math.sin(G.t*3);T('Enter 또는 클릭으로 시작',W/2,H-60,20,'#ffffff','center');ctx.globalAlpha=1;
   T('WASD 이동 · J 체술 · K 방어/흡수 · U I O 스킬 · Space 각성기 · Tab 상태창',W/2,H-34,12,'#7a7a92','center');T('T — 자동 모드 (스스로 싸우고 성장)  ·  R — 배속',W/2,H-14,12,AU.on?'#9ee0ff':'#7a7a92','center')}
 function drawStory(){
