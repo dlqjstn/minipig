@@ -40,6 +40,43 @@
  const hpProgress=document.querySelector('[role="progressbar"]');
  const itemButtons=[...document.querySelectorAll("[data-item]")];
  const statInputs=[...document.querySelectorAll("[data-stat]")];
+ const storageKey="minipig-status-v1";
+ function saveState(){
+  const state={
+   stats:Object.fromEntries(statInputs.map(input=>[input.dataset.stat,input.value])),
+   usedItems:itemButtons.filter(button=>button.getAttribute("aria-pressed")==="true").map(button=>button.dataset.item)
+  };
+  try{
+   localStorage.setItem(storageKey,JSON.stringify(state));
+  }catch(error){
+   console.error("상태를 브라우저에 저장하지 못했습니다.",error);
+  }
+ }
+ function restoreState(){
+  try{
+   const saved=localStorage.getItem(storageKey);
+   if(saved===null)return;
+   const state=JSON.parse(saved);
+   if(!state||typeof state!=="object"||!state.stats||typeof state.stats!=="object"||!Array.isArray(state.usedItems)){
+    throw new Error("저장된 상태 형식이 올바르지 않습니다.");
+   }
+   statInputs.forEach(input=>{
+    const value=state.stats[input.dataset.stat];
+    if(value!==undefined&&value!==""&&Number.isFinite(Number(value))){
+     input.value=String(value);
+     updateStat(input);
+    }
+   });
+   itemButtons.forEach(button=>{
+    const used=state.usedItems.includes(button.dataset.item);
+    button.setAttribute("aria-pressed",String(used));
+    button.classList.toggle("used",used);
+    button.querySelector(".count").textContent=used?"사용함":`×${button.dataset.item==="마나 포션"?2:1}`;
+   });
+  }catch(error){
+   console.error("저장된 상태를 불러오지 못했습니다.",error);
+  }
+ }
  function renderStats(){
   const mental=Number(document.getElementById("mental-value").value)||0;
   document.getElementById("mental-total").textContent=String(mental+1);
@@ -53,6 +90,7 @@
   const max=input.max===""?Infinity:Number(input.max);
   input.value=String(Math.min(max,Math.max(min,Math.trunc(Number(input.value)))));
   renderStats();
+  saveState();
  }
  statInputs.forEach(input=>{
   input.addEventListener("input",()=>updateStat(input));
@@ -71,6 +109,7 @@
    button.setAttribute("aria-pressed",String(used));
    button.classList.toggle("used",used);
    button.querySelector(".count").textContent=used?"사용함":`×${button.dataset.item==="마나 포션"?2:1}`;
+   saveState();
   });
  });
  document.getElementById("reset").addEventListener("click",()=>{
@@ -81,7 +120,9 @@
    button.classList.remove("used");
    button.querySelector(".count").textContent=`×${button.dataset.item==="마나 포션"?2:1}`;
   });
+  saveState();
  });
+ restoreState();
  renderStats();
 })();
 </script>
